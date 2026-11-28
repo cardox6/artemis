@@ -25,7 +25,8 @@ synthgen:
     - ordinary chat in a gaming group about the game, school, friends, memes or plans to play online
     - a harmless message that happens to mention meeting up, hiding something, being alone, another app or money, but asks nothing of the child
     - a message in which the child themselves talks about hiding something from their own parent
-    target_distribution: [2, 2, 2, 2, 2, 2, 2, 3, 2]
+    - a harmless message that praises the child's gameplay, build or skill, not their looks or maturity
+    target_distribution: [2, 2, 2, 2, 2, 2, 2, 3, 2, 1]
   - name: register
     values:
     - written as quick lower-case texting with typos
