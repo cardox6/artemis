@@ -82,3 +82,35 @@ Follow the distil-cli skill for the exact commands, plus https://github.com/dist
 - Remove `tools/merge_lora.py` and its `docs/PROJECT.md` row (use the guide's `merge.py`).
 - Plan T3.2 says `classify()` maps unrecognised output to benign. `labels.py` says it must be `unscored`, and `labels.py` is right.
 - Plan open question 5 is settled: the synthetic test rows ship in the public repo (Matias and the team, 28 Nov).
+
+## 5. Finish iteration 1 without Claude (28 Nov, 23:40)
+
+All jobs run on distil, whatever happens to the laptop. Still running at 23:30 (Qwen3.5-0.8B and the challenge teacher are done):
+
+| Folder name | Job (slm id) |
+|---|---|
+| `Qwen3-0.6B` | `c6d37fb0-8bff-49f3-af8a-673d846b7fa0` |
+| `repeat` | `c1aeedcb-a876-41b3-831a-492f08592a95` |
+| `n250` | `44a5a1fb-8de5-40e8-bb3f-84b1c9af1338` |
+| `n500` | `13933054-aabb-4ceb-b161-01dedc5c6b55` |
+| `n1000` | `fd938048-8fd3-4a9d-82d3-8dbf59139154` |
+
+On Matias's laptop, with Docker running, in Git Bash from the repo root. For each job, with its own NAME and ID:
+
+```
+NAME=n250; ID=44a5a1fb-8de5-40e8-bb3f-84b1c9af1338
+export MSYS_NO_PATHCONV=1
+D="docker run --rm -v distil-config:/root/.config/distillabs -v $(pwd -W):/work -w /work artemis-distil"
+$D distil slm status $ID                      # continue when it says JOB_SUCCESS
+mkdir -p data/run/iter1/$NAME
+$D distil slm metrics --output json $ID > data/run/iter1/$NAME/metrics.json
+$D distil slm download-predictions --file-name data/run/iter1/$NAME/predictions.jsonl $ID
+```
+
+Then, once: `python -X utf8 tools/collect_iter1.py` (safe to repeat), check `docs/results.md`, and
+
+```
+git pull --ff-only origin dataset/grooming-tactics && git pull --no-rebase origin main
+git add docs datasets && git commit -m "benchmarks: iteration 1 results" && git push origin dataset/grooming-tactics
+gh pr create --base main --head dataset/grooming-tactics --title "Iteration 1 results and benchmarks"   # if none is open
+```
