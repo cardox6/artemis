@@ -212,8 +212,9 @@ a tell.
   model may be replayed over PAN-2012 **locally on one laptop** as a sanity check on real
   text (how often it flags known predatory lines vs. ordinary chat). The replay prints
   **aggregate counts only**; no message text is printed, logged, stored or shared, and all
-  outputs stay in the git-ignored `data/` folder. *Status: blocked, the local copies of the
-  corpus are corrupt and must be re-downloaded from the official source.*
+  outputs stay in the git-ignored `data/` folder. The script is `tools/pan12_replay.py`.
+  *Status: blocked, the local copies of the corpus are corrupt and must be re-downloaded
+  from the official source.*
 - **Repo hygiene.** `.gitignore` excludes `.env`, `data/`, model files (`*.gguf`,
   `my-model*`), archives (`*.zip`) and `pan12*`. `.gitattributes` forces LF line endings on
   all dataset and config files so Windows checkouts do not corrupt the JSONL.
@@ -253,6 +254,7 @@ Sign in once with `distil auth` (device-code flow in the browser). Check credit 
 | `datasets/grooming-tactics/` | canonical job description, training config, seeds, test split | yes |
 | `datasets/grooming-tactics/test-gen/` | test-split-only generation settings | yes |
 | `tools/qa_rows.py` | local QA for any split file (stdlib only) | yes |
+| `tools/pan12_replay.py` | offline PAN-2012 replay, aggregate counts only (stdlib only) | yes |
 | `tools/distil-docker/` | the Dockerfile for running the distil CLI on Windows | yes |
 | `docs/` | this file, `research.md` (evidence and sources) and `results.md` | yes |
 | `data/run/` | run log, job inputs and outputs, reviews | no |
