@@ -1,0 +1,56 @@
+# Artemis — task list
+
+Full detail, acceptance criteria and verification per task: `tasks/plan.md`.
+Owners are roles until the team is named. **Blocking items are marked ⛔.**
+
+## Phase 0 — Unblock · 30 min · all hands
+- [ ] **T0.1** distil-cli installed, `distil auth` done, skill installed, $150 Slack credit claimed — `distil billing balance` ~ $200
+- [ ] **T0.2** `uv venv --python 3.12`; `brew install llama.cpp`; ≥15 GB free — all three verify commands pass
+- [ ] **T0.3** Team pushed to `sneharao/artemis`; Aikido connected and scanned; `.gitignore` proven before any key exists
+
+## Phase 1 — Contract + critical path · 90 min · Distil owner
+- [ ] **T1.1** `artemis/labels.py` — 6 labels, tie-break order, parent phrasing. *No label string outside this file.*
+- [ ] **T1.2** `config.yaml` + `job_description.json` + 3 seed rows. `task: question-answering`, 2 mutators, validator clauses
+- [ ] **T1.3** Generate 100–150 **test** rows via the CLI make-rows protocol (not hand-written)
+- [ ] ⛔ **T1.4 GATE** — team reads 20 test rows aloud; disputes resolved into `task_description`
+- [ ] **T1.5** Teacher rounds 1–3, two runs per round; then **freeze `task_description`** and tag `prompt-freeze`
+
+### ✅ Checkpoint A — prompt frozen
+- [ ] Tag pushed · label names announced to Phase 2 owners · teacher ≥0.75 · reviewed before spending on 1,500 rows
+
+## Phase 2 — End to end on a stub · 3–4 h · runs beside Phase 1 and 3
+- [ ] **T2.1** Stub classifier behind `ARTEMIS_STUB=1` — unblocks every task below, no model needed
+- [ ] **T2.2** chDB `events` + `contacts`; 3-day window query (≥3 distinct tactics **or** ≥4 flags). *No message text in any column.*
+- [ ] **T2.3** Telegram bot, privacy mode off, sees both sides; survives the model being down
+- [ ] **T2.4** Vonage SMS on threshold — real SMS, no transcript in the body, de-duplicated per window
+- [ ] **T2.5** Dashboard — counters, the firing query on screen, "never stored" panel, offline banner, phone-legible
+- [ ] **T2.6** Gradium Phonon 31M (Apache 2.0 — **not** the 40M) spoken alert, system-voice fallback
+
+### ✅ Checkpoint B — end to end, no model
+- [ ] Telegram → label → chDB → SMS on a phone → dashboard → voice, with nothing trained · pytest green · Aikido triaged
+
+## Phase 3 — Real model · 2 h · **Saturday evening, not Sunday**
+- [ ] **T3.1** 128-row smoke read by a human → `--dry-run` price → 1,500 rows → train 0.6B **and** 0.8B concurrently
+- [ ] **T3.2** `slm download` → `merge.py` → `convert_hf_to_gguf.py` → `llama-quantize Q8_0` → `scripts/serve.sh` on :8080
+- [ ] **T3.3** Delete the stub; point `classify()` at :8080; `score_local.py` matches the platform score
+- [ ] **T3.4** `docs/results.md` — base vs tuned both sizes, teacher per round, hand-counted per-label errors, size + latency
+
+### ✅ Checkpoint C — measured
+- [ ] tuned > base with a number · airplane-mode verified · **stop if past 01:00, sleep beats iteration 3**
+
+## Phase 4 — Demo · Sunday, done by 14:30
+- [ ] **T4.1** One aimed top-up at the biggest failure mode. One change only. Keep the better model, not the newer one
+- [ ] **T4.2** Stock Qwen3-0.6B on :8081; base-vs-Artemis panes; 3 rehearsed messages where stock is wrong
+- [ ] **T4.3** `scripts/seed_demo.py` — 2 days of history; messages 1–3 don't alert, 4 does; the maths-test negative stays benign
+- [ ] **T4.4** Phone hotspot; SMS link opens the dashboard on the phone; `cloudflared` fallback tested
+- [ ] **T4.5** Aikido findings fixed or triaged; screenshot in `docs/`
+- [ ] **T4.6** Two full timed dry runs on demo hardware, model already served, fallback named per beat
+
+### ✅ Checkpoint D — freeze 14:30
+- [ ] Model served and left running · **no commits after this** · laptops charged, hotspot up, phone unlocked · results.md open
+
+## Blocked on answers
+- [ ] Team names → owners for every task above
+- [ ] Demo slot confirmed 15:30 Sunday? The whole clock hangs off it
+- [ ] Repo licence (README says TBD)
+- [ ] `test.jsonl` in the public repo: ship or gitignore? Decide at T1.3
