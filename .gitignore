@@ -32,3 +32,5 @@ inbox.db
 my-model*
 *.zip
 pan12*
+# the replay script is code, not corpus data
+!tools/pan12_replay.py
