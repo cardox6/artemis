@@ -25,6 +25,8 @@ def test_no_table_has_anywhere_to_put_message_text(store):
         "SELECT table, name FROM system.columns WHERE database = 'artemis' ORDER BY table, name"
     )
     assert columns == [
+        {"table": "alerts", "name": "contact_id"},
+        {"table": "alerts", "name": "ts"},
         {"table": "events", "name": "contact_id"},
         {"table": "events", "name": "label"},
         {"table": "events", "name": "ts"},
@@ -98,3 +100,22 @@ def test_sql_in_label_is_rejected_and_nothing_is_written(store):
     with pytest.raises(ValueError):
         store.record(7, "x'); DROP TABLE artemis.events; --", ts=NOW)
     assert store._rows("SELECT count() AS n FROM artemis.events") == [{"n": 0}]
+
+
+def test_tactic_counts_are_per_tactic_for_one_contact_inside_the_window(store):
+    store.record(7, T1, ts=NOW - timedelta(days=4))
+    store.record(7, T1, ts=NOW - timedelta(hours=2))
+    store.record(7, T1, ts=NOW - timedelta(hours=1))
+    store.record(7, T2, ts=NOW)
+    store.record(7, labels.BENIGN, ts=NOW)
+    store.record(7, labels.UNSCORED, ts=NOW)
+    store.record(8, T3, ts=NOW)
+    assert store.tactic_counts(7, now=NOW) == {T1: 2, T2: 1}
+
+
+def test_a_contact_counts_as_alerted_only_within_the_window_after_an_alert(store):
+    assert store.alerted(7, now=NOW) is False
+    store.record_alert(7, ts=NOW - timedelta(days=1))
+    assert store.alerted(7, now=NOW) is True
+    assert store.alerted(8, now=NOW) is False
+    assert store.alerted(7, now=NOW + timedelta(days=3)) is False

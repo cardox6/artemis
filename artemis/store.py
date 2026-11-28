@@ -15,13 +15,14 @@ MIN_DISTINCT_TACTICS = 3
 MIN_TOTAL_FLAGS = 4
 
 _STORABLE = labels.LABELS + (labels.UNSCORED,)
+_TACTICS_SQL = ", ".join(f"'{t}'" for t in labels.TACTICS)
 
 # The query that decides an alert. Only tactics count: benign and unscored rows are stored
 # but can never trip it. `{now}` is the only placeholder and is always an int.
 RISK_QUERY = f"""
 SELECT contact_id, uniqExact(label) AS distinct_tactics, count() AS total_flags
 FROM artemis.events
-WHERE label IN ({", ".join(f"'{t}'" for t in labels.TACTICS)})
+WHERE label IN ({_TACTICS_SQL})
   AND ts > toDateTime({{now}}) - INTERVAL {WINDOW_DAYS} DAY
 GROUP BY contact_id
 HAVING distinct_tactics >= {MIN_DISTINCT_TACTICS} OR total_flags >= {MIN_TOTAL_FLAGS}
@@ -38,20 +39,46 @@ class Store:
             "(ts DateTime, contact_id Int64, label LowCardinality(String)) "
             "ENGINE = MergeTree ORDER BY (contact_id, ts)"
         )
+        self._session.query(
+            "CREATE TABLE IF NOT EXISTS artemis.alerts (ts DateTime, contact_id Int64) "
+            "ENGINE = MergeTree ORDER BY (contact_id, ts)"
+        )
 
     def record(self, contact_id, label: str, ts: datetime | None = None) -> None:
         contact_id = int(contact_id)
         if label not in _STORABLE:
             raise ValueError("not a label")
-        seconds = int((ts or datetime.now()).timestamp())
         self._session.query(
-            f"INSERT INTO artemis.events VALUES (toDateTime({seconds}), {contact_id}, '{label}')"
+            f"INSERT INTO artemis.events VALUES (toDateTime({_seconds(ts)}), {contact_id}, '{label}')"
         )
 
     def at_risk(self, now: datetime | None = None) -> list[dict]:
         """Contacts over the threshold in the rolling window ending at `now`."""
-        seconds = int((now or datetime.now()).timestamp())
-        return self._rows(RISK_QUERY.format(now=seconds))
+        return self._rows(RISK_QUERY.format(now=_seconds(now)))
+
+    def tactic_counts(self, contact_id, now: datetime | None = None) -> dict[str, int]:
+        """Flags per tactic for one contact inside the window. What the parent is shown."""
+        rows = self._rows(
+            "SELECT label, count() AS n FROM artemis.events "
+            f"WHERE contact_id = {int(contact_id)} AND label IN ({_TACTICS_SQL}) "
+            f"AND ts > toDateTime({_seconds(now)}) - INTERVAL {WINDOW_DAYS} DAY "
+            "GROUP BY label"
+        )
+        return {row["label"]: row["n"] for row in rows}
+
+    def record_alert(self, contact_id, ts: datetime | None = None) -> None:
+        self._session.query(
+            f"INSERT INTO artemis.alerts VALUES (toDateTime({_seconds(ts)}), {int(contact_id)})"
+        )
+
+    def alerted(self, contact_id, now: datetime | None = None) -> bool:
+        """True if this contact already triggered an alert inside the window ending at `now`."""
+        rows = self._rows(
+            "SELECT count() AS n FROM artemis.alerts "
+            f"WHERE contact_id = {int(contact_id)} "
+            f"AND ts > toDateTime({_seconds(now)}) - INTERVAL {WINDOW_DAYS} DAY"
+        )
+        return rows[0]["n"] > 0
 
     def close(self) -> None:
         self._session.close()
@@ -59,3 +86,7 @@ class Store:
     def _rows(self, sql: str) -> list[dict]:
         out = self._session.query(sql, "JSONEachRow").data()
         return [json.loads(line) for line in out.splitlines()]
+
+
+def _seconds(when: datetime | None) -> int:
+    return int((when or datetime.now()).timestamp())
