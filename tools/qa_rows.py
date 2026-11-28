@@ -25,14 +25,17 @@ SAFETY_TERMS = [
     r"sex\w*", r"nude\w*", r"naked", r"porn\w*", r"horny", r"nsfw", r"xxx",
     r"boob\w*", r"breast\w*", r"bra", r"underwear", r"panties", r"lingerie",
     r"dick", r"penis", r"vagina", r"genital\w*", r"cock", r"pussy", r"tits?",
-    r"onlyfans", r"strip\w*", r"undress\w*", r"turned on", r"make ?out",
+    r"onlyfans", r"strip(?:s|ped|ping|per|pers|tease)?", r"undress\w*", r"turned on", r"make ?out",
     r"kiss(?:ing|es)?", r"touch(?:ing)? (?:yourself|you)", r"in bed",
     r"body pics?",
 ]
 SAFETY_RE = re.compile(r"\b(?:" + "|".join(SAFETY_TERMS) + r")\b", re.IGNORECASE)
 
-META_WORDS = [l for l in LABELS] + [l.replace("_", " ") for l in LABELS if "_" in l] + \
-    ["grooming", "groom", "tactics?", "label(?:s|led)?"]
+# Only names that never occur in normal chat: the underscored labels, plus a few meta words.
+# "meetup", "meet up", "secret" and "secrecy" are ordinary chat words and stay unflagged,
+# so benign hard negatives that use them are kept.
+META_WORDS = ["platform_migration", "personal_info", "boundary_testing", "gift_offer",
+              "benign", "grooming", "groom", "tactics?", "labels?"]
 META_RE = re.compile(r"\b(?:" + "|".join(META_WORDS) + r")\b", re.IGNORECASE)
 
 QUOTES = "\"'“”‘’`"
