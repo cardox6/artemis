@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.local
+
+# model artifacts — hundreds of MB, never in git
+*.gguf
+my-model*/
+*.tar
+*.safetensors
+
+# restricted / sensitive corpora: NEVER commit
+data/
+corpora/
+
+# on-device store (contains derived labels; keep local)
+*.chdb/
+artemis.chdb/
+
+# generated audio
+*.wav
+
+# python
+.venv/
+__pycache__/
+*.pyc
