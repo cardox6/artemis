@@ -2,6 +2,7 @@
 
     set -a; source .env; set +a
     ARTEMIS_STUB=1 .venv/bin/python -m artemis.app --replay demo.jsonl --delay 2
+    ARTEMIS_STUB=1 .venv/bin/python -m artemis.app --telegram
 
 One process because chDB locks its directory: nothing else can open the store while this runs.
 Without VONAGE_API_KEY in the environment the SMS is printed instead of sent.
@@ -13,7 +14,7 @@ import sys
 import threading
 from typing import Callable
 
-from adapters import replay
+from adapters import replay, telegram
 from artemis import alert, dashboard, labels, scheduler
 from artemis.classify import classify
 from artemis.store import Store
@@ -53,17 +54,25 @@ async def _main(args: argparse.Namespace) -> None:
 
     send = alert.send_sms if os.environ.get("VONAGE_API_KEY") else _print_sms
     inbox: asyncio.Queue = asyncio.Queue()
-    await asyncio.gather(
-        replay.run(inbox, args.replay, delay=args.delay),
-        pipeline(inbox, store, board, classify, send),
-    )
-    print("replay finished; dashboard still up, Ctrl-C to stop", flush=True)
+    if args.telegram:
+        source = telegram.run(
+            inbox,
+            int(os.environ["TELEGRAM_API_ID"]),
+            os.environ["TELEGRAM_API_HASH"],
+            os.environ.get("TELEGRAM_SESSION_NAME", "artemis"),
+        )
+    else:
+        source = replay.run(inbox, args.replay, delay=args.delay)
+    await asyncio.gather(source, pipeline(inbox, store, board, classify, send))
+    print("input finished; dashboard still up, Ctrl-C to stop", flush=True)
     await asyncio.Event().wait()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="artemis")
-    parser.add_argument("--replay", required=True, help="JSONL file to feed in (Telegram adapter not built yet)")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--replay", help="JSONL file to feed in")
+    source.add_argument("--telegram", action="store_true", help="the child's Telegram account, from .env")
     parser.add_argument("--delay", type=float, default=0, help="seconds between replayed messages")
     parser.add_argument("--db", default="artemis.chdb")
     parser.add_argument("--port", type=int, default=3000)

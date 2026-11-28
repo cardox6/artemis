@@ -1,2 +1,3 @@
 chdb
 pytest
+telethon==1.45.0
