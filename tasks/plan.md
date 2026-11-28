@@ -471,3 +471,12 @@ model already served. Distil's own guidance: have it served **before** going on 
    on our tier, so there is no CLI, no arbitrary-path scanning and no `--no-snippets`. We use
    the GitHub App: push-triggered, dashboard-reported, repo-scoped.
 5. **`test.jsonl` in the public repo — ship or gitignore?** Decide at T1.3.
+6. **Tavily — deferred, not dropped.** Three separate uses with three different deadlines:
+   - **Label definitions (T1.1).** Realistically closed once T1.2 writes the dataset files —
+     `labels.py` is the contract the model, chDB schema, dashboard and alert text all read.
+   - **`task_description` + generation instructions.** Open until the **freeze at T1.5**. This
+     is the one that still has value, and the freeze is its hard deadline.
+   - **Parent guidance corpus for the dashboard** (build-time fetch cached to local JSON, never
+     a live call). No deadline at all — Phase 4 or after the hackathon.
+   It is never a source of training rows and never a scorer. It shapes the brief; the brief
+   shapes both splits.

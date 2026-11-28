@@ -1,0 +1,306 @@
+<title>How Artemis Works</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Single column of prose; each figure breaks out wide and scrolls on its own. */
+  :root{
+    --bg:#f7f8fa; --surface:#ffffff; --wash:#eef1f6;
+    --fg:#171b23; --muted:#5c6575; --line:#ccd3de;
+    --accent:#b45309; --safe:#0f7268; --safe-wash:rgba(15,114,104,.05);
+    --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --body:'Inter',-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','SF Mono',Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#10141b; --surface:#171d26; --wash:#1d242f;
+    --fg:#e8ecf2; --muted:#98a2b3; --line:#2f3946;
+    --accent:#f0a243; --safe:#4dbfb0; --safe-wash:rgba(77,191,176,.07);
+    color-scheme:dark; } }
+  :root[data-theme="dark"]{
+    --bg:#10141b; --surface:#171d26; --wash:#1d242f;
+    --fg:#e8ecf2; --muted:#98a2b3; --line:#2f3946;
+    --accent:#f0a243; --safe:#4dbfb0; --safe-wash:rgba(77,191,176,.07);
+    color-scheme:dark; }
+
+  body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.62;
+       -webkit-font-smoothing:antialiased;margin:0}
+  .page{max-width:62rem;margin:0 auto;padding-block:3rem 4rem;
+        padding-left:max(16px,env(safe-area-inset-left,0px));
+        padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--safe);margin:0 0 .7rem}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5vw,2.9rem);
+     line-height:1.08;letter-spacing:-.02em;margin:0 0 .9rem;text-wrap:balance}
+  .lede{font-size:1.1rem;color:var(--muted);max-width:40rem;margin:0}
+  h2{font-family:var(--display);font-weight:600;font-size:1.42rem;letter-spacing:-.01em;
+     margin:3.4rem 0 .5rem;text-wrap:balance}
+  h2 .num{font-family:var(--mono);font-size:.78rem;color:var(--safe);
+          display:block;margin-bottom:.3rem;letter-spacing:.1em}
+  p{max-width:40rem;margin:0 0 1rem}
+  .hr{height:1px;background:var(--line);border:0;margin:2.6rem 0 0}
+
+  figure{margin:1.8rem 0 0}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;
+          background:var(--surface);padding:1.1rem}
+  .scroll svg{display:block;min-width:46rem;width:100%;height:auto;color:var(--fg)}
+  figcaption{font-size:.86rem;color:var(--muted);margin-top:.8rem;max-width:42rem}
+  figcaption b{color:var(--fg);font-weight:600}
+
+  .steps{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.1rem;max-width:44rem}
+  .steps li{display:grid;grid-template-columns:2rem 1fr;gap:.9rem;
+            padding:.72rem 0;border-top:1px solid var(--line)}
+  .steps li:last-child{border-bottom:1px solid var(--line)}
+  .steps .k{font-family:var(--mono);font-size:.8rem;color:var(--safe);padding-top:.15rem}
+  .steps .t{min-width:0}
+  .steps .t strong{font-weight:600;display:block}
+  .steps .t span{color:var(--muted);font-size:.92rem}
+
+  .claim{border-left:3px solid var(--safe);background:var(--safe-wash);
+         padding:1rem 1.2rem;margin:1.8rem 0 0;max-width:42rem;border-radius:0 8px 8px 0}
+  .claim p{margin:0;font-size:.97rem}
+  .claim p+p{margin-top:.6rem}
+  code{font-family:var(--mono);font-size:.86em;background:var(--wash);
+       padding:.1em .35em;border-radius:4px}
+  a{color:var(--safe)}
+</style>
+
+<div class="page">
+
+  <p class="eyebrow">Artemis · Big Berlin Hack</p>
+  <h1>How Artemis Works</h1>
+  <p class="lede">A small model that lives on a child's phone, watches for the way groomers
+  actually open a conversation, and texts a parent when a pattern builds — without a single
+  message ever leaving the device.</p>
+
+  <hr class="hr">
+
+  <h2><span class="num">Figure 1</span>The live flow, end to end</h2>
+  <p>Everything inside the dashed box runs on the child's phone. The only two things that
+  ever cross out of it are an alert and a list of labels — never the words anyone wrote.</p>
+
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 900 450" role="img" aria-label="Messages arrive from Telegram onto the child's phone, where an adapter writes them to a local inbox, a scheduler polls it every two seconds, a local 610 megabyte model labels each message, labels are stored in chDB, and a risk check sends an alert to the parent's phone; only the alert and the labels cross off the device.">
+        <defs>
+          <marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="f1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        </defs>
+
+        <!-- device boundary -->
+        <rect x="16" y="92" width="572" height="330" rx="14" fill="var(--safe-wash)" stroke="var(--safe)" stroke-width="1.5" stroke-dasharray="7 5"/>
+        <text x="572" y="113" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.1" fill="var(--safe)">ON THE CHILD'S PHONE · WORKS WITH THE INTERNET OFF</text>
+
+        <!-- source -->
+        <rect x="44" y="20" width="200" height="52" rx="8" fill="var(--wash)" stroke="var(--line)"/>
+        <text x="144" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--fg)">Telegram</text>
+        <text x="144" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">messages arrive as normal</text>
+        <line x1="144" y1="72" x2="144" y2="132" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+
+        <!-- 1 -->
+        <rect x="48" y="136" width="196" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="62" y="160" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--safe)">1</text>
+        <text x="80" y="161" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Telegram adapter</text>
+        <text x="80" y="178" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">reads this phone's own chats</text>
+        <line x1="146" y1="194" x2="146" y2="218" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+
+        <!-- 2 -->
+        <rect x="48" y="222" width="196" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="62" y="246" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--safe)">2</text>
+        <text x="80" y="247" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Local inbox</text>
+        <text x="80" y="264" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">new messages wait here</text>
+        <line x1="146" y1="280" x2="146" y2="304" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+
+        <!-- 3 -->
+        <rect x="48" y="308" width="196" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="62" y="332" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--safe)">3</text>
+        <text x="80" y="333" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Scheduler</text>
+        <text x="80" y="350" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">wakes every 2 seconds</text>
+        <line x1="244" y1="337" x2="324" y2="337" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+        <text x="284" y="329" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">one message</text>
+
+        <!-- 4 -->
+        <rect x="328" y="308" width="228" height="58" rx="8" fill="var(--surface)" stroke="var(--safe)" stroke-width="1.5"/>
+        <text x="342" y="332" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--safe)">4</text>
+        <text x="360" y="333" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">The trained model</text>
+        <text x="360" y="350" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">610 MB, answers in 35 ms</text>
+        <line x1="442" y1="308" x2="442" y2="284" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+        <text x="452" y="300" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">one label</text>
+
+        <!-- 5 -->
+        <rect x="328" y="222" width="228" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="342" y="246" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--safe)">5</text>
+        <text x="360" y="247" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Label store</text>
+        <text x="360" y="264" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">labels only — never the text</text>
+        <line x1="442" y1="222" x2="442" y2="198" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+        <text x="452" y="214" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">the pattern</text>
+
+        <!-- 6 -->
+        <rect x="328" y="136" width="228" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="342" y="160" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--safe)">6</text>
+        <text x="360" y="161" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Risk check</text>
+        <text x="360" y="178" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">3+ tactics from one contact?</text>
+
+        <!-- crossings -->
+        <line x1="556" y1="165" x2="664" y2="165" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#f1b)"/>
+        <text x="610" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--accent)">alert only</text>
+        <rect x="672" y="136" width="212" height="58" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="688" y="161" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Parent's phone</text>
+        <text x="688" y="178" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">a text message, then a call</text>
+
+        <line x1="556" y1="251" x2="664" y2="251" stroke="currentColor" stroke-width="1.4" marker-end="url(#f1a)"/>
+        <text x="610" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">labels, no text</text>
+        <rect x="672" y="222" width="212" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="688" y="247" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="var(--fg)">Parent's dashboard</text>
+        <text x="688" y="264" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">who, which tactics, when</text>
+
+        <text x="302" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">What anyone actually wrote is read once in step 4 and then thrown away.</text>
+      </svg>
+    </div>
+    <figcaption><b>The dashed box is the whole product claim.</b> Six steps run on the phone with
+    no network. Two arrows leave it: an alert, and a list of labels for the parent's view. Neither
+    carries a single word of anybody's conversation.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><span class="k">1</span><span class="t"><strong>The adapter watches the chats</strong>
+      <span>It signs in as the child's own Telegram account, the same way the desktop app does.
+      There is no bot in the group, so nobody in the conversation can see it — and nobody else's
+      private chats are touched.</span></span></li>
+    <li><span class="k">2</span><span class="t"><strong>Messages land in a local inbox</strong>
+      <span>A small table on the phone. This is the seam: everything after this point has no idea
+      Telegram exists, which is why adding WhatsApp later means writing one new adapter and
+      changing nothing else.</span></span></li>
+    <li><span class="k">3</span><span class="t"><strong>A scheduler picks them up every 2 seconds</strong>
+      <span>It polls the local inbox, not Telegram. Pull the network cable and this loop keeps
+      running.</span></span></li>
+    <li><span class="k">4</span><span class="t"><strong>The model gives each message one label</strong>
+      <span>Six possible answers: keeping a secret, moving to another app, fishing for personal
+      details, testing boundaries, offering gifts or money, or nothing of concern. It reads the
+      message, returns one word, and forgets it.</span></span></li>
+    <li><span class="k">5</span><span class="t"><strong>Only the label is stored</strong>
+      <span>Who it was from, when, and which tactic. The text is never written to disk. A parent
+      reading the dashboard cannot read their child's messages — which is what makes this
+      something a teenager might actually tolerate.</span></span></li>
+    <li><span class="k">6</span><span class="t"><strong>A pattern, not a single message, raises the alarm</strong>
+      <span>One message asking where you live is a stranger being nosy. The same contact using
+      three different tactics in three days is a campaign. That distinction is the whole reason
+      this isn't just a keyword filter.</span></span></li>
+  </ol>
+
+  <hr class="hr">
+
+  <h2><span class="num">Figure 2</span>Where the model on the phone comes from</h2>
+  <p>A model small enough to run on a phone is normally too small to be any good at a job like
+  this. The trick is to not train it from scratch: a large model is asked to produce the training
+  examples, and the small one learns from those.</p>
+
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 850 190" role="img" aria-label="Three hand-written examples feed Distil Labs, which generates about seven hundred labelled examples; a small model learns from them and is packed into a single 610 megabyte file that runs offline.">
+        <defs>
+          <marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+
+        <rect x="16" y="48" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="100" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--fg)">3 examples</text>
+        <text x="100" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">written by hand</text>
+        <line x1="184" y1="82" x2="232" y2="82" stroke="currentColor" stroke-width="1.4" marker-end="url(#f2a)"/>
+        <text x="208" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">makes ~700</text>
+
+        <rect x="232" y="48" width="168" height="68" rx="8" fill="var(--wash)" stroke="var(--line)"/>
+        <text x="316" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--fg)">Distil Labs</text>
+        <text x="316" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">a big model teaches</text>
+        <line x1="400" y1="82" x2="448" y2="82" stroke="currentColor" stroke-width="1.4" marker-end="url(#f2a)"/>
+        <text x="424" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">learns</text>
+
+        <rect x="448" y="48" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <text x="532" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--fg)">Small model</text>
+        <text x="532" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">600 million settings</text>
+        <line x1="616" y1="82" x2="664" y2="82" stroke="currentColor" stroke-width="1.4" marker-end="url(#f2a)"/>
+        <text x="640" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">packs</text>
+
+        <rect x="664" y="48" width="170" height="68" rx="8" fill="var(--surface)" stroke="var(--safe)" stroke-width="1.5"/>
+        <text x="749" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--fg)">One file</text>
+        <text x="749" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">610 MB, runs offline</text>
+
+        <text x="425" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--muted)">Nobody's real messages are used anywhere in this chain.</text>
+      </svg>
+    </div>
+    <figcaption><b>Three hand-written examples become seven hundred.</b> We write three; the
+    teacher model writes the rest; the small model learns from those and ends up as a single file
+    that needs no internet. Judging asks for a measured improvement over the untrained model, so
+    the same held-out examples are run through both and the two scores published side by side.</figcaption>
+  </figure>
+
+  <hr class="hr">
+
+  <h2><span class="num">Figure 3</span>Why there is no bot in the group chat</h2>
+  <p>The obvious way to read a group conversation is to add a bot to it. We deliberately didn't,
+  and the difference is worth seeing rather than taking on trust.</p>
+
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 860 300" role="img" aria-label="Left: a bot added to the group chat is visible to everyone in it and forwards every message to Telegram's servers. Right: Artemis sits on the child's phone, adds nothing to the group, and reads only what has already arrived on that phone.">
+        <defs>
+          <marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        </defs>
+
+        <!-- Panel A -->
+        <text x="216" y="26" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--accent)">The obvious way: a bot in the group</text>
+        <rect x="16" y="40" width="400" height="240" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+        <rect x="44" y="64" width="344" height="104" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="216" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="var(--muted)">THE GROUP CHAT</text>
+        <rect x="60" y="96" width="98" height="38" rx="19" fill="var(--wash)" stroke="var(--line)"/>
+        <text x="109" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--fg)">Child</text>
+        <rect x="166" y="96" width="98" height="38" rx="19" fill="var(--wash)" stroke="var(--line)"/>
+        <text x="215" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--fg)">Stranger</text>
+        <rect x="272" y="96" width="98" height="38" rx="19" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="321" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--accent)">Bot</text>
+        <text x="216" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--accent)">everyone in the chat can see it sitting there</text>
+
+        <line x1="306" y1="134" x2="306" y2="206" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#f3b)"/>
+        <text x="296" y="176" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="var(--accent)">every message</text>
+        <rect x="218" y="208" width="176" height="52" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="306" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--fg)">Telegram's servers</text>
+        <text x="306" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">then back to us</text>
+
+        <!-- Panel B -->
+        <text x="647" y="26" text-anchor="middle" font-family="Archivo, sans-serif" font-size="13" font-weight="600" fill="var(--safe)">What Artemis does instead</text>
+        <rect x="450" y="40" width="394" height="240" rx="12" fill="var(--safe-wash)" stroke="var(--safe)" stroke-width="1.5"/>
+        <rect x="482" y="64" width="330" height="104" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text x="647" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="var(--muted)">THE GROUP CHAT</text>
+        <rect x="508" y="96" width="122" height="38" rx="19" fill="var(--wash)" stroke="var(--line)"/>
+        <text x="569" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--fg)">Child</text>
+        <rect x="644" y="96" width="122" height="38" rx="19" fill="var(--wash)" stroke="var(--line)"/>
+        <text x="705" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--fg)">Stranger</text>
+        <text x="647" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--safe)">nothing is added to the chat — there is nothing to spot</text>
+
+        <line x1="647" y1="168" x2="647" y2="206" stroke="var(--safe)" stroke-width="1.6" marker-end="url(#f3a)" color="var(--safe)"/>
+        <text x="658" y="190" font-family="Inter, sans-serif" font-size="10" fill="var(--safe)">already on this phone</text>
+        <rect x="540" y="208" width="214" height="52" rx="8" fill="var(--surface)" stroke="var(--safe)" stroke-width="1.5"/>
+        <text x="647" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--fg)">The child's own phone</text>
+        <text x="647" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">Artemis reads it here, offline</text>
+      </svg>
+    </div>
+    <figcaption><b>The difference is one box and one arrow.</b> A bot has to join the chat to read
+    it, so it is visible to the very person you are trying to catch, and it reads the messages of
+    other people who never agreed to be watched. Artemis reads what has already arrived on the
+    child's phone, so it adds no new observer and no new network hop.</figcaption>
+  </figure>
+
+  <div class="claim">
+    <p><b>Deferred, not dropped.</b> Grounding the six tactic labels in published child-safety
+    research is on the list. It has to land before the training prompt is frozen, or it cannot
+    land at all.</p>
+  </div>
+
+  <div class="claim">
+    <p><b>The honest caveat.</b> Telegram messages still travel over Telegram's servers — they
+    always did, and that is Telegram, not Artemis.</p>
+    <p>What matters is that Artemis adds nothing. It introduces no new place your child's words
+    are sent, no new company holding them, and no new account to be breached. The judging, the
+    detection and the decision all happen on a device you own, with the wifi off.</p>
+  </div>
+
+</div>
