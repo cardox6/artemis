@@ -24,3 +24,6 @@ artemis.chdb/
 __pycache__/
 *.pyc
 .aikidotmp/
+*.session
+*.session-journal
+inbox.db

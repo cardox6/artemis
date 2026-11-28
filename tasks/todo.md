@@ -21,7 +21,7 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 ## Phase 2 — End to end on a stub · 3–4 h · runs beside Phase 1 and 3
 - [ ] **T2.1** Stub classifier behind `ARTEMIS_STUB=1` — unblocks every task below, no model needed
 - [ ] **T2.2** chDB `events` + `contacts`; 3-day window query (≥3 distinct tactics **or** ≥4 flags). *No message text in any column.*
-- [ ] **T2.3** Telegram bot, privacy mode off, sees both sides; survives the model being down
+- [ ] **T2.3** Telegram **MTProto adapter** (telethon==1.45.0, child's own test account, no bot in the group) → local inbox → 2 s scheduler; survives the model being down; `.session` gitignored
 - [ ] **T2.4** Vonage SMS on threshold — real SMS, no transcript in the body, de-duplicated per window
 - [ ] **T2.5** Dashboard — counters, the firing query on screen, "never stored" panel, offline banner, phone-legible
 - [ ] **T2.6** Gradium Phonon 31M (Apache 2.0 — **not** the 40M) spoken alert, system-voice fallback

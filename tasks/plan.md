@@ -14,6 +14,13 @@ accumulate from one contact. One message never alerts — the pattern does.
 - **Per-message classification, not per-window.** Long rows cost ~16x more to generate
   ($6.50 vs $0.40 per 700), take 5x longer, force batch 4x4 and a bigger student. The 3-day
   accumulation lives in chDB instead — which is also where ClickHouse earns its track.
+- **No bot in the conversation.** A Bot API bot must be a group member to read messages, so it
+  shows in the member list — visible to the very person being detected, and it reads the
+  messages of third parties who never consented. Artemis instead runs as the child's own
+  MTProto client on the child's device, reading what has already arrived there. Artemis adds no
+  network dependency and no new observer.
+- **Adapter / scheduler split.** The scheduler polls a *local* inbox every 2 s, never Telegram.
+  Platform support is one adapter file, which is what makes the claim structural.
 - **Identity is a lookup, not a prediction.** Known-vs-unknown contact comes from a
   parent-approved list in chDB. The model only ever sees text and must not be asked who sent it.
 - **`task: question-answering` with a label mutator.** `task: classification` is rejected by
@@ -196,17 +203,27 @@ whole pipeline is testable before any model exists. Thrown away in T3.3.
 **Dependencies:** T1.1 · **Scope:** S · **Owner:** _Data_
 **Files:** `artemis/store.py`, `tests/test_store.py`
 
-### T2.3 Telegram bot as the message source
-**Description:** Long-polling bot in a group with privacy mode off, so it sees every message.
-No webhook, no tunnel, no token expiry.
+### T2.3 Telegram adapter + scheduler
+**Description:** MTProto user client (Telethon 1.45.0, **pinned**) logged in as the child's own
+test account — **not** a Bot API bot, which would be visible in the group member list and
+readable by the person being detected. The adapter writes raw messages to a local inbox; a
+scheduler polls that inbox every 2 s, classifies, and records. The adapter is the only
+Telegram-specific code: swapping platform means one new adapter and nothing else.
 **Acceptance criteria:**
-- [ ] Bot receives messages from **both** sides of a group conversation
-- [ ] Each message → `classify()` → `record()`; text held in memory only
-- [ ] Bot survives `llama-server` being down: records `unscored`, does not crash
+- [ ] Adapter sees messages from **both** sides without appearing in the group at all
+- [ ] Scheduler reads the local inbox, not Telegram — proven by feeding the inbox directly
+      with Telegram disconnected
+- [ ] Each message → `classify()` → `record()`; text held in memory and the inbox only, never
+      written to the chDB events table
+- [ ] Survives `llama-server` being down: records `unscored`, does not crash, dashboard banner
+- [ ] `telethon==1.45.0` pinned (upstream repo archived Feb 2026; v2 alpha has a different API)
+- [ ] `.session` and `api_id`/`api_hash` gitignored — a session file is a **full-account**
+      credential, strictly worse to leak than a bot token
 
-**Verification:** send 5 messages in a test group; `SELECT count() FROM artemis.events` = 5
+**Verification:** send 5 messages in a test chat; `SELECT count() FROM artemis.events` = 5; then
+`git status` clean of any `.session`
 **Dependencies:** T2.1, T2.2 · **Scope:** M · **Owner:** _Bot_
-**Files:** `bot/main.py`
+**Files:** `adapters/telegram.py`, `artemis/scheduler.py`
 
 ### T2.4 Vonage SMS on threshold
 **Description:** Threshold crossed → one SMS carrying tactic names, counts and the dashboard
@@ -435,6 +452,8 @@ model already served. Distil's own guidance: have it served **before** going on 
 | Teacher refuses to generate tactic variations | **High** — silently degrades data at hour 18 | Labels are non-explicit behavioural tactics only; generation prompt says so explicitly; T3.1 asks what the generator refused |
 | GGUF pipeline fails first time | **High** — no offline demo | Run it Saturday evening while Distil staff are on site (T3.2) |
 | Venue wifi blocks phone→laptop | **High** — kills the SMS-to-dashboard beat | Phone hotspot (T4.4), `cloudflared` as fallback |
+| Telegram flags the test account for automation | Med — demo message source dies | Burner accounts only, never a real one; make a spare pair; pre-pull demo history so a live block is survivable |
+| `.session` committed to the public repo | **High** — full account takeover | Gitignored in advance; T4.5 secrets scan with full git history |
 | Synthetic groomers are cartoonishly blatant | Med — model fails on subtle cases | Anti-leakage validator clause; generation prompt demands subtle-and-passing; register mutator crosses all labels |
 | Single-message demo looks like a regex | Med — undersells the whole architecture | Escalation ladder (T4.3) + the benign-but-scary negative |
 | Python 3.9 breaks merge/convert | Med | uv + 3.12 in T0.2, before anything depends on it |
