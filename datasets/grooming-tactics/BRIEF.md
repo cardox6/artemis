@@ -17,6 +17,7 @@ One message gets exactly one label.
 
 | Label | What it is |
 |---|---|
+| `meetup` | Asking to meet in person: a place or time, coming over, picking them up, paying for travel |
 | `secrecy` | Asking the child to keep the conversation, relationship or a plan hidden |
 | `platform_migration` | Moving the chat somewhere less observed — another app, DM, private server, call |
 | `personal_info` | Probing for school, address, routine, who they live with, when adults are out |
