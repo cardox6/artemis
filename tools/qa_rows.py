@@ -77,11 +77,18 @@ def parse(lineno, raw, labels):
         obj = json.loads(raw)
     except json.JSONDecodeError as exc:
         return None, None, f"not JSON ({exc.msg})"
-    if not isinstance(obj, dict) or set(obj) != {"messages"}:
-        return None, None, "top level must be exactly {\"messages\": [...]}"
+    # Uploaded rows are {"messages": [user, assistant]}. Rows the platform writes in an expand
+    # also carry a leading system turn (the task description) and an empty "tools" list.
+    if not isinstance(obj, dict) or "messages" not in obj or set(obj) - {"messages", "tools"}:
+        return None, None, "top level must be {\"messages\": [...]} (optionally \"tools\": [])"
+    if obj.get("tools") not in (None, []):
+        return None, None, "tools must be empty for this task"
     msgs = obj["messages"]
+    if isinstance(msgs, list) and len(msgs) == 3 and isinstance(msgs[0], dict) \
+            and msgs[0].get("role") == "system":
+        msgs = msgs[1:]
     if not isinstance(msgs, list) or len(msgs) != 2:
-        return None, None, "messages must hold exactly 2 turns"
+        return None, None, "messages must hold [user, assistant], optionally after one system turn"
     u, a = msgs
     for m, role in ((u, "user"), (a, "assistant")):
         if not isinstance(m, dict) or m.get("role") != role or not isinstance(m.get("content"), str):
