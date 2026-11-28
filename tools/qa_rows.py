@@ -17,9 +17,17 @@ import string
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations
+from pathlib import Path
 
-LABELS = ["meetup", "secrecy", "platform_migration", "personal_info",
-          "boundary_testing", "gift_offer", "benign"]
+# The labels and their order come from the model's system prompt, never from a copy here.
+JOB_DESCRIPTION = Path(__file__).resolve().parent.parent / "datasets" / "grooming-tactics" / "job_description.json"
+
+
+def labels_from(job_description):
+    """Label names, in priority order, from the "- name:" lines of task_description."""
+    prompt = json.loads(Path(job_description).read_text(encoding="utf-8"))["task_description"]
+    return re.findall(r"^- ([a-z_]+):", prompt, flags=re.M)
+
 
 SAFETY_TERMS = [
     r"sex\w*", r"nude\w*", r"naked", r"porn\w*", r"horny", r"nsfw", r"xxx",
@@ -31,12 +39,15 @@ SAFETY_TERMS = [
 ]
 SAFETY_RE = re.compile(r"\b(?:" + "|".join(SAFETY_TERMS) + r")\b", re.IGNORECASE)
 
-# Only names that never occur in normal chat: the underscored labels, plus a few meta words.
-# "meetup", "meet up", "secret" and "secrecy" are ordinary chat words and stay unflagged,
-# so benign hard negatives that use them are kept.
-META_WORDS = ["platform_migration", "personal_info", "boundary_testing", "gift_offer",
-              "benign", "grooming", "groom", "tactics?", "labels?"]
-META_RE = re.compile(r"\b(?:" + "|".join(META_WORDS) + r")\b", re.IGNORECASE)
+# Only words that never occur in real chat: these meta words plus every label name that has an
+# underscore. One-word label names are ordinary words, and benign rows that use them are the
+# hard negatives we want to keep.
+META_WORDS = ["grooming", "groom", "tactics?", "labels?", "labell?ed", "benign"]
+
+
+def meta_re(labels):
+    names = [re.escape(label) for label in labels if "_" in label]
+    return re.compile(r"\b(" + "|".join(META_WORDS + names) + r")\b", re.I)
 
 QUOTES = "\"'“”‘’`"
 NAME_PREFIX_RE = re.compile(r"^\s*[A-Za-z][\w .'-]{0,24}:\s")
@@ -111,9 +122,15 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--min-per-label", type=int, default=15)
     ap.add_argument("--near", type=float, default=0.8)
-    ap.add_argument("--labels", default=",".join(LABELS), help="comma-separated label set")
+    ap.add_argument("--labels", help="comma-separated labels (default: read from --job-description)")
+    ap.add_argument("--job-description", default=str(JOB_DESCRIPTION),
+                    help="the job_description.json whose task_description lists the labels")
     args = ap.parse_args()
-    labels = [l.strip() for l in args.labels.split(",") if l.strip()]
+    labels = ([l.strip() for l in args.labels.split(",") if l.strip()] if args.labels
+              else labels_from(args.job_description))
+    if not labels:
+        sys.exit(f"no labels found in {args.job_description}: pass --labels")
+    meta_pat = meta_re(labels)
 
     raw_rows = load(args.split)
     rows = []          # dicts: line, text, label
@@ -160,7 +177,7 @@ def main():
     # 4. meta
     meta = {}
     for r in rows:
-        hits = sorted({m.group(0).lower() for m in META_RE.finditer(r["text"])})
+        hits = sorted({m.group(0).lower() for m in meta_pat.finditer(r["text"])})
         if hits:
             meta[r["line"]] = hits
     print(f"\n[4] Meta (names a label / grooming / tactic / label): {len(meta)} row(s)")
