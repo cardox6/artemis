@@ -14,6 +14,7 @@ text, and the scheduler records it as unscored.
 """
 import asyncio
 import sys
+import time
 from typing import Callable
 
 from telethon import TelegramClient, events
@@ -35,12 +36,18 @@ async def to_message(event, transcribe: Callable[[bytes], str] | None = None) ->
 
 
 async def _transcribe(event, transcribe: Callable[[bytes], str]) -> str | None:
+    """Logs the outcome, never the transcript: message text is not written anywhere."""
+    started = time.monotonic()
     try:
         audio = await event.download_media(file=bytes)
-        return await asyncio.to_thread(transcribe, audio)
+        text = await asyncio.to_thread(transcribe, audio)
     except OSError as error:
-        print(f"voice note not transcribed: {error}", file=sys.stderr)
+        print(f"voice note from {event.sender_id}: transcription FAILED ({error}); recorded as unscored",
+              file=sys.stderr, flush=True)
         return None
+    print(f"voice note from {event.sender_id}: transcribed, {len(text.split())} words, "
+          f"{time.monotonic() - started:.1f}s", flush=True)
+    return text
 
 
 async def run(

@@ -43,6 +43,23 @@ def test_a_voice_note_that_cannot_be_transcribed_is_passed_on_without_text():
     assert convert(event("", 42, voice=object()), transcribe) == Message(42, None, known=False)
 
 
+def test_a_transcribed_voice_note_is_logged_without_its_text(capsys):
+    convert(event("", 42, voice=object()), lambda audio: "dont tell your mum")
+    log = capsys.readouterr().out
+    assert "voice note from 42: transcribed, 4 words" in log
+    assert "dont tell" not in log
+
+
+def test_a_failed_voice_note_is_logged_with_the_reason(capsys):
+    def transcribe(audio):
+        raise OSError("gradium unreachable")
+
+    convert(event("", 42, voice=object()), transcribe)
+    log = capsys.readouterr().err
+    assert "voice note from 42: transcription FAILED (gradium unreachable)" in log
+    assert "unscored" in log
+
+
 def test_a_voice_note_is_skipped_when_transcription_is_off():
     assert convert(event("", 42, voice=object())) is None
 
