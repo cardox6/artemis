@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-28 22:50 (1,514 training rows generated and checked; no training yet, so student scores are TBD)
+Last updated: 2026-11-28 23:35 (iteration 1 results as they finish: see Benchmarks at the end)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -27,8 +27,8 @@ training rows); treat every score as an upper bound on real-world quality.
 | Dry-run price | $0.06 | $0.08 | $0.24 |
 
 Estimated spend so far, from dry-run prices: test samples and full test run $0.38, teacher round 1 $1.44, training smokes $0.14,
-1,500 training rows $0.73. Training $0.38.
-**Total about $3.07.** The balance command still shows $200.00, so no charge has been seen there yet.
+1,500 training rows $0.73. Training $0.38,
+benchmark trainings $0.43, teacher on the challenge set $0.43. **Total about $3.93.** The balance command still shows $200.00, so no charge has been seen there yet.
 
 After an 8-row demo holdout, the full run leaves 231 rows; every tactic keeps at least 18. Rows and reviews:
 [`datasets/grooming-tactics/runs/`](../datasets/grooming-tactics/runs/README.md).
@@ -78,7 +78,7 @@ messages. A high student score here will show that it learned the task as writte
 | "?" share, personal_info vs benign | 61% vs 13% | 40% vs 17% | 38% vs 22% |
 | Near-duplicates of test or challenge rows | 0 | 0 | 0 |
 
-Iteration 1 is training on Dataset `59dfa2e8-90e3-45bb-866a-e8c11a5db54f` (1,510 rows after dropping 4, plus 3 seeds):
+Iteration 1 trained on Dataset `59dfa2e8-90e3-45bb-866a-e8c11a5db54f` (1,510 rows after dropping 4, plus 3 seeds):
 Qwen3-0.6B `c6d37fb0-8bff-49f3-af8a-673d846b7fa0` and Qwen3.5-0.8B `84e69ec4-4e70-4817-b517-adc0cf7b8ed9`, $0.19 each.
 
 ## Challenge set (separate score)
@@ -139,3 +139,34 @@ Rows the teacher refused or the validator rejected, with the reason where the jo
 | Run | Requested | Kept | Refused / rejected | Reason |
 |---|---|---|---|---|
 | TBD | TBD | TBD | TBD | TBD |
+
+<!-- benchmarks:start (written by tools/collect_iter1.py) -->
+## Benchmarks
+
+Iteration 1, 231 test rows. Every training run is listed.
+
+| Model | Run | Base | Tuned (platform exact match) | Tuned, our parse (95% interval) | Macro F1 | Missed tactics | False alarms |
+|---|---|---|---|---|---|---|---|
+| Qwen3.5-0.8B | main-1510 | 100/231 (43.3%) | 219/231 (94.8%) | 220/231 (91.7 to 97.3%) | 0.950 | 8/153 | 0/78 |
+
+Still running or not collected: Qwen3-0.6B main-1510, Qwen3-0.6B repeat-1510, Qwen3-0.6B curve-250, Qwen3-0.6B curve-500, Qwen3-0.6B curve-1000.
+
+Teacher (GLM 5.3 low-thinking): test-231 run A 230/231; test-231 run B 231/231; challenge run A 68/72.
+
+Teacher errors on the challenge set: two boundary_testing rows called gift_offer, one platform_migration row called personal_info (two tactics in one
+message, the priority order decides), and one benign row called boundary_testing. Nothing was changed because of them.
+
+![Accuracy](benchmarks/accuracy.png)
+
+![F1 per label, tuned](benchmarks/f1_per_label.png)
+
+![Question-mark cue](benchmarks/question_mark_cue.png)
+
+**What these show.** The base students mostly fail the task as written and the tuned ones mostly do it, on text from a different generator than the training rows.
+
+**What they don't.** The test set is synthetic and easy (the teacher gets 230 and 231 of 231), and no person has read it. Small differences between runs may be noise.
+Tactics have 18 to 35 test rows each. Our parse ignores case and trailing punctuation, so it can differ from the platform's exact match by a row.
+The platform gives no per-row answers for base students, so their per-label numbers are blank. Curve runs also train for fewer steps.
+
+Data: [`benchmarks.csv`](benchmarks/benchmarks.csv), [`data_quality.csv`](benchmarks/data_quality.csv), confusion files in `benchmarks/confusion/`.
+<!-- benchmarks:end -->

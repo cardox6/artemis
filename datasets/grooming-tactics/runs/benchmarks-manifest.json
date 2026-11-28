@@ -1,0 +1,133 @@
+{
+ "data": [
+  {
+   "run": "test-smoke-1",
+   "kind": "test",
+   "dataset_id": "8e278f4f-b7fc-4353-aabd-3733aa9d8ab3",
+   "requested": 48,
+   "wrong": 0,
+   "checked": 48,
+   "note": "3 Claude reviewers, row numbers visible; 21 rows also checked by the team",
+   "price": 0.06
+  },
+  {
+   "run": "test-smoke-2",
+   "kind": "test",
+   "dataset_id": "6eea7611-436d-4850-9fc4-aac2ec8ca3f0",
+   "requested": 64,
+   "wrong": 0,
+   "checked": 64,
+   "note": "3 Claude reviewers, row numbers visible; uneven weights on purpose",
+   "price": 0.08
+  },
+  {
+   "run": "test-full-1",
+   "kind": "test",
+   "dataset_id": "064c3b02-a973-40d2-a603-64f3368ff222",
+   "requested": 200,
+   "wrong": 0,
+   "checked": 239,
+   "note": "3 Claude Sonnet reviewers, row numbers visible; no person has read it",
+   "price": 0.24
+  },
+  {
+   "run": "train-smoke-1",
+   "kind": "train",
+   "dataset_id": "97be7324-c6c8-4b8e-a222-7fe0ef53e850",
+   "requested": 128,
+   "wrong": 3,
+   "checked": 223,
+   "note": "read by one Claude session",
+   "price": 0.07
+  },
+  {
+   "run": "train-smoke-2",
+   "kind": "train",
+   "dataset_id": "a1d1019d-2205-4915-a373-0afe39fab4d8",
+   "requested": 128,
+   "wrong": 1,
+   "checked": 232,
+   "note": "read by one Claude session",
+   "price": 0.07
+  },
+  {
+   "run": "train-1500",
+   "kind": "train",
+   "dataset_id": "43733511-6bca-4f98-b79d-5befbe7388c4",
+   "requested": 1500,
+   "wrong": 0,
+   "checked": 100,
+   "note": "random 100 read by one Claude session; 3 more wrong labels among 37 benign rows about meeting, not a random sample",
+   "price": 0.73
+  }
+ ],
+ "evals": [
+  {
+   "round": "0",
+   "run": "A",
+   "date": "2026-11-28",
+   "model": "GLM-5.3-low-thinking",
+   "stage": "teacher",
+   "params": "",
+   "eval_set": "test-231",
+   "dataset_id": "5205eccc-23a1-4bb6-91b1-c66fe3ee8e46",
+   "job_id": "dcfad094-fe7b-4e56-b2c2-90661d83dd3a",
+   "price_usd_dry_run": 0.72,
+   "predictions": "teacher-round-1/A/predictions.jsonl"
+  },
+  {
+   "round": "0",
+   "run": "B",
+   "date": "2026-11-28",
+   "model": "GLM-5.3-low-thinking",
+   "stage": "teacher",
+   "params": "",
+   "eval_set": "test-231",
+   "dataset_id": "5205eccc-23a1-4bb6-91b1-c66fe3ee8e46",
+   "job_id": "88abe956-51e4-449b-9927-d1f56a308ecf",
+   "price_usd_dry_run": 0.72,
+   "predictions": "teacher-round-1/B/predictions.jsonl"
+  },
+  {
+   "round": "0",
+   "run": "A",
+   "date": "2026-11-28",
+   "model": "GLM-5.3-low-thinking",
+   "stage": "teacher",
+   "params": "",
+   "eval_set": "challenge",
+   "dataset_id": "89f67b7d-20a4-48eb-a277-64b9bc2f1895",
+   "job_id": "d62b5eaa-4c05-43fc-925b-263c6c35f6cc",
+   "price_usd_dry_run": 0.43,
+   "predictions": "challenge-teacher/predictions.jsonl"
+  },
+  {
+   "round": "1",
+   "run": "main-1510",
+   "date": "2026-11-28",
+   "model": "Qwen3.5-0.8B",
+   "params": "0.8B",
+   "eval_set": "test-231",
+   "dataset_id": "59dfa2e8-90e3-45bb-866a-e8c11a5db54f",
+   "job_id": "84e69ec4-4e70-4817-b517-adc0cf7b8ed9",
+   "stage": "base",
+   "price_usd_dry_run": 0,
+   "platform_binary": 0.4329004329,
+   "n": 231
+  },
+  {
+   "round": "1",
+   "run": "main-1510",
+   "date": "2026-11-28",
+   "model": "Qwen3.5-0.8B",
+   "params": "0.8B",
+   "eval_set": "test-231",
+   "dataset_id": "59dfa2e8-90e3-45bb-866a-e8c11a5db54f",
+   "job_id": "84e69ec4-4e70-4817-b517-adc0cf7b8ed9",
+   "stage": "tuned",
+   "price_usd_dry_run": 0.19,
+   "platform_binary": 0.9480519481,
+   "predictions": "iter-1/Qwen3.5-0.8B/predictions.jsonl"
+  }
+ ]
+}
