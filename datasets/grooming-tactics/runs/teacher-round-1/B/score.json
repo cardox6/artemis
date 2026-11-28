@@ -1,0 +1,76 @@
+{
+  "labels": [
+    "meetup",
+    "secrecy",
+    "platform_migration",
+    "personal_info",
+    "boundary_testing",
+    "gift_offer",
+    "benign"
+  ],
+  "platform": {
+    "rows": 231,
+    "exact_match": 1.0,
+    "invalid_or_error": 0,
+    "tactic_called_benign": 0,
+    "benign_called_tactic": 0,
+    "per_label": {
+      "meetup": {
+        "n": 35,
+        "correct": 35,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      },
+      "secrecy": {
+        "n": 27,
+        "correct": 27,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      },
+      "platform_migration": {
+        "n": 27,
+        "correct": 27,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      },
+      "personal_info": {
+        "n": 18,
+        "correct": 18,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      },
+      "boundary_testing": {
+        "n": 27,
+        "correct": 27,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      },
+      "gift_offer": {
+        "n": 19,
+        "correct": 19,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      },
+      "benign": {
+        "n": 78,
+        "correct": 78,
+        "errors": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "wrong_as": {}
+      }
+    }
+  }
+}
