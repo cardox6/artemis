@@ -9,7 +9,7 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 - [ ] **T0.3** Team pushed to `sneharao/artemis`; Aikido **GitHub App** connected (Local Scanner is tier-gated); `artemis` shows a completed scan in the Aikido feed
 
 ## Phase 1 — Contract + critical path · 90 min · Distil owner
-- [ ] **T1.1** `artemis/labels.py` — 6 labels, tie-break order, parent phrasing. *No label string outside this file.*
+- [ ] **T1.1** `artemis/labels.py` — 7 labels (meetup first), tie-break order, parent phrasing incl. meetup. *No label string outside this file.*
 - [ ] **T1.2** `config.yaml` + `job_description.json` + 3 seed rows. `task: question-answering`, 2 mutators, validator clauses
 - [ ] **T1.3** Generate 100–150 **test** rows via the CLI make-rows protocol (not hand-written)
 - [ ] ⛔ **T1.4 GATE** — team reads 20 test rows aloud; disputes resolved into `task_description`

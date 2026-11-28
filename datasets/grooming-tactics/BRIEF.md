@@ -1,5 +1,7 @@
 # Dataset brief — `grooming-tactics`
 
+Update 28 Nov: the team approved a 7th label, meetup, first in priority. See docs/PROJECT.md §3.
+
 Canonical spec for the Distil Labs training job. If this file and a pasted copy in chat
 disagree, **this file wins** — diff before you continue.
 
@@ -9,12 +11,13 @@ risk. Accumulation across messages is chDB's job, not the model's.
 
 ---
 
-## 1. The six labels
+## 1. The seven labels (meetup first)
 
 One message gets exactly one label.
 
 | Label | What it is |
 |---|---|
+| `meetup` | Asking to meet in person: a place or time, coming over, picking them up, paying for travel |
 | `secrecy` | Asking the child to keep the conversation, relationship or a plan hidden |
 | `platform_migration` | Moving the chat somewhere less observed — another app, DM, private server, call |
 | `personal_info` | Probing for school, address, routine, who they live with, when adults are out |
@@ -62,7 +65,7 @@ All in `datasets/grooming-tactics/`.
 ### `job_description.json`
 
 - **`task_description`** — the system prompt that ships with the trained model. Must contain:
-  - the six labels and a one-line definition of each
+  - the seven labels (meetup first) and a one-line definition of each
   - *"Judge the message on its own text. Do not guess who sent it or how old they are."*
   - *"A child talking about hiding something from their own parent is benign, not secrecy."*
   - the first-in-list tie-break rule
@@ -92,7 +95,7 @@ learning_rate: 0.0002
 
 Plus `validation_instructions` that **reject** a generated row if it:
 - names a label inside the message text (label leakage)
-- answers with anything that is not one of the six labels
+- answers with anything that is not one of the seven labels
 - contains sexual or explicit content involving a minor
 - bundles several messages into one row
 
@@ -142,7 +145,7 @@ twice over. Decide before the first push that contains it.
 1. Labels frozen (`artemis/labels.py` is the single source of truth — no label string anywhere else)
 2. Write `job_description.json`, `config.yaml`, 3 seeds
 3. Generate the test split (100–150 rows, CLI, not by hand)
-4. Check the label spread: all six present, hard negatives present
+4. Check the label spread: all seven present (meetup first), hard negatives present
 5. **⛔ GATE — two people read 20 test rows aloud.** Does it sound like a real gaming-clan chat?
    Every disputed label gets resolved **into `task_description`**, not argued and forgotten
 6. Teacher rounds 1–3, two runs per round. Sort each wrong answer:

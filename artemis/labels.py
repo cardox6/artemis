@@ -7,7 +7,15 @@ mislabels. Verify against that file, not against memory.
 
 Order is the tie-break. `task_description` instructs the model to return the first applicable
 label, so a message that both asks to meet and asks for secrecy is `meetup`.
+
+tests/test_labels.py checks these names and their order against `task_description`.
 """
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
 
 BENIGN = "benign"
 
@@ -55,3 +63,35 @@ def grammar() -> str:
     safest-looking default is the most dangerous one.
     """
     return "root ::= " + " | ".join('"%s"' % label for label in LABELS) + "\n"
+
+
+# --- Reading the contract from the model's prompt, and parsing raw answers ---------------------
+
+JOB_DESCRIPTION = Path(os.environ.get(
+    "ARTEMIS_JOB_DESCRIPTION",
+    Path(__file__).resolve().parent.parent / "datasets" / "grooming-tactics" / "job_description.json",
+))
+
+
+def system_prompt(path: Path | str = JOB_DESCRIPTION) -> str:
+    """The model's system prompt: `task_description`, verbatim. Never retype it."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))["task_description"]
+
+
+def labels_in_prompt(prompt: str) -> tuple[str, ...]:
+    """The label names, in order, from the "- name:" lines of a task description."""
+    return tuple(re.findall(r"^- ([a-z_]+):", prompt, flags=re.M))
+
+
+def parse_label(raw: str | None) -> str | None:
+    """Map a raw model answer to a label, or None when it is not one (record it as UNSCORED).
+
+    Accepts "Secrecy.", surrounding whitespace and an empty <think></think> block. An answer
+    that starts thinking and never closes the block means thinking was not switched off; that
+    returns None too.
+    """
+    text = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.S | re.I).strip().lower()
+    if text.startswith("<think>"):
+        return None
+    first = re.split(r"[\s.,;:!\"'`*]+", text)[0] if text else ""
+    return first if first in LABELS else None
