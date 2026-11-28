@@ -1,0 +1,30 @@
+{
+ "written": 72,
+ "agreed": 72,
+ "agreed_unanimous": 66,
+ "contested": 0,
+ "agreed_per_label": {
+  "meetup": 6,
+  "secrecy": 7,
+  "platform_migration": 7,
+  "personal_info": 7,
+  "boundary_testing": 6,
+  "gift_offer": 7,
+  "benign": 32
+ },
+ "contested_per_intended_label": {
+  "meetup": 0,
+  "secrecy": 0,
+  "platform_migration": 0,
+  "personal_info": 0,
+  "boundary_testing": 0,
+  "gift_offer": 0,
+  "benign": 0
+ },
+ "judge_matches_intended": {
+  "opus": 72,
+  "sonnet": 72,
+  "haiku": 66
+ },
+ "rows_any_judge_unrealistic": 0
+}

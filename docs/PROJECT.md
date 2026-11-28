@@ -5,7 +5,7 @@ It is written for two readers: a teammate who joins mid-weekend and needs to get
 and a judge or partner who asks "how do you know it works?" Keep it current: when a decision
 changes, change it here in the same commit.
 
-> Status (28 Nov 2026): dataset and test-set generation in progress. No model trained yet.
+> Status (28 Nov 2026, 22:50): test set built, prompt frozen, 1,514 training rows generated. No model trained yet.
 > Nothing below is a measured result until it appears in [`results.md`](results.md).
 
 ---
@@ -164,8 +164,8 @@ gates and protocols. In short:
    `benign`). The platform generates everything else.
 2. **Test set first.** A separate config (`datasets/grooming-tactics/test-gen/`) with its own
    teacher, mutator wording and chat settings (in-game DMs, school Discord, Roblox and
-   Minecraft servers, clan groups). Generated as a small smoke, checked, then grown to ~160
-   rows.
+   Minecraft servers, clan groups). Generated as a small smoke, checked, then grown to 239
+   rows (8 held out for the demo, 231 to score).
 3. **Checks on every batch, before anyone relies on it:**
    - `tools/qa_rows.py`: schema, rows per label, a safety screen (flagged rows are dropped and
      their text is never printed), label names leaking into messages, formatting artefacts,
@@ -179,11 +179,14 @@ gates and protocols. In short:
      chat say this?"
 4. **Teacher rounds.** Score the teachers on the agreed test set twice per round; the spread
    between runs is our noise floor. Freeze `task_description` on the best round.
-5. **Iteration 1 (smaller, faster):** ~500 generated train rows, `Qwen3-0.6B` only, then
-   the offline PAN-2012 replay (§ 5) to see how it behaves on real text.
+5. **Iteration 1:** ~1,500 generated train rows after two training smokes, both students at once,
+   then the offline PAN-2012 replay (§ 5) to see how it behaves on real text.
 6. **Iterate on the data**, one change at a time, driven by error analysis. Training data
    only grows; top-ups target one failure mode (300–700 rows).
-7. **Full run:** ~1,500 rows, both students. Total generated rows capped at 3,000.
+7. **Cap:** at most 3,000 generated training rows in total.
+
+A separate **challenge set** (`datasets/grooming-tactics/challenge/`, 72 hard messages) is its own score,
+never used for training or choosing a model. Claude models wrote and judged it; no person has checked it yet.
 
 ### Hard negatives are the point
 
@@ -213,8 +216,7 @@ a tell.
   text (how often it flags known predatory lines vs. ordinary chat). The replay prints
   **aggregate counts only**; no message text is printed, logged, stored or shared, and all
   outputs stay in the git-ignored `data/` folder. The script is `tools/pan12_replay.py`.
-  *Status: blocked, the local copies of the corpus are corrupt and must be re-downloaded
-  from the official source.*
+  *Status: the re-downloaded corpus is verified; the replay waits for the first trained model.*
 - **Repo hygiene.** `.gitignore` excludes `.env`, `data/`, model files (`*.gguf`,
   `my-model*`), archives (`*.zip`) and `pan12*`. `.gitattributes` forces LF line endings on
   all dataset and config files so Windows checkouts do not corrupt the JSONL.
@@ -228,7 +230,7 @@ at **$0.06**. Every platform job is priced with `--dry-run` before submission an
 |---|---|
 | Credit available | $200 ($50 signup + $150 hackathon credit) |
 | Agreed spend without asking | up to $60 total, no single job over $15 |
-| Spent so far | $0.38 (dry-run prices of two test samples and the full test run) |
+| Spent so far | about $2.69 by dry-run prices (see `results.md`); the balance still shows $200.00 |
 
 ## 7. Working setup (for teammates)
 
@@ -257,7 +259,7 @@ Sign in once with `distil auth` (device-code flow in the browser). Check credit 
 | `tests/test_labels.py` | checks `labels.py` against the model's prompt: `python -m unittest discover -s tests` | yes |
 | `tools/qa_rows.py` | local QA for any split file; reads the labels from `job_description.json` (stdlib only) | yes |
 | `tools/score_labels.py` | per-label errors from platform predictions, and the laptop-vs-platform parity check (stdlib only) | yes |
-| `tools/merge_lora.py` | merges the distil LoRA adapter into its base for GGUF conversion (plan T3.2) | yes |
+| `tools/merge_lora.py` | superseded by `examples/tools/merge.py` in the distil hackathon repo: this one can't load Qwen3.5 | yes |
 | `tools/pan12_replay.py` | offline PAN-2012 replay, aggregate counts only (stdlib only) | yes |
 | `tools/distil-docker/` | the Dockerfile for running the distil CLI on Windows | yes |
 | `docs/` | this file, `research.md` (evidence and sources) and `results.md` | yes |

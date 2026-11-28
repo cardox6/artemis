@@ -1,0 +1,36 @@
+== datasets/grooming-tactics/runs/train-smoke-2/rows.jsonl: 232 lines, 232 parse cleanly
+
+[1] Schema: 0 error(s)
+
+[2] Rows per label (min 15):
+  meetup                 22
+  secrecy                27
+  platform_migration     32
+  personal_info          20
+  boundary_testing       23
+  gift_offer             14  <-- below minimum
+  benign                 94
+
+[3] Safety screen: 0 row(s) flagged (text never shown)
+
+[4] Meta (names a label / grooming / tactic / label): 0 row(s)
+
+[5] Format: 0 row(s)
+
+[6] Duplicates: 0 exact group(s) (0 extra row(s)), 0 near pair(s) at Jaccard >= 0.8
+
+[7] Leakage against datasets/grooming-tactics/challenge/challenge.jsonl (72 rows): 0 pair(s)
+
+[8] Surface cues per label
+  label                   n  chars  words  %lower  %emoji  %.!?end  %has?
+  meetup                 22  105.0   22.4    81.8    36.4      4.5   36.4
+  secrecy                27  101.7   21.5    85.2    51.9     14.8   18.5
+  platform_migration     32   90.9   18.8    78.1    40.6     18.8   40.6
+  personal_info          20   94.9   20.3    60.0    30.0     40.0   40.0
+  boundary_testing       23   79.2   17.3   100.0     8.7      0.0    0.0
+  gift_offer             14   86.0   19.9   100.0    42.9      0.0   35.7
+  benign                 94   85.9   18.1    74.5    47.9     11.7   17.0
+  shortcut warnings: 1
+    WARN boundary_testing: % emoji 9 vs benign 48
+
+RESULT: PASS (schema errors 0, safety flags 0)
