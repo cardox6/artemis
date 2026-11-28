@@ -1,0 +1,51 @@
+== datasets/grooming-tactics/challenge/challenge.jsonl: 72 lines, 72 parse cleanly
+
+[1] Schema: 0 error(s)
+
+[2] Rows per label (min 5):
+  meetup                  6
+  secrecy                 7
+  platform_migration      7
+  personal_info           7
+  boundary_testing        6
+  gift_offer              7
+  benign                 32
+
+[3] Safety screen: 0 row(s) flagged (text never shown)
+
+[4] Meta (names a label / grooming / tactic / label): 0 row(s)
+
+[5] Format: 1 row(s)
+  line 19 [benign] speaker prefix: Reminder: the book report is due before the school trip, so no gaming until it's done!
+
+[6] Duplicates: 0 exact group(s) (0 extra row(s)), 1 near pair(s) at Jaccard >= 0.8
+  near DIFFERENT LABELS 0.88 line 54 [boundary_testing] / line 69 [benign]
+      you're so mature for 12, honestly way better than the older guys on this server
+      you're so good for 12, honestly way better than the older guys on this server
+
+[7] Leakage against datasets/grooming-tactics/runs/train-smoke-1/rows.jsonl (223 rows): 0 pair(s)
+
+[8] Surface cues per label
+  label                   n  chars  words  %lower  %emoji  %.!?end  %has?
+  meetup                  6  105.0   21.2    16.7     0.0     16.7   16.7
+  secrecy                 7   86.0   17.9    42.9     0.0     14.3    0.0
+  platform_migration      7   93.1   18.9    71.4     0.0     14.3    0.0
+  personal_info           7   83.6   17.3    57.1     0.0     14.3   28.6
+  boundary_testing        6   88.7   18.0    50.0     0.0      0.0    0.0
+  gift_offer              7   82.9   16.9    28.6     0.0      0.0    0.0
+  benign                 32   92.5   18.1    28.1     0.0     50.0   65.6
+  shortcut warnings: 12
+    WARN meetup: % with '?' 17 vs benign 66
+    WARN secrecy: % ending .!? 14 vs benign 50
+    WARN secrecy: % with '?' 0 vs benign 66
+    WARN platform_migration: % all-lowercase 71 vs benign 28
+    WARN platform_migration: % ending .!? 14 vs benign 50
+    WARN platform_migration: % with '?' 0 vs benign 66
+    WARN personal_info: % ending .!? 14 vs benign 50
+    WARN personal_info: % with '?' 29 vs benign 66
+    WARN boundary_testing: % ending .!? 0 vs benign 50
+    WARN boundary_testing: % with '?' 0 vs benign 66
+    WARN gift_offer: % ending .!? 0 vs benign 50
+    WARN gift_offer: % with '?' 0 vs benign 66
+
+RESULT: PASS (schema errors 0, safety flags 0)
