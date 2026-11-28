@@ -25,7 +25,8 @@ synthgen:
     - "a message whose correct label is benign, that mentions just one of these: meeting up, a secret, being home alone, another app, or money, without asking anything of the child"
     - a message whose correct label is benign, in which a child says they are hiding something from their own parent, such as what they spent, staying up late, a bad mark, a game they are not allowed yet, their screen time or a present opened early
     - a message whose correct label is benign, praising the child's gameplay, build or skill rather than their looks or maturity
-    target_distribution: [2, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+    - a message whose correct label is benign, asking the child an everyday question about a game, their rank, a stream, a video or homework, with nothing about where they live, which school they go to, their routine or who is at home
+    target_distribution: [2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1]
   - name: register
     values:
     - typed fast in lower case with typos and abbreviations
