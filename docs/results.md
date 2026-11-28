@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-28 22:00 (teacher round 1 done and prompt frozen; no training yet, so student scores are TBD)
+Last updated: 2026-11-28 22:30 (prompt frozen, two training smokes done; no training yet, so student scores are TBD)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -26,7 +26,8 @@ training rows); treat every score as an upper bound on real-world quality.
 | "?" share, personal_info vs benign | - | 75% vs 8% | 37% vs 5% |
 | Dry-run price | $0.06 | $0.08 | $0.24 |
 
-Estimated spend so far: **$0.38**, from dry-run prices. The balance command still shows $200.00, so no charge has been seen there yet.
+Estimated spend so far, from dry-run prices: test samples and full test run $0.38, teacher round 1 $1.44, training smokes $0.14,
+1,500 training rows $0.73. **Total about $2.69.** The balance command still shows $200.00, so no charge has been seen there yet.
 
 After an 8-row demo holdout, the full run leaves 231 rows; every tactic keeps at least 18. Rows and reviews:
 [`datasets/grooming-tactics/runs/`](../datasets/grooming-tactics/runs/README.md).
@@ -65,6 +66,22 @@ the team's read is still pending. **Frozen:** `task_description`, unchanged, sha
 **How to read this.** The teacher is at the ceiling, so this test set cannot show a difference between strong models. Every case
 was written from an explicit label instruction and kept only if a validator agreed with the label, which removes ambiguous
 messages. A high student score here will show that it learned the task as written. It will not show how it does on real chats.
+
+## Training data
+
+| | smoke 1 | smoke 2 | training run |
+|---|---|---|---|
+| Dataset | `97be7324-c6c8-4b8e-a222-7fe0ef53e850` | `a1d1019d-2205-4915-a373-0afe39fab4d8` | `43733511-6bca-4f98-b79d-5befbe7388c4` |
+| Rows (requested) | 223 (128) | 232 (128) | running (1,500) |
+| Labels that look wrong, one reader | 3 | 1 | TBD |
+| "?" share, personal_info vs benign | 61% vs 13% | 40% vs 17% | TBD |
+| Near-duplicates of test or challenge rows | 0 | 0 | TBD |
+
+## Challenge set (separate score)
+
+72 hard synthetic messages, 6 or 7 per tactic and 32 benign. Judges Opus, Sonnet and Haiku matched the intended label on
+72, 72 and 66 of 72. Not checked by a person yet. Limits: [`challenge/README.md`](../datasets/grooming-tactics/challenge/README.md).
+Student scores: TBD.
 
 ## Student scores on the test split
 

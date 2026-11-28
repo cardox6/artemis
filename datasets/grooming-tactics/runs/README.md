@@ -7,8 +7,11 @@ All rows are synthetic, generated on the distil labs platform. No real chat data
 | `test-smoke-1` | 48 | `8e278f4f-b7fc-4353-aabd-3733aa9d8ab3` | first test sample |
 | `test-smoke-2` | 64 | `6eea7611-436d-4850-9fc4-aac2ec8ca3f0` | second test sample, uneven weights for coverage |
 | `test-full-1` | 239 | `064c3b02-a973-40d2-a603-64f3368ff222` | full test run |
+| `teacher-round-1` | - | `5205eccc-23a1-4bb6-91b1-c66fe3ee8e46` | two teacher runs on the 231 test rows |
+| `train-smoke-1` | 223 | `97be7324-c6c8-4b8e-a222-7fe0ef53e850` | training smoke, not training data |
+| `train-smoke-2` | 232 | `a1d1019d-2205-4915-a373-0afe39fab4d8` | training smoke, not training data |
 
-Each folder has `rows.jsonl` (as downloaded), `config.yaml` and `job_description.json` (as sent), `qa.txt`, and the review.
+Each generation folder has `rows.jsonl` (as downloaded), `config.yaml` and `job_description.json` (as sent), `qa.txt`, and the review.
 `test-full-1` also has:
 
 - `test.jsonl`: 231 rows, the candidate test split, pending the team's read. `../test.jsonl` stays empty until then.
@@ -19,4 +22,4 @@ Each folder has `rows.jsonl` (as downloaded), `config.yaml` and `job_description
 
 **Review caveat.** Reviewers were three instances of one model family (Claude Sonnet) and saw the original row numbers. The generator writes same-label groups of up to four consecutive rows, so the numbers could hint at labels. Their transcripts show none opened the answers. Treat 239/239 as "no visible label errors", not as a substitute for the team's read (plan T1.4), which has not happened yet.
 
-Never use these rows, or paraphrases of them, as training data.
+Never use the test rows, the demo rows, or paraphrases of them, as training data.
