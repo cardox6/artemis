@@ -33,6 +33,14 @@ def stored_labels(store):
     return [r["label"] for r in store._rows("SELECT label FROM artemis.events ORDER BY ts, label")]
 
 
+def test_a_message_without_text_is_recorded_unscored_not_classified(store):
+    def classify(text):
+        raise AssertionError("should not be called")
+
+    run(store, [Message(7, None)], classify)
+    assert stored_labels(store) == [labels.UNSCORED]
+
+
 def test_each_message_is_classified_and_recorded(store):
     answers = {"a": T1, "b": labels.BENIGN}
     run(store, [Message(7, "a"), Message(7, "b")], answers.__getitem__)

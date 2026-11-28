@@ -6,17 +6,52 @@ from adapters import telegram
 from artemis.scheduler import Message
 
 
-def event(text="hi", sender_id=42, out=False, sender=None):
+def event(text="hi", sender_id=42, out=False, sender=None, voice=None):
     sender = sender if sender is not None else SimpleNamespace(contact=False)
 
     async def get_sender():
         return sender
 
-    return SimpleNamespace(raw_text=text, sender_id=sender_id, out=out, get_sender=get_sender)
+    async def download_media(file):
+        assert file is bytes  # in memory, never a file on disk
+        return b"OggS-audio"
+
+    return SimpleNamespace(raw_text=text, sender_id=sender_id, out=out, get_sender=get_sender,
+                           voice=voice, download_media=download_media)
 
 
-def convert(e):
-    return asyncio.run(telegram.to_message(e))
+def convert(e, transcribe=None):
+    return asyncio.run(telegram.to_message(e, transcribe))
+
+
+def test_a_voice_note_is_transcribed_and_scored_as_text():
+    heard = {}
+
+    def transcribe(audio):
+        heard["audio"] = audio
+        return "dont tell your mum"
+
+    message = convert(event("", 42, voice=object()), transcribe)
+    assert message == Message(42, "dont tell your mum", known=False)
+    assert heard["audio"] == b"OggS-audio"
+
+
+def test_a_voice_note_that_cannot_be_transcribed_is_passed_on_without_text():
+    def transcribe(audio):
+        raise OSError("gradium unreachable")
+
+    assert convert(event("", 42, voice=object()), transcribe) == Message(42, None, known=False)
+
+
+def test_a_voice_note_is_skipped_when_transcription_is_off():
+    assert convert(event("", 42, voice=object())) is None
+
+
+def test_the_childs_own_voice_notes_are_not_transcribed():
+    def transcribe(audio):
+        raise AssertionError("should not be called")
+
+    assert convert(event("", 1, out=True, voice=object()), transcribe) is None
 
 
 def test_a_message_from_someone_the_child_has_not_saved_is_unknown():

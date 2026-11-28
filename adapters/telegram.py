@@ -7,27 +7,54 @@ Telegram's own answer to "is this sender in the child's saved contacts".
 The first run asks for the phone number and login code in the terminal. A teammate types
 them; that step is never automated. The resulting `.session` file is a full-account
 credential and is gitignored.
+
+Voice notes are transcribed only when a `transcribe(audio) -> str` is given. The audio is
+downloaded into memory, never to a file. If transcription fails, the message goes on with no
+text, and the scheduler records it as unscored.
 """
 import asyncio
+import sys
+from typing import Callable
 
 from telethon import TelegramClient, events
 
 from artemis.scheduler import Message
 
 
-async def to_message(event) -> Message | None:
-    if event.out or not event.raw_text:
+async def to_message(event, transcribe: Callable[[bytes], str] | None = None) -> Message | None:
+    if event.out:
+        return None
+    if event.voice and transcribe is not None:
+        text = await _transcribe(event, transcribe)
+    elif event.raw_text:
+        text = event.raw_text
+    else:
         return None
     sender = await event.get_sender()
-    return Message(event.sender_id, event.raw_text, known=bool(getattr(sender, "contact", False)))
+    return Message(event.sender_id, text, known=bool(getattr(sender, "contact", False)))
 
 
-async def run(inbox: asyncio.Queue, api_id: int, api_hash: str, session: str) -> None:
+async def _transcribe(event, transcribe: Callable[[bytes], str]) -> str | None:
+    try:
+        audio = await event.download_media(file=bytes)
+        return await asyncio.to_thread(transcribe, audio)
+    except OSError as error:
+        print(f"voice note not transcribed: {error}", file=sys.stderr)
+        return None
+
+
+async def run(
+    inbox: asyncio.Queue,
+    api_id: int,
+    api_hash: str,
+    session: str,
+    transcribe: Callable[[bytes], str] | None = None,
+) -> None:
     client = TelegramClient(session, api_id, api_hash)
 
     @client.on(events.NewMessage(incoming=True))
     async def on_new_message(event) -> None:
-        message = await to_message(event)
+        message = await to_message(event, transcribe)
         if message is not None:
             await inbox.put(message)
 

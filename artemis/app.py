@@ -12,10 +12,11 @@ import asyncio
 import os
 import sys
 import threading
+from functools import partial
 from typing import Callable
 
 from adapters import replay, telegram
-from artemis import alert, dashboard, labels, scheduler
+from artemis import alert, dashboard, labels, scheduler, transcribe
 from artemis.classify import classify
 from artemis.store import Store
 
@@ -55,11 +56,14 @@ async def _main(args: argparse.Namespace) -> None:
     send = alert.send_sms if os.environ.get("VONAGE_API_KEY") else _print_sms
     inbox: asyncio.Queue = asyncio.Queue()
     if args.telegram:
+        gradium_key = os.environ.get("GRADIUM_API_KEY")
+        print(f"voice notes: {'Gradium speech-to-text' if gradium_key else 'off (no GRADIUM_API_KEY)'}", flush=True)
         source = telegram.run(
             inbox,
             int(os.environ["TELEGRAM_API_ID"]),
             os.environ["TELEGRAM_API_HASH"],
             os.environ.get("TELEGRAM_SESSION_NAME", "artemis"),
+            transcribe=partial(transcribe.transcribe, api_key=gradium_key) if gradium_key else None,
         )
     else:
         source = replay.run(inbox, args.replay, delay=args.delay)
