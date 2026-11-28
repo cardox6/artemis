@@ -6,7 +6,7 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 ## Phase 0 — Unblock · 30 min · all hands
 - [ ] **T0.1** distil-cli installed, `distil auth` done, skill installed, $150 Slack credit claimed — `distil billing balance` ~ $200
 - [ ] **T0.2** `uv venv --python 3.12`; `brew install llama.cpp`; ≥15 GB free — all three verify commands pass
-- [ ] **T0.3** Team pushed to `sneharao/artemis`; Aikido connected and scanned; `.gitignore` proven before any key exists
+- [ ] **T0.3** Team pushed to `sneharao/artemis`; Local Scanner installed, token in `~/.config/aikido/key` (600); `.gitignore` covers `.aikidotmp/`
 
 ## Phase 1 — Contract + critical path · 90 min · Distil owner
 - [ ] **T1.1** `artemis/labels.py` — 6 labels, tie-break order, parent phrasing. *No label string outside this file.*
@@ -25,6 +25,7 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 - [ ] **T2.4** Vonage SMS on threshold — real SMS, no transcript in the body, de-duplicated per window
 - [ ] **T2.5** Dashboard — counters, the firing query on screen, "never stored" panel, offline banner, phone-legible
 - [ ] **T2.6** Gradium Phonon 31M (Apache 2.0 — **not** the 40M) spoken alert, system-voice fallback
+- [ ] **T2.7** Aikido baseline scan on `artemis-draft/`; `docs/security.md` = finding → fix → SHA → clean re-scan. `--no-snippets` always
 
 ### ✅ Checkpoint B — end to end, no model
 - [ ] Telegram → label → chDB → SMS on a phone → dashboard → voice, with nothing trained · pytest green · Aikido triaged
@@ -43,7 +44,7 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 - [ ] **T4.2** Stock Qwen3-0.6B on :8081; base-vs-Artemis panes; 3 rehearsed messages where stock is wrong
 - [ ] **T4.3** `scripts/seed_demo.py` — 2 days of history; messages 1–3 don't alert, 4 does; the maths-test negative stays benign
 - [ ] **T4.4** Phone hotspot; SMS link opens the dashboard on the phone; `cloudflared` fallback tested
-- [ ] **T4.5** Aikido findings fixed or triaged; screenshot in `docs/`
+- [ ] **T4.5** Aikido final scan on the real repo, full git history for secrets; ≥2 rounds in `docs/security.md`; screenshot
 - [ ] **T4.6** Two full timed dry runs on demo hardware, model already served, fallback named per beat
 
 ### ✅ Checkpoint D — freeze 14:30

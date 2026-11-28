@@ -23,3 +23,4 @@ artemis.chdb/
 .venv/
 __pycache__/
 *.pyc
+.aikidotmp/

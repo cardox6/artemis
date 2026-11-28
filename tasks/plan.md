@@ -48,7 +48,8 @@ T0 setup (CLI, credits, py3.12, llama.cpp)
  └── T2.1 stub classifier ─────────┤
        ├── T2.2 chDB store + risk query
        │     ├── T2.4 Vonage SMS
-       │     └── T2.5 dashboard ── T2.6 voice
+       │     ├── T2.5 dashboard ── T2.6 voice
+       │     └── T2.7 Aikido scan → docs/security.md ── T4.5 final scan
        └── T2.3 Telegram bot
 ```
 
@@ -80,14 +81,15 @@ tested on 3.12) and llama.cpp.
 **Verification:** all three commands above
 **Dependencies:** None · **Scope:** XS · **Owner:** _Infra_
 
-### T0.3 Repo access and Aikido
-**Description:** Team as collaborators; connect Aikido to the repo.
+### T0.3 Repo access and Aikido Local Scanner
+**Description:** Team as collaborators; install the Local Scanner and prove the token works.
 **Acceptance criteria:**
 - [ ] Every teammate can push to `sneharao/artemis`
-- [ ] Aikido shows a completed scan
-- [ ] `.gitignore` covers `.env`, `data/`, `*.gguf`, `my-model*` **before** any key exists
+- [ ] `aikido-local-scanner --help` runs; token in `~/.config/aikido/key`, mode 600, never inline
+- [ ] One scan completes and shows up in the Aikido feed
+- [ ] `.gitignore` covers `.env`, `data/`, `*.gguf`, `my-model*`, `.aikidotmp/` **before** any key exists
 
-**Verification:** `gh api repos/sneharao/artemis/collaborators --jq '.[].login'`
+**Verification:** `gh api repos/sneharao/artemis/collaborators --jq '.[].login'`; repo visible in the Aikido feed
 **Dependencies:** None · **Scope:** XS · **Owner:** _Infra_
 
 ---
@@ -243,6 +245,22 @@ from the SMS on a phone.
 **Dependencies:** T2.5 · **Scope:** S · **Owner:** _Alerts_
 **Files:** `artemis/voice.py`
 
+### T2.7 Aikido baseline scan and `docs/security.md`
+**Description:** Scan the draft before it lands in the repo, then again once Phase 2 code
+exists. Each round recorded as finding → fix → commit SHA → clean re-scan. This file is the
+Aikido track's deliverable, the way `docs/results.md` is Distil's.
+**Acceptance criteria:**
+- [ ] Baseline scan run on `artemis-draft/` under `--repositoryname artemis-draft`, so draft
+      findings never pollute the real repo's history
+- [ ] `--no-snippets` on **every** scan — the repo will hold synthetic grooming messages
+- [ ] Every finding fixed, or one written line saying why not
+- [ ] `docs/security.md` records each round with the commit SHA that closed it
+- [ ] At least one fixed finding re-scanned clean
+
+**Verification:** `docs/security.md` names a finding and the SHA that fixed it
+**Dependencies:** T2.2 · **Scope:** S · **Owner:** _Infra_
+**Files:** `docs/security.md`
+
 ### ✅ Checkpoint B — end to end on the stub
 - [ ] Telegram message → label → chDB → threshold → SMS on a phone → dashboard → spoken alert
 - [ ] Works with **no model running at all**
@@ -360,15 +378,16 @@ blocks phone-to-laptop.
 **Verification:** tap the link on the phone; it loads
 **Dependencies:** T2.4, T2.5 · **Scope:** S · **Owner:** _Infra_
 
-### T4.5 Aikido findings
-**Description:** Fix what the scan found; keep one screenshot for the slide.
+### T4.5 Aikido final scan
+**Description:** Last scan on the real repo with all Phase 2/3 code in it; close the loop.
 **Acceptance criteria:**
-- [ ] Zero secrets findings
-- [ ] Every SCA/SAST finding fixed or triaged in one written line
+- [ ] Zero secrets findings, scanned with `--secrets-scanning-full-git-history`
+- [ ] Every finding fixed or triaged in one written line
+- [ ] `docs/security.md` shows ≥2 rounds, so the iteration is visible and not just a result
 - [ ] Screenshot in `docs/`
 
-**Verification:** Aikido dashboard
-**Dependencies:** T0.3 · **Scope:** S · **Owner:** _Infra_
+**Verification:** `--fail-on high` exits 0
+**Dependencies:** T2.7 · **Scope:** S · **Owner:** _Infra_
 
 ### T4.6 Two full dry runs
 **Description:** The whole 5 minutes, start to finish, twice, on the demo hardware, with the
@@ -424,6 +443,7 @@ model already served. Distil's own guidance: have it served **before** going on 
 1. **Team names and track owners.** Owners above are roles, not people. Blocking Phase 0.
 2. **Demo slot confirmed as 15:30 Sunday?** The whole clock is backward-chained from it.
 3. **Licence** — README says TBD; needed before submission.
-4. **Does Aikido's free tier scan this repo?** Features are listed on the pricing page; the
-   private-repo restriction is not. Public repo, so likely moot.
+4. **Is Local Scanning gated behind a paid Aikido tier?** Neither doc page says, and there is
+   a separate "Account Creation for Local Scanning" page. Found out at token generation; the
+   GitHub App is the free fallback and needs no key.
 5. **`test.jsonl` in the public repo — ship or gitignore?** Decide at T1.3.
