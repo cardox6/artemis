@@ -253,7 +253,11 @@ Sign in once with `distil auth` (device-code flow in the browser). Check credit 
 |---|---|---|
 | `datasets/grooming-tactics/` | canonical job description, training config, seeds, test split | yes |
 | `datasets/grooming-tactics/test-gen/` | test-split-only generation settings | yes |
-| `tools/qa_rows.py` | local QA for any split file (stdlib only) | yes |
+| `artemis/labels.py` | the label contract: names, priority order, parent phrasing (plan T1.1) | yes |
+| `tests/test_labels.py` | checks `labels.py` against the model's prompt: `python -m unittest discover -s tests` | yes |
+| `tools/qa_rows.py` | local QA for any split file; reads the labels from `job_description.json` (stdlib only) | yes |
+| `tools/score_labels.py` | per-label errors from platform predictions, and the laptop-vs-platform parity check (stdlib only) | yes |
+| `tools/merge_lora.py` | merges the distil LoRA adapter into its base for GGUF conversion (plan T3.2) | yes |
 | `tools/pan12_replay.py` | offline PAN-2012 replay, aggregate counts only (stdlib only) | yes |
 | `tools/distil-docker/` | the Dockerfile for running the distil CLI on Windows | yes |
 | `docs/` | this file, `research.md` (evidence and sources) and `results.md` | yes |
