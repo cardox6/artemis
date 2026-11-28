@@ -9,8 +9,8 @@ evaluation:
   llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
 synthgen:
   train_generation_target: 0
-  test_generation_target: 48        # smoke size; the full run sets 160
-  generation_iteration_size: 48
+  test_generation_target: 200       # full test run (smokes used 48 and 64)
+  generation_iteration_size: 50     # 4 batches of 50, so the target is not rounded up
   mutators:
   - name: case
     description: which kind of message it is and its correct label
