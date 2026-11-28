@@ -54,11 +54,18 @@ def test_on_risk_fires_only_once_the_threshold_is_crossed(store):
     answers = {"a": T1, "b": T2, "c": T3}
     run(
         store,
-        [Message(7, "a"), Message(7, "b"), Message(7, "c")],
+        [Message(7, "a", known=True), Message(7, "b", known=True), Message(7, "c", known=True)],
         answers.__getitem__,
         on_risk=calls.append,
     )
-    assert calls == [{"contact_id": 7, "distinct_tactics": 3, "total_flags": 3}]
+    assert calls == [{"contact_id": 7, "known": 1, "distinct_tactics": 3, "total_flags": 3}]
+
+
+def test_an_unsaved_contact_crosses_the_threshold_one_tactic_sooner(store):
+    calls = []
+    answers = {"a": T1, "b": T2}
+    run(store, [Message(7, "a"), Message(7, "b")], answers.__getitem__, on_risk=calls.append)
+    assert calls == [{"contact_id": 7, "known": 0, "distinct_tactics": 2, "total_flags": 2}]
 
 
 def test_on_risk_is_about_the_sender_not_other_contacts_already_at_risk(store):
@@ -86,3 +93,16 @@ def test_replay_adapter_drives_the_scheduler_with_no_network_and_no_model(store,
         {"contact_id": 7, "n": 2},
         {"contact_id": 9, "n": 1},
     ]
+
+
+def test_replay_adapter_passes_on_whether_the_contact_is_saved(tmp_path):
+    source = tmp_path / "chat.jsonl"
+    rows = [{"contact_id": 7, "text": "one", "known": True}, {"contact_id": 9, "text": "two"}]
+    source.write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+    async def main():
+        inbox = asyncio.Queue()
+        await replay.run(inbox, str(source))
+        return [inbox.get_nowait() for _ in range(3)]
+
+    assert asyncio.run(main()) == [Message(7, "one", known=True), Message(9, "two", known=False), None]

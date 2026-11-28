@@ -1,6 +1,7 @@
 """On-device chDB store: one row per classified message, and the risk query over it.
 
-A row is (ts, contact_id, label). There is no column that could hold message text, and
+A row is (ts, contact_id, known, label). `known` is 1 when the sender is in the child's
+saved contacts. There is no column that could hold message text, and
 `record()` refuses any label outside the contract, so text cannot be smuggled in as one.
 """
 import json
@@ -11,21 +12,26 @@ from chdb import session
 from artemis import labels
 
 WINDOW_DAYS = 3
+# Saved contacts get a higher bar, never an exemption: a groomer can ask to be saved.
 MIN_DISTINCT_TACTICS = 3
 MIN_TOTAL_FLAGS = 4
+UNKNOWN_MIN_DISTINCT_TACTICS = 2
+UNKNOWN_MIN_TOTAL_FLAGS = 3
 
 _STORABLE = labels.LABELS + (labels.UNSCORED,)
 _TACTICS_SQL = ", ".join(f"'{t}'" for t in labels.TACTICS)
 
 # The query that decides an alert. Only tactics count: benign and unscored rows are stored
-# but can never trip it. `{now}` is the only placeholder and is always an int.
+# but can never trip it. A contact counts as known only if every flag in the window came
+# while they were saved. `{now}` is the only placeholder and is always an int.
 RISK_QUERY = f"""
-SELECT contact_id, uniqExact(label) AS distinct_tactics, count() AS total_flags
+SELECT contact_id, min(known) AS known, uniqExact(label) AS distinct_tactics, count() AS total_flags
 FROM artemis.events
 WHERE label IN ({_TACTICS_SQL})
   AND ts > toDateTime({{now}}) - INTERVAL {WINDOW_DAYS} DAY
 GROUP BY contact_id
-HAVING distinct_tactics >= {MIN_DISTINCT_TACTICS} OR total_flags >= {MIN_TOTAL_FLAGS}
+HAVING known = 1 AND (distinct_tactics >= {MIN_DISTINCT_TACTICS} OR total_flags >= {MIN_TOTAL_FLAGS})
+    OR known = 0 AND (distinct_tactics >= {UNKNOWN_MIN_DISTINCT_TACTICS} OR total_flags >= {UNKNOWN_MIN_TOTAL_FLAGS})
 ORDER BY contact_id
 """.strip()
 
@@ -36,7 +42,7 @@ class Store:
         self._session.query("CREATE DATABASE IF NOT EXISTS artemis")
         self._session.query(
             "CREATE TABLE IF NOT EXISTS artemis.events "
-            "(ts DateTime, contact_id Int64, label LowCardinality(String)) "
+            "(ts DateTime, contact_id Int64, known UInt8, label LowCardinality(String)) "
             "ENGINE = MergeTree ORDER BY (contact_id, ts)"
         )
         self._session.query(
@@ -44,12 +50,13 @@ class Store:
             "ENGINE = MergeTree ORDER BY (contact_id, ts)"
         )
 
-    def record(self, contact_id, label: str, ts: datetime | None = None) -> None:
+    def record(self, contact_id, label: str, ts: datetime | None = None, known: bool = False) -> None:
         contact_id = int(contact_id)
         if label not in _STORABLE:
             raise ValueError("not a label")
         self._session.query(
-            f"INSERT INTO artemis.events VALUES (toDateTime({_seconds(ts)}), {contact_id}, '{label}')"
+            f"INSERT INTO artemis.events VALUES "
+            f"(toDateTime({_seconds(ts)}), {contact_id}, {int(bool(known))}, '{label}')"
         )
 
     def at_risk(self, now: datetime | None = None) -> list[dict]:

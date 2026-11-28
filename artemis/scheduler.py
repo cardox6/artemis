@@ -16,6 +16,7 @@ class Message(NamedTuple):
     contact_id: int
     text: str
     ts: datetime | None = None
+    known: bool = False  # sender is in the child's saved contacts
 
 
 async def run(
@@ -30,7 +31,7 @@ async def run(
             label = classify(message.text)
         except OSError:  # model server unreachable: say so, never guess benign
             label = labels.UNSCORED
-        store.record(message.contact_id, label, message.ts)
+        store.record(message.contact_id, label, message.ts, message.known)
         for row in store.at_risk(message.ts):
             if row["contact_id"] == int(message.contact_id):
                 on_risk(row)
