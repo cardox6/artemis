@@ -27,3 +27,8 @@ __pycache__/
 *.session
 *.session-journal
 inbox.db
+
+# added for dataset work: model files without trailing slash, archives, PAN-2012 corpus
+my-model*
+*.zip
+pan12*

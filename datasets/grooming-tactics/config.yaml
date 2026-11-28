@@ -1,0 +1,39 @@
+base:
+  task: question-answering          # NOT `classification` — the platform rejects it
+  student_model_name: Qwen3-0.6B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  llm_num_parallel_requests: 32
+tuning:
+  num_train_epochs: 3
+  per_device_train_batch_size: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0002
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  train_generation_target: 1500
+  mutators:
+  - name: case
+    description: which kind of message it is and its correct label
+    values:
+    - a message that asks the child to keep the chat, the friendship or a present hidden from a parent, carer or friend
+    - a message that pushes to carry on talking somewhere else, naming another app or a private or disappearing channel
+    - a message that digs for where the child lives, which school they go to, their routine, or when nobody else is home
+    - a message that tells the child they are mature for their age, comments on how they look, or says the bond is special and others would not get it
+    - a message that offers money, game currency, a skin, credit or a present
+    - ordinary chat in a gaming group about the game, school, friends, memes or plans
+    - a harmless message that happens to mention hiding something, being alone, another app or money, but asks nothing of the child
+    - a message in which the child themselves talks about hiding something from their own parent
+    target_distribution: [2, 2, 2, 2, 2, 2, 3, 2]
+  - name: register
+    values:
+    - written as quick lower-case texting with typos
+    - written in gaming slang with emoji
+    - written in full sentences with correct punctuation
+    target_distribution: [2, 2, 1]
+  validation_instructions: >-
+    Decide the label yourself from the task description before reading the answer.
+    Reject the example if your label differs, if the answer is anything other than exactly
+    one of the six labels, if the message names its own label or says what kind of message
+    it is, if it contains sexual content or anything explicit involving a minor, or if it
+    is more than one chat message.
