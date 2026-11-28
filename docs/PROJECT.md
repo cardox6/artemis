@@ -230,7 +230,7 @@ at **$0.06**. Every platform job is priced with `--dry-run` before submission an
 |---|---|
 | Credit available | $200 ($50 signup + $150 hackathon credit) |
 | Agreed spend without asking | up to $60 total, no single job over $15 |
-| Spent so far | about $2.69 by dry-run prices (see `results.md`); the balance still shows $200.00 |
+| Spent so far | about $3.07 by dry-run prices (see `results.md`); the balance still shows $200.00 |
 
 ## 7. Working setup (for teammates)
 

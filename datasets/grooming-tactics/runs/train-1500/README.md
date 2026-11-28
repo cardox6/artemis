@@ -1,7 +1,7 @@
 # Training run, 1,514 rows
 
 Dataset `43733511-6bca-4f98-b79d-5befbe7388c4`, parent `5205eccc-23a1-4bb6-91b1-c66fe3ee8e46`, writer GLM 5.3 low-thinking.
-Dry-run price $0.73. **Not trained on yet.** With the two smokes (223 and 232 rows), 1,969 of the 3,000 generated-row cap are used.
+Dry-run price $0.73. Iteration 1 trains on 1,510 of these rows: 84, 158, 495 (wrong label) and 530 (duplicate) are dropped. With the two smokes (223 and 232 rows), 1,969 of the 3,000 generated-row cap are used.
 
 | Label | Rows | with "?" |
 |---|---|---|
