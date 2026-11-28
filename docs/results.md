@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-28 21:40 (test data only; no teacher round and no training yet, so every score is TBD)
+Last updated: 2026-11-28 22:00 (teacher round 1 done and prompt frozen; no training yet, so student scores are TBD)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -43,9 +43,28 @@ is the evaluation noise. `task_description` is frozen on the best round, not the
 
 | Round | Run A | Run B | Mean | What it got wrong |
 |---|---|---|---|---|
-| 1 | TBD | TBD | TBD | TBD |
-| 2 | TBD | TBD | TBD | TBD |
-| 3 | TBD | TBD | TBD | TBD |
+| 1 (frozen) | 0.9957 (230/231) | 1.0000 (231/231) | 0.9978 | one personal_info row, run A only |
+| 2, 3 | not run | not run | - | nothing to improve |
+
+Dataset `5205eccc-23a1-4bb6-91b1-c66fe3ee8e46` (231 test rows, the 8 demo rows excluded). Runs `dcfad094-fe7b-4e56-b2c2-90661d83dd3a`
+and `88abe956-51e4-449b-9927-d1f56a308ecf`, teacher `zai.glm-5.3-low-thinking`, metric: exact match (`binary`).
+
+| Label | Rows | Errors A | Errors B |
+|---|---|---|---|
+| meetup | 35 | 0 | 0 |
+| secrecy | 27 | 0 | 0 |
+| platform_migration | 27 | 0 | 0 |
+| personal_info | 18 | 1 (as benign) | 0 |
+| boundary_testing | 27 | 0 | 0 |
+| gift_offer | 19 | 0 | 0 |
+| benign | 78 | 0 | 0 |
+
+**Rules added: none.** The one error is teacher noise (right in the other run). **Suspect test labels: none from the teacher;**
+the team's read is still pending. **Frozen:** `task_description`, unchanged, sha256 `b579d454f5f843ab809632a144368b634045938b2c8ae5878895953f2dbb239e`, git tag `prompt-freeze`.
+
+**How to read this.** The teacher is at the ceiling, so this test set cannot show a difference between strong models. Every case
+was written from an explicit label instruction and kept only if a validator agreed with the label, which removes ambiguous
+messages. A high student score here will show that it learned the task as written. It will not show how it does on real chats.
 
 ## Student scores on the test split
 
