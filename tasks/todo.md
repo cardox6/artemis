@@ -5,8 +5,10 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 
 ## Phase 0 — Unblock · 30 min · all hands
 - [ ] **T0.1** distil-cli installed, `distil auth` done, skill installed, $150 Slack credit claimed — `distil billing balance` ~ $200
-- [ ] **T0.2** `uv venv --python 3.12`; `brew install llama.cpp`; ≥15 GB free — all three verify commands pass
-- [ ] **T0.3** Team pushed to `sneharao/artemis`; Aikido **GitHub App** connected (Local Scanner is tier-gated); `artemis` shows a completed scan in the Aikido feed
+- [ ] **T0.2** `uv venv --python 3.12`; `brew install llama.cpp`; ≥15 GB free — all three verify commands pass — _venv done; open on this laptop: llama.cpp not installed, only 9.1 GB free_
+- [ ] **T0.3** Team pushed to `sneharao/artemis`; Aikido **GitHub App** connected (Local Scanner is tier-gated); `artemis` shows a completed scan in the Aikido feed — _both teammates are pushing; open: nobody has checked the Aikido feed yet_
+- [ ] **T0.4** GGUF dry run on **stock** Qwen3-0.6B: convert → `Q8_0` → `llama-server` on :8081, no thinking tags, size and latency measured — _not started; needs T0.2_
+- [ ] **T0.5** Lead-time accounts: two Telegram burners in one test group + `api_id`/`api_hash` in `.env`; one real test SMS from the Vonage trial, restrictions and watermark written down — _Vonage key, secret, sender and parent phone in `.env`; open: test SMS not sent yet, Telegram burners not started_
 
 ## Phase 1 — Contract + critical path · 90 min · Distil owner
 - [x] **T1.1** `artemis/labels.py` — 7 labels (meetup first), tie-break order, parent phrasing incl. meetup. *No label string outside this file.*
