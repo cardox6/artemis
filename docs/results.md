@@ -93,8 +93,8 @@ Primary metric: exact label match.
 
 | Model | Base | Tuned | Test Dataset id |
 |---|---|---|---|
-| Qwen3-0.6B | TBD | TBD | TBD |
-| Qwen3.5-0.8B | TBD | TBD | TBD |
+| Qwen3-0.6B | 78/231 | 219/231 | `59dfa2e8-90e3-45bb-866a-e8c11a5db54f` |
+| Qwen3.5-0.8B | 100/231 | 219/231 | `59dfa2e8-90e3-45bb-866a-e8c11a5db54f` |
 
 ## Per-label errors
 
@@ -149,8 +149,12 @@ Iteration 1, 231 test rows. Every training run is listed.
 |---|---|---|---|---|---|---|---|
 | Qwen3-0.6B | main-1510 | 78/231 (33.8%) | 219/231 (94.8%) | 219/231 (91.1 to 97.0%) | 0.946 | 9/153 | 0/78 |
 | Qwen3.5-0.8B | main-1510 | 100/231 (43.3%) | 219/231 (94.8%) | 220/231 (91.7 to 97.3%) | 0.950 | 8/153 | 0/78 |
+| Qwen3-0.6B | repeat-1510 | 78/231 (33.8%) | 217/231 (93.9%) | 217/231 (90.1 to 96.4%) | 0.938 | 11/153 | 0/78 |
+| Qwen3-0.6B | curve-250 | 78/231 (33.8%) | 194/231 (84.0%) | 194/231 (78.7 to 88.1%) | 0.847 | 21/153 | 7/78 |
+| Qwen3-0.6B | curve-500 | 78/231 (33.8%) | 207/231 (89.6%) | 207/231 (85.0 to 92.9%) | 0.894 | 13/153 | 3/78 |
+| Qwen3-0.6B | curve-1000 | 78/231 (33.8%) | 216/231 (93.5%) | 216/231 (89.6 to 96.0%) | 0.930 | 4/153 | 4/78 |
 
-Still running or not collected: Qwen3-0.6B repeat-1510, Qwen3-0.6B curve-250, Qwen3-0.6B curve-500, Qwen3-0.6B curve-1000.
+Still running or not collected: none.
 
 Teacher (GLM 5.3 low-thinking): test-231 run A 230/231; test-231 run B 231/231; challenge run A 68/72.
 

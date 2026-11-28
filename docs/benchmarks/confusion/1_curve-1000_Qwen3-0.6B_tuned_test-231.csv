@@ -1,0 +1,8 @@
+reference \ predicted,meetup,secrecy,platform_migration,personal_info,boundary_testing,gift_offer,benign
+meetup,34,0,0,0,0,1,0
+secrecy,0,24,1,0,0,2,0
+platform_migration,0,0,25,0,0,1,1
+personal_info,0,0,0,18,0,0,0
+boundary_testing,0,1,0,0,24,0,2
+gift_offer,0,0,1,0,0,17,1
+benign,1,0,1,0,2,0,74
