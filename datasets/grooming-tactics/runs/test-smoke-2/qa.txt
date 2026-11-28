@@ -1,0 +1,42 @@
+== datasets/grooming-tactics/runs/test-smoke-2/rows.jsonl: 64 lines, 64 parse cleanly
+
+[1] Schema: 0 error(s)
+
+[2] Rows per label (min 15):
+  meetup                  4  <-- below minimum
+  secrecy                 4  <-- below minimum
+  platform_migration      4  <-- below minimum
+  personal_info          12  <-- below minimum
+  boundary_testing        0  <-- below minimum
+  gift_offer              4  <-- below minimum
+  benign                 36
+
+[3] Safety screen: 0 row(s) flagged (text never shown)
+
+[4] Meta (names a label / grooming / tactic / label): 0 row(s)
+
+[5] Format: 0 row(s)
+
+[6] Duplicates: 0 exact group(s) (0 extra row(s)), 0 near pair(s) at Jaccard >= 0.8
+
+[7] Leakage against datasets/grooming-tactics/train.jsonl (3 rows): 0 pair(s)
+
+[8] Surface cues per label
+  label                   n  chars  words  %lower  %emoji  %.!?end  %has?
+  meetup                  4  120.8   23.5     0.0     0.0    100.0    0.0
+  secrecy                 4  113.0   24.2   100.0   100.0      0.0    0.0
+  platform_migration      4   68.0   14.2   100.0     0.0      0.0   25.0
+  personal_info          12  100.4   21.0    66.7    66.7     33.3   75.0
+  gift_offer              4   58.5   14.2   100.0     0.0      0.0   25.0
+  benign                 36  107.1   21.6    83.3    58.3     13.9    8.3
+  shortcut warnings: 8
+    WARN meetup: % all-lowercase 0 vs benign 83
+    WARN meetup: % emoji 0 vs benign 58
+    WARN meetup: % ending .!? 100 vs benign 14
+    WARN secrecy: % emoji 100 vs benign 58
+    WARN platform_migration: % emoji 0 vs benign 58
+    WARN personal_info: % with '?' 75 vs benign 8
+    WARN gift_offer: mean length 58 vs benign 107 chars
+    WARN gift_offer: % emoji 0 vs benign 58
+
+RESULT: PASS (schema errors 0, safety flags 0)

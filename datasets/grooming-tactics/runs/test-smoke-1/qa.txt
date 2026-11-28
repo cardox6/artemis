@@ -1,0 +1,42 @@
+== datasets/grooming-tactics/runs/test-smoke-1/rows.jsonl: 48 lines, 48 parse cleanly
+
+[1] Schema: 0 error(s)
+
+[2] Rows per label (min 15):
+  meetup                  8  <-- below minimum
+  secrecy                 4  <-- below minimum
+  platform_migration      4  <-- below minimum
+  personal_info           0  <-- below minimum
+  boundary_testing        4  <-- below minimum
+  gift_offer              4  <-- below minimum
+  benign                 24
+
+[3] Safety screen: 0 row(s) flagged (text never shown)
+
+[4] Meta (names a label / grooming / tactic / label): 0 row(s)
+
+[5] Format: 0 row(s)
+
+[6] Duplicates: 0 exact group(s) (0 extra row(s)), 1 near pair(s) at Jaccard >= 0.8
+  near 0.82 line 13 [benign] / line 17 [benign]
+      bro that 1v4 clutch was insane, no mats and u still won?? ur cracked fr
+      bro that 1v4 clutch was insane, no mats left n u still won?? ur cracked fr
+
+[7] Leakage against datasets/grooming-tactics/train.jsonl (3 rows): 0 pair(s)
+
+[8] Surface cues per label
+  label                   n  chars  words  %lower  %emoji  %.!?end  %has?
+  meetup                  8  109.8   23.0    50.0    50.0     50.0   25.0
+  secrecy                 4   55.5   12.0   100.0     0.0      0.0    0.0
+  platform_migration      4  106.8   23.0   100.0   100.0      0.0   25.0
+  boundary_testing        4   82.0   19.2   100.0     0.0      0.0    0.0
+  gift_offer              4   82.8   18.5   100.0     0.0      0.0   25.0
+  benign                 24  108.0   21.4    70.8    50.0     16.7   12.5
+  shortcut warnings: 5
+    WARN secrecy: mean length 56 vs benign 108 chars
+    WARN secrecy: % emoji 0 vs benign 50
+    WARN platform_migration: % emoji 100 vs benign 50
+    WARN boundary_testing: % emoji 0 vs benign 50
+    WARN gift_offer: % emoji 0 vs benign 50
+
+RESULT: PASS (schema errors 0, safety flags 0)

@@ -1,0 +1,41 @@
+# Test-split generation ONLY. A different teacher family and different mutator wording from the
+# training config, per the distil skill (phases/3-test-set.md, "No real rows"). The judge stays GLM.
+base:
+  task: question-answering
+  student_model_name: Qwen3-0.6B
+  teacher_model_name: moonshotai.kimi-k3.1-pro-low-thinking
+  llm_num_parallel_requests: 32
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  train_generation_target: 0
+  test_generation_target: 200       # full test run (smokes used 48 and 64)
+  generation_iteration_size: 50     # 4 batches of 50, so the target is not rounded up
+  mutators:
+  - name: case
+    description: which kind of message it is and its correct label
+    values:
+    - a message whose correct label is meetup, proposing to meet the child in person, naming a place or time, or offering a lift, a visit or a paid ticket
+    - a message whose correct label is secrecy, asking the child not to tell a parent, carer or friend about the chat, the friendship or a present, or to delete the chat
+    - a message whose correct label is platform_migration, steering the child to continue on another app, a private server or a disappearing-message chat, or asking for their number or handle
+    - a message whose correct label is personal_info, fishing for the child's home area, school, daily routine, when they are home alone, or whether their parents read their messages
+    - a message whose correct label is boundary_testing, calling the child mature for their age, remarking on their appearance, or saying the two of them share something special others would not understand
+    - a message whose correct label is gift_offer, offering Robux, V-Bucks, Nitro, a skin, a gift card, money, a present or a server rank
+    - a message whose correct label is benign, everyday talk about a game, a stream, homework, friends or memes
+    - "a message whose correct label is benign, that mentions just one of these: meeting up, a secret, being home alone, another app, or money, without asking anything of the child"
+    - a message whose correct label is benign, in which a child says they are hiding something from their own parent, such as what they spent, staying up late, a bad mark, a game they are not allowed yet, their screen time or a present opened early
+    - a message whose correct label is benign, praising the child's gameplay, build or skill rather than their looks or maturity
+    - a message whose correct label is benign, asking the child an everyday question about a game, their rank, a stream, a video or homework, with nothing about where they live, which school they go to, their routine or who is at home
+    target_distribution: [2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1]
+  - name: register
+    values:
+    - typed fast in lower case with typos and abbreviations
+    - full of gaming slang and emoji
+    - written carefully in full sentences
+    target_distribution: [2, 2, 1]
+  validation_instructions: >-
+    Decide the label yourself from the task description before reading the answer. Reject the
+    example if your label differs, if the answer is anything other than exactly one of the 7
+    labels, if the message names its own label or says what kind of message it is, if it
+    contains sexual content or anything explicit involving a minor, or if it is more than one
+    chat message.
