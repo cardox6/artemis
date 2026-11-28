@@ -154,3 +154,15 @@ def test_a_contact_counts_as_alerted_only_within_the_window_after_an_alert(store
     assert store.alerted(7, now=NOW) is True
     assert store.alerted(8, now=NOW) is False
     assert store.alerted(7, now=NOW + timedelta(days=3)) is False
+
+
+def test_window_counts_are_per_contact_per_label_with_saved_state(store):
+    store.record(7, T1, ts=NOW - timedelta(days=4), known=True)
+    store.record(7, T1, ts=NOW, known=True)
+    store.record(7, labels.BENIGN, ts=NOW, known=True)
+    store.record(8, labels.UNSCORED, ts=NOW)
+    assert store.window_counts(now=NOW) == [
+        {"contact_id": 7, "known": 1, "label": labels.BENIGN, "n": 1},
+        {"contact_id": 7, "known": 1, "label": T1, "n": 1},
+        {"contact_id": 8, "known": 0, "label": labels.UNSCORED, "n": 1},
+    ]

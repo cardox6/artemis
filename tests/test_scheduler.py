@@ -18,13 +18,13 @@ def store(tmp_path):
     s.close()
 
 
-def run(store, messages, classify, on_risk=lambda rows: None):
+def run(store, messages, classify, on_risk=lambda rows: None, on_message=lambda label: None):
     async def main():
         inbox = asyncio.Queue()
         for message in messages:
             inbox.put_nowait(message)
         inbox.put_nowait(None)
-        await scheduler.run(inbox, store, classify, on_risk)
+        await scheduler.run(inbox, store, classify, on_risk, on_message)
 
     asyncio.run(main())
 
@@ -106,3 +106,18 @@ def test_replay_adapter_passes_on_whether_the_contact_is_saved(tmp_path):
         return [inbox.get_nowait() for _ in range(3)]
 
     assert asyncio.run(main()) == [Message(7, "one", known=True), Message(9, "two", known=False), None]
+
+
+def test_on_message_hears_each_label_after_it_is_recorded(store):
+    heard = []
+
+    def on_message(label):
+        heard.append((label, len(stored_labels(store))))
+
+    def flaky(text):
+        if text == "down":
+            raise ConnectionError("llama-server unreachable")
+        return T1
+
+    run(store, [Message(7, "up"), Message(7, "down")], flaky, on_message=on_message)
+    assert heard == [(T1, 1), (labels.UNSCORED, 2)]

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artemis</title>
+<style>
+  :root { --ink: #1c1d21; --muted: #6b6f78; --line: #e3e4e8; --bg: #f6f6f8; --alert: #c62828; --ok: #2e7d32; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .window { color: var(--muted); font-size: 14px; }
+  #offline { display: none; background: var(--alert); color: #fff; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; font-weight: 600; }
+  #offline.on { display: block; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .contact.alerting { border: 2px solid var(--alert); }
+  .contact-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .contact-head strong { font-size: 17px; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .tag.alert { background: var(--alert); color: #fff; border-color: var(--alert); }
+  .tag.calm { color: var(--ok); }
+  .counters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .counter { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .counter .n { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .counter .name { font-size: 13px; color: var(--muted); word-break: break-word; }
+  .counter.hit { border-color: var(--alert); }
+  .counter.hit .n { color: var(--alert); }
+  .counter.benign .n { color: var(--muted); }
+  .empty { color: var(--muted); }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 ui-monospace, Menlo, monospace; background: var(--bg); padding: 10px; border-radius: 6px; }
+  .never { background: #eeeef1; color: #9a9da5; border-style: dashed; }
+  .never p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Artemis</h1>
+    <span class="window" id="window"></span>
+  </header>
+  <div id="offline" role="alert">Detector offline: messages are arriving but cannot be scored. They are recorded as unscored, never as safe.</div>
+  <div id="contacts"><section class="empty">No messages yet.</section></div>
+  <section>
+    <h2>The query that decides an alert</h2>
+    <pre id="query"></pre>
+  </section>
+  <section class="never">
+    <h2>Message text: never stored</h2>
+    <p>Artemis keeps only the time, the contact and the label for each message. The words themselves are read in memory and then dropped. There is nothing here to show.</p>
+  </section>
+</main>
+<script>
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+
+  function render(s) {
+    document.getElementById("offline").classList.toggle("on", s.detector_online === false);
+    if (s.window_days) document.getElementById("window").textContent = "Last " + s.window_days + " days";
+    if (s.risk_query) document.getElementById("query").textContent = s.risk_query;
+    const box = document.getElementById("contacts");
+    box.replaceChildren();
+    if (!s.contacts || s.contacts.length === 0) { box.append(el("section", "empty", "No messages yet.")); return; }
+    const ordered = [...s.contacts].sort((a, b) => (b.alerting - a.alerting) || (a.contact_id - b.contact_id));
+    for (const c of ordered) {
+      const card = el("section", "contact" + (c.alerting ? " alerting" : ""));
+      const head = el("div", "contact-head");
+      head.append(el("strong", "", "Contact " + c.contact_id));
+      head.append(el("span", "tag", c.known ? "saved contact" : "not in contacts"));
+      head.append(el("span", c.alerting ? "tag alert" : "tag calm", c.alerting ? "alert sent" : "below threshold"));
+      card.append(head);
+      const grid = el("div", "counters");
+      for (const label of s.labels) {
+        const n = c.counts[label] || 0;
+        const isBenign = !(label in s.phrasing);
+        const cell = el("div", "counter" + (isBenign ? " benign" : n > 0 ? " hit" : ""));
+        cell.title = s.phrasing[label] || "ordinary message";
+        cell.append(el("div", "n", String(n)), el("div", "name", label.replace("_", " ")));
+        grid.append(cell);
+      }
+      card.append(grid);
+      box.append(card);
+    }
+  }
+
+  async function poll() {
+    try {
+      const r = await fetch("/state", { cache: "no-store" });
+      render(await r.json());
+    } catch (e) { /* laptop unreachable for a moment: keep the last view */ }
+    setTimeout(poll, 500);
+  }
+  poll();
+</script>
+</body>
+</html>

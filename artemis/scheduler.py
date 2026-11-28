@@ -24,14 +24,16 @@ async def run(
     store: Store,
     classify: Callable[[str], str],
     on_risk: Callable[[dict], None],
+    on_message: Callable[[str], None] = lambda label: None,
 ) -> None:
-    """Consume the inbox until an adapter puts None on it."""
+    """Consume the inbox until an adapter puts None on it. `on_message` hears each recorded label."""
     while (message := await inbox.get()) is not None:
         try:
             label = classify(message.text)
         except OSError:  # model server unreachable: say so, never guess benign
             label = labels.UNSCORED
         store.record(message.contact_id, label, message.ts, message.known)
+        on_message(label)
         for row in store.at_risk(message.ts):
             if row["contact_id"] == int(message.contact_id):
                 on_risk(row)

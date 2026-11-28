@@ -10,9 +10,10 @@ import json
 from artemis.scheduler import Message
 
 
-async def run(inbox: asyncio.Queue, path: str) -> None:
+async def run(inbox: asyncio.Queue, path: str, delay: float = 0) -> None:
     with open(path) as lines:
         for line in lines:
             row = json.loads(line)
             await inbox.put(Message(row["contact_id"], row["text"], known=row.get("known", False)))
+            await asyncio.sleep(delay)  # spaces messages out so the dashboard can be watched
     await inbox.put(None)

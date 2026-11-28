@@ -23,7 +23,7 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 - [ ] **T2.2** chDB `events` + `contacts`; 3-day window query (≥3 distinct tactics **or** ≥4 flags). *No message text in any column.* — _code + tests merged; saved contacts 3 distinct / 4 flags, unsaved 2 / 3 (starting values, revisit after first runs); open: Telegram adapter must pass `known`_
 - [ ] **T2.3** Telegram **MTProto adapter** (telethon==1.45.0, child's own test account, no bot in the group) → local inbox → 2 s scheduler; survives the model being down; `.session` gitignored — _replay adapter + scheduler merged; open: `adapters/telegram.py` (needs T0.5 accounts)_
 - [ ] **T2.4** Vonage SMS on threshold — real SMS, no transcript in the body, de-duplicated per window — _code + tests merged; open: a real SMS on a real phone (needs Vonage credentials)_
-- [ ] **T2.5** Dashboard — counters, the firing query on screen, "never stored" panel, offline banner, phone-legible
+- [ ] **T2.5** Dashboard — counters, the firing query on screen, "never stored" panel, offline banner, phone-legible — _page + `/state` + `python -m artemis.app --replay` merged, checked at 390 px; open: watch it live over Telegram and with llama-server killed_
 - [ ] **T2.6** Gradium Phonon 31M (Apache 2.0 — **not** the 40M) spoken alert, system-voice fallback
 - [ ] **T2.7** First Phase 2 push triggers the baseline scan; `docs/security.md` = finding → fix → SHA → clean re-scan. Decide `test.jsonl` commit question here
 

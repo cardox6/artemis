@@ -73,6 +73,14 @@ class Store:
         )
         return {row["label"]: row["n"] for row in rows}
 
+    def window_counts(self, now: datetime | None = None) -> list[dict]:
+        """Every label per contact inside the window, benign and unscored included. For the dashboard."""
+        return self._rows(
+            "SELECT contact_id, min(known) AS known, label, count() AS n FROM artemis.events "
+            f"WHERE ts > toDateTime({_seconds(now)}) - INTERVAL {WINDOW_DAYS} DAY "
+            "GROUP BY contact_id, label ORDER BY contact_id, label"
+        )
+
     def record_alert(self, contact_id, ts: datetime | None = None) -> None:
         self._session.query(
             f"INSERT INTO artemis.alerts VALUES (toDateTime({_seconds(ts)}), {int(contact_id)})"
