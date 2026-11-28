@@ -84,15 +84,20 @@ the bot is the product.
 **100% synthetic, generated on the distil labs platform.** No real victim data is used.
 
 Research corpora in this area (PAN12, ChatCoder2, PANC) are redistribution-restricted and
-contain sexual content directed at purported minors. Artemis uses none of them and they are
-not in this repo. Labels are **non-explicit behavioural tactics** — secrecy requests,
-platform migration, personal-information probing, boundary testing, gift offers — never
-sexual content.
+contain sexual content directed at purported minors. None of them is used for training,
+uploaded anywhere, or kept in this repo. (A planned offline sanity check may replay the
+trained model over PAN-2012 on one local machine, reporting aggregate counts only; see
+[`docs/PROJECT.md`](docs/PROJECT.md) § 5.) Labels are **non-explicit behavioural tactics** —
+meet-up requests, secrecy requests, platform migration, personal-information probing,
+boundary testing, gift offers — never sexual content.
 
 ## Repo layout
 
 ```
 datasets/grooming-tactics/   distil labs dataset: config, job description, seeds, test split
+  test-gen/                  test-split-only generation settings (different teacher)
+tools/qa_rows.py             local QA for generated rows (schema, safety, leakage, shortcuts)
+docs/PROJECT.md              how and why we build it: labels, pipeline, safety, pitch notes
 artemis/                     labels, chDB store, classifier client, alert, voice
 bot/                         Telegram group bot (long-polling)
 dashboard/                   parent dashboard
