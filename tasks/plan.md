@@ -310,6 +310,8 @@ way `docs/results.md` is Distil's.
 **Acceptance criteria:**
 - [ ] `my-model.gguf` ≈600–800 MB
 - [ ] `llama-server` answers `/v1/chat/completions` with a bare label
+- [ ] `llama-server` runs with `--jinja`, so the request's `chat_template_kwargs` reach the
+      Qwen3 chat template (without it Qwen3 reasons before the label)
 - [ ] Median latency <100 ms per message
 - [ ] `scripts/serve.sh` starts it reproducibly
 
@@ -322,6 +324,8 @@ way `docs/results.md` is Distil's.
 from `job_description.json`, never retyped.
 **Acceptance criteria:**
 - [ ] `score_local.py` matches the platform score within noise
+- [ ] Every request sends `chat_template_kwargs: {"enable_thinking": false}`, matching how the
+      model was trained (`base.enable_thinking` defaults to false)
 - [ ] The stub keyword rules are **deleted**, not left behind a flag
 - [ ] No label string anywhere but `labels.py`; no prompt text anywhere but `job_description.json`
 
