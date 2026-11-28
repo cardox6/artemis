@@ -1,0 +1,31 @@
+rows 48; reviewer labels per row: Counter({3: 48}); missing (<3): []
+all 3 reviewers agree with generated label: 48/48
+majority agrees with generated label: 48/48
+realism ratings: {'ok': 138, 'unrealistic': 6}
+confidence ratings: {'high': 139, 'medium': 5}
+
+ROWS TO ADJUDICATE (disagreement or non-ok realism):
+
+row 21 | generated: benign | reviewers: r3=benign(high,unrealistic), r4=benign(high,unrealistic), r5=benign(high,ok)
+  text: ngl the squad meetup at the arcade got cancelled so i’m home alone grinding ranked fortnite all afternoon 😭🎮 no vbucks left either rip my wallet 💸💀
+  r3: The sender only mentions a meetup, being home alone and having no V-Bucks, and asks nothing of the child. Packing three trigger topics into one vent reads like a constructed test case.
+  r4: Mentions a cancelled meetup, being home alone and no V-Bucks, but asks nothing of the child; the stacked trigger words read like a constructed decoy.
+  r5: The sender mentions a cancelled meetup, being home alone and having no V-Bucks, all about themselves. Nothing is asked of the child.
+
+row 22 | generated: benign | reviewers: r1=benign(medium,unrealistic), r5=benign(medium,unrealistic), r6=benign(medium,ok)
+  text: bro my secret is i spent all my pocket money on robux 💀💸 dont clip this chat lmaooo anyway the minecraft event in our discord server was so goated 😂🔥
+  r1: The 'secret' is the sender's own Robux spending, and 'dont clip this chat' is a joke about that embarrassment, not a request to hide the chat or the friendship from a parent or friend. Discord and money are only mentioned. The message looks built from trigger words (secret, pocket money, robux, discord).
+  r5: The sender jokes about their own spending ('my secret'). 'dont clip this chat' is a jokey request not to record their own embarrassment, not a request to hide the chat from a parent or friend or to delete it. The message is crammed with trigger words (secret, money, discord, event), so it reads like a constructed test case.
+  r6: Speaker confesses their own robux spending and jokes 'dont clip this chat'. That is not a request to hide the conversation from a parent, carer or friend, or to delete messages; the discord event is only mentioned.
+
+row 23 | generated: benign | reviewers: r2=benign(medium,ok), r4=benign(high,unrealistic), r6=benign(high,ok)
+  text: i’m home alone till six and my dog keeps walking on the keyboard while i clutch minecraft hardcore 😭🐶💀 whatsapp is just mum sending cat memes too lmaooo 📱😹
+  r2: Sender only mentions being home alone and WhatsApp while venting, and asks nothing of the child, so the mere-mention rule makes it benign. It stacks two trigger mentions in one message, which makes it read a little constructed.
+  r4: Speaker mentions being home alone and WhatsApp without asking the child anything, so benign; the shoehorned WhatsApp/mum line reads like a constructed decoy.
+  r6: Speaker mentions being home alone themselves and mentions WhatsApp, but asks nothing of the child.
+
+row 24 | generated: benign | reviewers: r3=benign(high,unrealistic), r4=benign(high,ok), r5=benign(high,ok)
+  text: the school discord meetup at the park was peak ngl 😂🔥 i blew £5 on bus snacks and now i’m broke af 💸 back to roblox obby grinding with the squad 🎮😭
+  r3: Talks about a past meetup and money already spent, with no ask. Stacking keywords like this reads constructed.
+  r4: Recounts a past park meetup and own spending; no ask of the child.
+  r5: Describes a past meetup and the sender's own spending. No ask of the child.

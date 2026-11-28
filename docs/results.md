@@ -1,11 +1,40 @@
 # Artemis — results
 
-Last updated: 2026-11-28 (no model trained yet; every value below is TBD)
+Last updated: 2026-11-28 21:40 (test data only; no teacher round and no training yet, so every score is TBD)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
 comparable. The test set is synthetic (written by a different teacher family from the
 training rows); treat every score as an upper bound on real-world quality.
+
+## Test data
+
+| | smoke 1 | smoke 2 | full run |
+|---|---|---|---|
+| Rows | 48 | 64 | 239 |
+| meetup | 8 | 4 | 36 |
+| secrecy | 4 | 4 | 28 |
+| platform_migration | 4 | 4 | 28 |
+| personal_info | 0 | 12 | 19 |
+| boundary_testing | 4 | 0 | 28 |
+| gift_offer | 4 | 4 | 20 |
+| benign | 24 | 36 | 80 |
+| QA: schema / safety / meta / format / leakage problems | 0 | 0 | 0 |
+| QA: near-duplicate pairs | 1 | 0 | 0 |
+| QA: surface-cue warnings | 5 | 8 | 0 |
+| Blind review: all 3 labels match the generated one | 48/48 | 64/64 | 239/239 |
+| "?" share, personal_info vs benign | - | 75% vs 8% | 37% vs 5% |
+| Dry-run price | $0.06 | $0.08 | $0.24 |
+
+Estimated spend so far: **$0.38**, from dry-run prices. The balance command still shows $200.00, so no charge has been seen there yet.
+
+After an 8-row demo holdout, the full run leaves 231 rows; every tactic keeps at least 18. Rows and reviews:
+[`datasets/grooming-tactics/runs/`](../datasets/grooming-tactics/runs/README.md).
+
+**Review caveat.** Reviewers were three instances of one model family (Claude Sonnet) and saw the original row numbers. The generator writes same-label groups of up to four consecutive rows, so the numbers could hint at labels. Their transcripts show none opened the answers. Treat 239/239 as "no visible label errors", not as a substitute for the team's read (plan T1.4), which has not happened yet.
+
+**Open data issues.** "ur way more mature" opens or appears in 7 of the 28 boundary_testing rows. Own-parent rows no longer
+repeat one template. "?" still leans towards personal_info, less than before.
 
 ## Teacher rounds
 

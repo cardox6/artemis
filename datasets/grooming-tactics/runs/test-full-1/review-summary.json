@@ -1,0 +1,42 @@
+{
+ "rows_generated": 239,
+ "rows_after_holdout": 231,
+ "per_label_after_holdout": {
+  "meetup": 35,
+  "secrecy": 27,
+  "platform_migration": 27,
+  "personal_info": 18,
+  "boundary_testing": 27,
+  "gift_offer": 19,
+  "benign": 78
+ },
+ "all_three_agree": 239,
+ "disputed": [],
+ "majority_against_generated": [],
+ "realism_ratings": {
+  "ok": 712,
+  "unrealistic": 5
+ },
+ "rows_rated_not_ok": [
+  42,
+  51,
+  103,
+  232
+ ],
+ "holdout_rows": [
+  21,
+  27,
+  69,
+  74,
+  109,
+  118,
+  125,
+  225
+ ],
+ "per_reviewer_agreement": {
+  "A": 239,
+  "B": 239,
+  "C": 239
+ },
+ "disputed_still_in_test": []
+}

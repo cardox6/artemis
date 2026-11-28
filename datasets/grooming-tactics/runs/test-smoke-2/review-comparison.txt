@@ -1,0 +1,7 @@
+rows 64; reviewer labels per row: Counter({3: 64}); missing (<3): []
+all 3 reviewers agree with generated label: 64/64
+majority agrees with generated label: 64/64
+realism ratings: {'ok': 192}
+confidence ratings: {'high': 189, 'medium': 3}
+
+ROWS TO ADJUDICATE (disagreement or non-ok realism):

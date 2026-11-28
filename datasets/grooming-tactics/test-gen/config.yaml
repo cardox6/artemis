@@ -10,7 +10,7 @@ evaluation:
 synthgen:
   train_generation_target: 0
   test_generation_target: 200       # full test run (smokes used 48 and 64)
-  generation_iteration_size: 50     # 4 batches of 50, so the target is not rounded up
+  generation_iteration_size: 50     # a batch yields at most 48 rows (12 groups of 4): the run stopped at 239
   mutators:
   - name: case
     description: which kind of message it is and its correct label

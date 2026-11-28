@@ -228,7 +228,7 @@ at **$0.06**. Every platform job is priced with `--dry-run` before submission an
 |---|---|
 | Credit available | $200 ($50 signup + $150 hackathon credit) |
 | Agreed spend without asking | up to $60 total, no single job over $15 |
-| Spent so far | $0.06 (test smoke) |
+| Spent so far | $0.38 (dry-run prices of two test samples and the full test run) |
 
 ## 7. Working setup (for teammates)
 
@@ -261,7 +261,8 @@ Sign in once with `distil auth` (device-code flow in the browser). Check credit 
 | `tools/pan12_replay.py` | offline PAN-2012 replay, aggregate counts only (stdlib only) | yes |
 | `tools/distil-docker/` | the Dockerfile for running the distil CLI on Windows | yes |
 | `docs/` | this file, `research.md` (evidence and sources) and `results.md` | yes |
-| `data/run/` | run log, job inputs and outputs, reviews | no |
+| `datasets/grooming-tactics/runs/` | rows, settings, QA and reviews of each test run, plus a copy of the run log | yes |
+| `data/run/` | working copies: run log, job inputs and outputs, reviews | no |
 | `data/skill/` | local copy of the distil skill | no |
 
 The **run log** (`data/run/grooming-tactics/log.md`) is the source of truth for every
