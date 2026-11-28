@@ -106,11 +106,11 @@ pushes and PRs, reported in Aikido's own dashboard, no CLI and no local control 
 ## Phase 1 — The contract and the critical path (90 min)
 
 ### T1.1 `labels.py` — freeze the label names
-**Description:** Six labels (`secrecy`, `platform_migration`, `personal_info`,
-`boundary_testing`, `gift_offer`, `benign`), their priority order for tie-breaks, and the
-parent-facing phrasing for each.
+**Description:** Seven labels, in tie-break priority order (`meetup`, `secrecy`,
+`platform_migration`, `personal_info`, `boundary_testing`, `gift_offer`, `benign`), and the
+parent-facing phrasing for each tactic, `meetup` included.
 **Acceptance criteria:**
-- [ ] `LABELS` has exactly 6 entries; `TACTICS` has 5
+- [ ] `LABELS` has exactly 7 entries; `TACTICS` has 6 (meetup first)
 - [ ] `PHRASING` has one plain-English line per tactic, written for a parent
 - [ ] No module outside `labels.py` contains a hard-coded label string
 
@@ -138,7 +138,7 @@ with exactly three seed rows.
 **Acceptance criteria:**
 - [ ] 100–150 rows in the test split
 - [ ] No seed row appears in it
-- [ ] All six labels present; hard negatives (child hiding something from a parent) present
+- [ ] All seven labels present; hard negatives (child hiding something from a parent) present
 
 **Verification:** count rows; `sort | uniq -c` the assistant values
 **Dependencies:** T1.2 · **Scope:** S · **Owner:** _Distil_
