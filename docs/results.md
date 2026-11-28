@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-28 22:30 (prompt frozen, two training smokes done; no training yet, so student scores are TBD)
+Last updated: 2026-11-28 22:50 (1,514 training rows generated and checked; no training yet, so student scores are TBD)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -72,10 +72,12 @@ messages. A high student score here will show that it learned the task as writte
 | | smoke 1 | smoke 2 | training run |
 |---|---|---|---|
 | Dataset | `97be7324-c6c8-4b8e-a222-7fe0ef53e850` | `a1d1019d-2205-4915-a373-0afe39fab4d8` | `43733511-6bca-4f98-b79d-5befbe7388c4` |
-| Rows (requested) | 223 (128) | 232 (128) | running (1,500) |
-| Labels that look wrong, one reader | 3 | 1 | TBD |
-| "?" share, personal_info vs benign | 61% vs 13% | 40% vs 17% | TBD |
-| Near-duplicates of test or challenge rows | 0 | 0 | TBD |
+| Rows (requested) | 223 (128) | 232 (128) | 1,514 (1,500) |
+| Labels that look wrong, one reader | 3 of 223 | 1 of 232 | 0 of 100 random; 3 of 37 benign rows about meeting |
+| "?" share, personal_info vs benign | 61% vs 13% | 40% vs 17% | 38% vs 22% |
+| Near-duplicates of test or challenge rows | 0 | 0 | 0 |
+
+Training quotes (dry run, not submitted): Qwen3-0.6B $0.19, Qwen3.5-0.8B $0.19.
 
 ## Challenge set (separate score)
 

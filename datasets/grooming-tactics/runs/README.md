@@ -10,6 +10,7 @@ All rows are synthetic, generated on the distil labs platform. No real chat data
 | `teacher-round-1` | - | `5205eccc-23a1-4bb6-91b1-c66fe3ee8e46` | two teacher runs on the 231 test rows |
 | `train-smoke-1` | 223 | `97be7324-c6c8-4b8e-a222-7fe0ef53e850` | training smoke, not training data |
 | `train-smoke-2` | 232 | `a1d1019d-2205-4915-a373-0afe39fab4d8` | training smoke, not training data |
+| `train-1500` | 1,514 | `43733511-6bca-4f98-b79d-5befbe7388c4` | training rows for iteration 1 |
 
 Each generation folder has `rows.jsonl` (as downloaded), `config.yaml` and `job_description.json` (as sent), `qa.txt`, and the review.
 `test-full-1` also has:
