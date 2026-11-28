@@ -1,5 +1,7 @@
 # Artemis: handoff for the dataset and training work
 
+> **Update, 28 Nov 21:40.** Work continues on Matias's laptop. The full test run is done (239 rows), QA and blind review pass, and the rows, settings, reviews and run log are in [`datasets/grooming-tactics/runs/`](../datasets/grooming-tactics/runs/README.md). Next: the team reads the 231 test rows, then the teacher rounds. Nothing paid is running.
+
 Written Saturday 28 Nov, 18:20 Berlin. Matias's Claude usage is almost used up (it resets at 21:00). Whoever picks this up can run it with their own coding agent (Claude Code, Codex, ...): give it this file, `tasks/plan.md`, and the distil hackathon guide.
 
 ## 1. Where things stand
@@ -11,8 +13,8 @@ Written Saturday 28 Nov, 18:20 Berlin. Matias's Claude usage is almost used up (
 | Dataset files | `datasets/grooming-tactics/`: `job_description.json` (system prompt = `task_description`), `config.yaml` (training), `train.jsonl` (3 seed rows), `test-gen/` (test-split generation, Kimi K3.1 Pro writes, GLM judges). |
 | Test samples | Smoke 1 (48 rows) and smoke 2 (64 rows) passed QA and blind review. Smoke 2 fixes are in the configs: varied own-parent rows, and a benign everyday-question slice. |
 | **Full test run** | **Submitted, may be finished.** Dataset `064c3b02-a973-40d2-a603-64f3368ff222`, 200 rows, $0.24. https://app.distillabs.ai/datasets/064c3b02-a973-40d2-a603-64f3368ff222. QA and review not done yet. |
-| Distil account | Matias's, about $199.6 left. Every job so far is in his account and in the run log on his laptop: `C:\Users\cardo\Documents\Artemis\artemis\data\run\grooming-tactics\log.md` (gitignored). |
-| PAN-2012 | Verified, on Matias's laptop only: `C:\Users\cardo\Documents\Artemis\pan12\`. Never copy, upload or commit it. |
+| Distil account | Matias's, about $199.6 left. Every job so far is in his account and in the run log on his laptop: `data/run/grooming-tactics/log.md` (copy: `datasets/grooming-tactics/runs/log.md`). |
+| PAN-2012 | Verified, on Matias's laptop only: `<Artemis folder>\pan12\`. Never copy, upload or commit it. |
 
 ## 1b. Setting up your own laptop from scratch
 
@@ -32,12 +34,12 @@ Written Saturday 28 Nov, 18:20 Berlin. Matias's Claude usage is almost used up (
    - Python 3.12 venv: `torch transformers peft accelerate openai ./llama.cpp/gguf-py`.
    - Free disk: about 15 GB.
    - Clone `https://github.com/distil-labs/hackathon` **outside** our repo, for `examples/tools/merge.py`.
-5. **PAN-2012: don't download it.** The team brief forbids downloading it, and only Matias was approved to use his local copy. Run the replay on **Matias's laptop** instead, so the corpus never moves: he runs `python tools/pan12_replay.py` against the served model, with the paths from `C:\Users\cardo\Documents\Artemis\pan12\INVENTORY.txt`. It's stdlib Python and prints aggregate counts only. Skipping it is fine if time is short: it's a bonus check, not the score.
+5. **PAN-2012: don't download it.** The team brief forbids downloading it, and only Matias was approved to use his local copy. Run the replay on **Matias's laptop** instead, so the corpus never moves: he runs `python tools/pan12_replay.py` against the served model, with the paths from `<Artemis folder>\pan12\INVENTORY.txt`. It's stdlib Python and prints aggregate counts only. Skipping it is fine if time is short: it's a bonus check, not the score.
 
 **Only on Matias's laptop (ask him to send these; none contain PAN data):**
 - `artemis/data/run/grooming-tactics/log.md`: the run log with every dataset id, price and decision. Put it at the same path in your clone (gitignored).
 - `artemis/data/run/test-smoke-1/` and `test-smoke-2/`: the smoke outputs and reviews (optional, for reference).
-- `C:\Users\cardo\Documents\Artemis\review\test-full-1\`: the team-read parts, if the laptop got as far as writing them.
+- `<Artemis folder>\review\test-full-1\`: the team-read parts, if the laptop got as far as writing them.
 - Anything else can be re-downloaded from the platform by dataset id.
 
 ## 2. Next steps, in order
@@ -48,7 +50,7 @@ Follow the distil-cli skill for the exact commands, plus https://github.com/dist
    - Download Dataset `064c3b02...` and run `python tools/qa_rows.py <test.jsonl> --against datasets/grooming-tactics/train.jsonl`.
    - Check: at least 15 rows per tactic. Share of rows containing "?" in personal_info vs benign (it was 75% vs 8% before the fix). No repeated own-parent template.
    - Hold out 8 rows (one per tactic plus 2 benign, seed 7) as on-stage demo messages. Keep them out of every score.
-   - The team reads **all** remaining rows: four parts of about 50, with disputed rows read by two people. Fix the wrong labels. Keep the test rows out of git until plan open question 5 is decided.
+   - The team reads **all** remaining rows: four parts of about 50, with disputed rows read by two people. Fix the wrong labels. The rows are in `datasets/grooming-tactics/runs/test-full-1/`.
 2. **Teacher rounds** (T1.5): put the final `test.jsonl` into a new root Dataset. Run the GLM teacher twice at once, read every wrong answer, then add one rule per missing convention to `task_description` (rules, not test rows). At most 3 rounds, and keep the best round, not the last. **No** big cloud-model run. Freeze: commit, then tag `prompt-freeze`. Record the scores in `docs/results.md`.
 3. **128-row training smoke**: read the rows yourself (no blind review). Check the label mix and the "?" share in benign rows, and that own-parent rows don't repeat.
 4. **Iteration 1**: generate **1,500** rows and train **Qwen3-0.6B and Qwen3.5-0.8B at once** (config already set: 3 epochs, batch 16, lr 2e-4). About 5 minutes to generate and about 30 minutes to train.
@@ -79,4 +81,4 @@ Follow the distil-cli skill for the exact commands, plus https://github.com/dist
 
 - Remove `tools/merge_lora.py` and its `docs/PROJECT.md` row (use the guide's `merge.py`).
 - Plan T3.2 says `classify()` maps unrecognised output to benign. `labels.py` says it must be `unscored`, and `labels.py` is right.
-- Plan open question 5: does the test set ship in the public repo?
+- Plan open question 5 is settled: the synthetic test rows ship in the public repo (Matias and the team, 28 Nov).
