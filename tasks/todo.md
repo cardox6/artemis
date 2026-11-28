@@ -55,3 +55,9 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 - [ ] Demo slot confirmed 15:30 Sunday? The whole clock hangs off it
 - [ ] Repo licence (README says TBD)
 - [ ] `test.jsonl` in the public repo: ship or gitignore? Decide at T1.3
+
+## Backlog — after the hackathon
+- [ ] Per-contact history from stored labels: first seen, tactics used and in what order, flags per day. Show on the dashboard first, without changing when alerts fire
+- [ ] Slower second rule over that history, e.g. 4 distinct tactics in 30 days, to catch a patient groomer who never trips the 3-day window
+- [ ] Flag-to-message ratio (benign rows are already stored): measure it on real runs before using it in any rule
+- [ ] Revisit the starting thresholds (saved 3 distinct / 4 flags, unsaved 2 / 3) after the first runs
