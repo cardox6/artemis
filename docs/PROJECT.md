@@ -26,12 +26,44 @@ summary of risk signals, not a transcript.
 
 Three things make this defensible:
 
-1. **Privacy by architecture, not by policy.** The text never leaves the device and is
-   never written to disk. There is nothing to leak.
+1. **Privacy by architecture, not by policy.** Artemis never sends the text anywhere and
+   never stores it. Only the label is written, so there is no transcript to leak.
 2. **A small model is enough, and we can prove it.** We measure the tuned 0.6B student
    against its untuned base and against large teacher models on a held-out test set.
 3. **100% synthetic training data.** No real victim conversations are used to train the
    model. That is an ethical line and a pitch point.
+
+### Why it matters
+
+- **65%** of 1,200 US minors aged 9–17 had been invited to move a conversation to a private
+  chat on another platform
+  ([Thorn 2022](https://info.thorn.org/hubfs/Research/2022_Online_Grooming_Report.pdf)).
+- **32%** of 5,455 NCMEC online-enticement reports had meeting in person as the offender's
+  motive
+  ([NCMEC](https://cf.missingkids.org/content/dam/missingkids/pdfs/ncmec-analysis/Online%20Enticement%20Pre-Travel1.pdf)).
+- **45 minutes** is the average time for a social-gaming conversation to reach high risk
+  ([WeProtect](https://weprotect.org/thematic/online-grooming)), so help has to be real-time,
+  which means on the device.
+- **82.1%** of offenders who used flattery started it in the first segment of the chat
+  ([Black](https://socialmedialab.sites.stanford.edu/sites/g/files/sbiybj22976/files/media/file/black-can-a-lingusitic-analysis.pdf)),
+  so the early moves are there to be caught.
+
+Most coded grooming chats in research are decoys, adults posing as children. Say so if asked.
+[`research.md`](research.md) has the caveats and every source.
+
+### The gap
+
+| Product | Where it runs | Reads chat text? | Notes |
+|---|---|---|---|
+| Bark | Cloud, using the child's account logins | Yes, across 30+ apps | Can't read texts on iOS; $99 a year ([security.org](https://www.security.org/parental-controls/bark/)) |
+| Apple Communication Safety | On the device | No, images and video only | Doesn't automatically alert parents ([Apple](https://support.apple.com/en-euro/105069)) |
+| SafeToNet HarmBlock | On the device | No, images and video only | ([SafeToNet](https://safetonet.com/harmblock/how-harmblock-works/)) |
+| Google Family Link, Apple Screen Time, Microsoft Family Safety | Built into the OS | No | Time limits, app approvals, web filters, location ([TechRadar](https://www.techradar.com/pro/best-built-in-parental-control-app)) |
+| Roblox Sentinel | Roblox's own systems, Roblox chat only | Yes | Open-sourced in 2025; scores chats over time, not per message ([Roblox](https://about.roblox.com/newsroom/2025/08/open-sourcing-roblox-sentinel-preemptive-risk-detection)) |
+| **Artemis** | **On the device, offline** | **Yes, one message at a time, never stored** | Stores labels only; alerts on a per-contact pattern |
+
+Today's tools either read everything in the cloud or don't read chats at all. Artemis reads
+on the device and keeps only the labels.
 
 ## 2. System in one picture
 
@@ -84,9 +116,11 @@ decision auditable as plain SQL.
 - If several tactics apply, the first in the list wins. `meetup` is first because an
   in-person request is the most urgent signal.
 
-**Why these labels.** They are the non-explicit behavioural stages that recur across the
-grooming literature (trust-building, isolation, moving off-platform, information gathering,
-desensitisation, gifts, arranging contact). We deliberately **exclude anything sexual**:
+**Why these labels.** They are the non-explicit moves that recur across the grooming
+literature: arranging contact, secrecy, moving off-platform, gathering information and
+checking supervision, flattery, and incentives. [`research.md`](research.md) gives the
+evidence for each, and the tactics we deliberately leave out for now (photo requests,
+isolation and guilt, age deception). We deliberately **exclude anything sexual**:
 the model never needs to see or produce explicit content to do its job, and the teacher
 model would refuse to generate it anyway, silently degrading the data.
 
@@ -145,7 +179,8 @@ gates and protocols. In short:
      chat say this?"
 4. **Teacher rounds.** Score the teachers on the agreed test set twice per round; the spread
    between runs is our noise floor. Freeze `task_description` on the best round.
-5. **Iteration 1 (smaller, faster):** ~500 generated train rows, `Qwen3-0.6B` only.
+5. **Iteration 1 (smaller, faster):** ~500 generated train rows, `Qwen3-0.6B` only, then
+   the offline PAN-2012 replay (§ 5) to see how it behaves on real text.
 6. **Iterate on the data**, one change at a time, driven by error analysis. Training data
    only grows; top-ups target one failure mode (300–700 rows).
 7. **Full run:** ~1,500 rows, both students. Total generated rows capped at 3,000.
@@ -200,8 +235,8 @@ The `distil` CLI only runs on Linux/macOS. On Windows we run it in a small Docke
 WSL install or admin rights are needed:
 
 ```powershell
-# one-time: build the image (Dockerfile kept in data/docker/, git-ignored)
-docker build -t artemis-distil data/docker
+# one-time: build the image
+docker build -t artemis-distil tools/distil-docker
 
 # every command: sign-in and skill persist in two named volumes
 docker run --rm -v distil-config:/root/.config/distillabs -v distil-skill:/root/.agents `
@@ -218,7 +253,8 @@ Sign in once with `distil auth` (device-code flow in the browser). Check credit 
 | `datasets/grooming-tactics/` | canonical job description, training config, seeds, test split | yes |
 | `datasets/grooming-tactics/test-gen/` | test-split-only generation settings | yes |
 | `tools/qa_rows.py` | local QA for any split file (stdlib only) | yes |
-| `docs/` | this file and `results.md` | yes |
+| `tools/distil-docker/` | the Dockerfile for running the distil CLI on Windows | yes |
+| `docs/` | this file, `research.md` (evidence and sources) and `results.md` | yes |
 | `data/run/` | run log, job inputs and outputs, reviews | no |
 | `data/skill/` | local copy of the distil skill | no |
 
@@ -228,15 +264,18 @@ platform id, price, score and decision. This document summarises it; the log has
 ## 8. Talking points for judges
 
 - *"Why not a keyword list?"* Keywords fire on "dont tell my mum I failed maths" and miss
-  "ur so much more grown up than the others here". The tactic is in the intent, not the words.
+  "ur so much more grown up than the others here". The tactic is in the intent, not the words,
+  and keyword lists are known for "a high false positive rate"
+  ([Tech Coalition](https://technologycoalition.org/wp-content/uploads/Research-Paper-Online-Grooming-Considerations-for-Detection-Response-and-Prevention-of-Online-Grooming.pdf)).
 - *"Why on-device?"* Because the alternative is uploading a child's private messages to a
   server. A teenager who knows that simply moves to a device their parent cannot see.
 - *"How do you know the small model is good?"* Held-out test set written by a different
   teacher family, blind-reviewed, team-checked; base vs tuned vs teacher scores in
   `results.md`; per-label error counts so we show where it fails, not just an average.
-- *"Isn't synthetic data a weakness?"* It is the only ethical option for this domain, and we
-  mitigate the risk: separate test teacher, hard negatives, surface-cue checks, and a local
-  real-text sanity check that never leaves the machine.
+- *"Isn't synthetic data a weakness?"* No open dataset labels these tactics, and the real
+  corpora are restricted and full of explicit material, so synthetic is the only data we can
+  use ethically and legally. We mitigate the risk: separate test teacher, hard negatives,
+  surface-cue checks, and a local real-text sanity check that never leaves the machine.
 - *"What does the parent actually see?"* "3 safety flags from an unknown contact in the last
   3 days — asked to keep the conversation secret; pushed to move to another app; asked when
   they are home alone." Never the transcript.
@@ -248,4 +287,42 @@ platform id, price, score and decision. This document summarises it; the log has
 - One message at a time: a tactic spread across several messages is caught by accumulation
   in SQL, not by the model.
 - The model labels behaviour, not identity or age; a friendly adult relative can trigger
-  labels. Known-contact lookup is what keeps that from alerting.
+  labels. Known-contact lookup is what keeps that from alerting. The flip side: a groomer who
+  is on the approved list is never alerted on.
+- **Explicit or extortion messages are out of scope by design.** The model has never seen
+  one, so it will likely call them `benign`. Some offenders skip grooming entirely, so a
+  product needs a separate explicit-content filter next to Artemis.
+- No label yet for photo, selfie or camera requests, which appear early in grooming. It is
+  the strongest candidate for the next label (see [`research.md`](research.md)).
+- Isolation, guilt and sympathy moves are only partly covered, by the "special bond" case.
+- The PAN-2012 check uses 2000s chat logs in which adult volunteers posed as children, so it
+  is a sanity check, not ground truth.
+
+## 10. Demo flow and judging map
+
+The distil labs track asks for a small fine-tuned model that runs locally, beats its base
+model on held-out examples, and holds up against a big cloud model.
+
+| Criterion | Weight | What we show |
+|---|---|---|
+| Technical execution | 40% | The tuned 0.6B model running offline; base vs tuned vs a big cloud model on a held-out test set from a different teacher family; per-label errors; the PAN-2012 replay if it runs in time |
+| Usefulness | 30% | A gap mainstream parental controls leave open; privacy families can accept, because no text is stored; few false alarms, thanks to hard negatives and per-contact accumulation |
+| Creativity | 30% | Tactic labels from the research literature, accumulated per contact in plain SQL; 100% synthetic training data grounded in that literature, including disguised app names and adults imitating teens |
+
+**Draft demo, about 2.5 minutes.** Adjust it to what the bot and dashboard show.
+
+1. **The problem (15 s).** One number from § 1, then the gap in one line.
+2. **Runs on the laptop (30 s).** Messages arrive in the Telegram clan group and each gets a
+   label in TBD ms from llama-server on localhost, with no cloud API key. Show the chDB table:
+   time, contact, label, confidence, and no text column. Telegram itself needs a connection,
+   so to prove "offline", replay a scripted chat through the classifier with Wi-Fi off.
+3. **No false alarm (20 s).** The child writes "dont tell anyone i bombed the maths test my
+   mum will actually end me". It is `benign`, and nothing fires.
+4. **The pattern (30 s).** One unknown contact, with timestamps spread over three days: a gift
+   offer, then "keep this between us", then "what's your snap". The SQL window crosses the
+   threshold, the parent gets the SMS, and the dashboard reads it aloud.
+5. **The scoreboard (30 s).** From [`results.md`](results.md): base vs tuned vs big cloud
+   model on the held-out test set.
+6. **Real chats (15 s).** The PAN-2012 replay numbers, with the decoy caveat.
+7. **Close (10 s).** "Trained only on synthetic data. Runs offline. Never stores a word of
+   the chat."
