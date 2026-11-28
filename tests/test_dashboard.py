@@ -106,3 +106,16 @@ def test_unknown_paths_are_404(server):
     with pytest.raises(urllib.error.HTTPError) as error:
         get(base + "/etc/passwd")
     assert error.value.code == 404
+
+
+def test_the_page_is_told_both_alert_bars_so_it_can_show_how_close_a_contact_is(store):
+    from artemis import store as store_module
+
+    bars = dashboard.state(store, now=NOW)["thresholds"]
+    assert bars == {
+        "saved": {"distinct": store_module.MIN_DISTINCT_TACTICS, "flags": store_module.MIN_TOTAL_FLAGS},
+        "unsaved": {
+            "distinct": store_module.UNKNOWN_MIN_DISTINCT_TACTICS,
+            "flags": store_module.UNKNOWN_MIN_TOTAL_FLAGS,
+        },
+    }

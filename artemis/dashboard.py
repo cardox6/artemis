@@ -10,7 +10,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from artemis import labels
-from artemis.store import RISK_QUERY, WINDOW_DAYS, Store
+from artemis.store import (
+    MIN_DISTINCT_TACTICS,
+    MIN_TOTAL_FLAGS,
+    RISK_QUERY,
+    UNKNOWN_MIN_DISTINCT_TACTICS,
+    UNKNOWN_MIN_TOTAL_FLAGS,
+    WINDOW_DAYS,
+    Store,
+)
 
 PAGE = Path(__file__).resolve().parent.parent / "dashboard" / "index.html"
 
@@ -38,6 +46,10 @@ def state(store: Store, now: datetime | None = None, detector_online: bool = Tru
         "phrasing": labels.PHRASING,
         "window_days": WINDOW_DAYS,
         "risk_query": RISK_QUERY,
+        "thresholds": {
+            "saved": {"distinct": MIN_DISTINCT_TACTICS, "flags": MIN_TOTAL_FLAGS},
+            "unsaved": {"distinct": UNKNOWN_MIN_DISTINCT_TACTICS, "flags": UNKNOWN_MIN_TOTAL_FLAGS},
+        },
         "detector_online": detector_online,
     }
 
