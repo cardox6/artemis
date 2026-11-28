@@ -95,6 +95,11 @@ class Store:
         )
         return rows[0]["n"] > 0
 
+    def reset(self) -> None:
+        """Empty both tables, alert de-dup included. For re-running the demo between takes."""
+        self._session.query("TRUNCATE TABLE artemis.events")
+        self._session.query("TRUNCATE TABLE artemis.alerts")
+
     def close(self) -> None:
         self._session.close()
 
