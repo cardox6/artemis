@@ -9,8 +9,8 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 - [ ] **T0.3** Team pushed to `sneharao/artemis`; Aikido **GitHub App** connected (Local Scanner is tier-gated); `artemis` shows a completed scan in the Aikido feed
 
 ## Phase 1 — Contract + critical path · 90 min · Distil owner
-- [ ] **T1.1** `artemis/labels.py` — 7 labels (meetup first), tie-break order, parent phrasing incl. meetup. *No label string outside this file.*
-- [ ] **T1.2** `config.yaml` + `job_description.json` + 3 seed rows. `task: question-answering`, 2 mutators, validator clauses
+- [x] **T1.1** `artemis/labels.py` — 7 labels (meetup first), tie-break order, parent phrasing incl. meetup. *No label string outside this file.*
+- [x] **T1.2** `config.yaml` + `job_description.json` + 3 seed rows. `task: question-answering`, 2 mutators, validator clauses
 - [ ] **T1.3** Generate 100–150 **test** rows via the CLI make-rows protocol (not hand-written)
 - [ ] ⛔ **T1.4 GATE** — team reads 20 test rows aloud; disputes resolved into `task_description`
 - [ ] **T1.5** Teacher rounds 1–3, two runs per round; then **freeze `task_description`** and tag `prompt-freeze`
@@ -20,9 +20,9 @@ Owners are roles until the team is named. **Blocking items are marked ⛔.**
 
 ## Phase 2 — End to end on a stub · 3–4 h · runs beside Phase 1 and 3
 - [x] **T2.1** Stub classifier behind `ARTEMIS_STUB=1` — unblocks every task below, no model needed
-- [ ] **T2.2** chDB `events` + `contacts`; 3-day window query (≥3 distinct tactics **or** ≥4 flags). *No message text in any column.*
-- [ ] **T2.3** Telegram **MTProto adapter** (telethon==1.45.0, child's own test account, no bot in the group) → local inbox → 2 s scheduler; survives the model being down; `.session` gitignored
-- [ ] **T2.4** Vonage SMS on threshold — real SMS, no transcript in the body, de-duplicated per window
+- [ ] **T2.2** chDB `events` + `contacts`; 3-day window query (≥3 distinct tactics **or** ≥4 flags). *No message text in any column.* — _code + tests merged; open: team re-confirms the 3-distinct threshold_
+- [ ] **T2.3** Telegram **MTProto adapter** (telethon==1.45.0, child's own test account, no bot in the group) → local inbox → 2 s scheduler; survives the model being down; `.session` gitignored — _replay adapter + scheduler merged; open: `adapters/telegram.py` (needs T0.5 accounts)_
+- [ ] **T2.4** Vonage SMS on threshold — real SMS, no transcript in the body, de-duplicated per window — _code + tests merged; open: a real SMS on a real phone (needs Vonage credentials)_
 - [ ] **T2.5** Dashboard — counters, the firing query on screen, "never stored" panel, offline banner, phone-legible
 - [ ] **T2.6** Gradium Phonon 31M (Apache 2.0 — **not** the 40M) spoken alert, system-voice fallback
 - [ ] **T2.7** First Phase 2 push triggers the baseline scan; `docs/security.md` = finding → fix → SHA → clean re-scan. Decide `test.jsonl` commit question here
