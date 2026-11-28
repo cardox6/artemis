@@ -81,7 +81,7 @@ the bot is the product.
 
 ## Training data
 
-**100% synthetic, generated on the distil labs platform.** No real victim data is used.
+**100% synthetic, generated on the distil labs platform.** No real victim data is used for training.
 
 Research corpora in this area (PAN12, ChatCoder2, PANC) are redistribution-restricted and
 contain sexual content directed at purported minors. None of them is used for training,
@@ -98,6 +98,9 @@ datasets/grooming-tactics/   distil labs dataset: config, job description, seeds
   test-gen/                  test-split-only generation settings (different teacher)
 tools/qa_rows.py             local QA for generated rows (schema, safety, leakage, shortcuts)
 docs/PROJECT.md              how and why we build it: labels, pipeline, safety, pitch notes
+docs/research.md             evidence behind each label, with sources
+docs/results.md              scores and error counts as they come in
+tools/distil-docker/         Dockerfile for running the distil CLI on Windows
 artemis/                     labels, chDB store, classifier client, alert, voice
 bot/                         Telegram group bot (long-polling)
 dashboard/                   parent dashboard
