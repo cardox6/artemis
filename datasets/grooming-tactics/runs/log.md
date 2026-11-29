@@ -81,3 +81,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 09:29 demo_offline.py --short/--pause; video tools updated; draft video v2 with Phonon voice (local, not in git). PR 7 merged (d68a349).
 - 2026-11-29 09:46 iteration 2 on the laptop (Q8_0, strict): 0.6B 226/231 and 58/72, 0.8B 227/231 and 59/72. Challenge change not significant either way (p 0.34). sha256 Q8_0: 0.6B f7df4d0b780eca22508d539a67b7da98b36d3a753ae0c7b443896925ff72aa1d, 0.8B 8bce53e54bb47c1b8ed35e794c6b3b58fef849a20e2c795cf31b84e9f9dd8693. Iteration 1 f16 and merged copies deleted (rebuildable). PR 8 merged (6e3075d).
 - 2026-11-29 09:51 script: iteration 2 line added, draft v3 rebuilt (local).
+- 2026-11-29 09:53 fix: build.py scene times totalled 120.2 s in PR 9 and stopped the build; now 119.9 s, draft v3 rebuilt. Iteration 2 line completed.
