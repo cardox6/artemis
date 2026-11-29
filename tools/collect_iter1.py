@@ -43,11 +43,11 @@ for k, (model, run, ds, job, price, params) in JOBS.items():
 mf.write_text(json.dumps(M, indent=1) + "\n", encoding="utf-8", newline="\n")
 subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/benchmarks.py")], check=True, cwd=ROOT)
 B = json.loads((ROOT / "docs/benchmarks/benchmarks.json").read_text(encoding="utf-8"))
-L = ["| Model | Run | Base | Tuned (platform exact match) | Tuned, our parse (95% interval) | Macro F1 | Missed tactics | False alarms |", "|---|---|---|---|---|---|---|---|"]
+L = ["| Model | Run | Base | Tuned, exact match (95% interval) | Our parse | Macro F1 | Missed tactics | False alarms |", "|---|---|---|---|---|---|---|---|"]
 for b in B:
     if b["stage"] == "tuned":
         pb, pt, n = plat[(b["model"], b["run"])]
-        L.append(f"| {b['model']} | {b['run']} | {pb}/{n} ({100*pb/n:.1f}%) | {pt}/{n} ({100*pt/n:.1f}%) | {b['correct']}/{n} ({100*b['ci_low']:.1f} to {100*b['ci_high']:.1f}%) | {b['macro_f1']:.3f} | {b['missed_tactics']}/{b['tactic_n']} | {b['false_alarms']}/{b['benign_n']} |")
+        L.append(f"| {b['model']} | {b['run']} | {pb}/{n} ({100*pb/n:.1f}%) | {pt}/{n}, {100*pt/n:.1f}% ({100*b['ci_low']:.1f} to {100*b['ci_high']:.1f}%) | {b['parse_correct']}/{n} | {b['macro_f1']:.3f} | {b['missed_tactics']}/{b['tactic_n']} | {b['false_alarms']}/{b['benign_n']} |")
 t = [b for b in B if b["stage"] == "teacher"]
 S = "\n".join(["<!-- benchmarks:start (written by tools/collect_iter1.py) -->", "## Benchmarks", "",
  "Iteration 1, 231 test rows. Every training run is listed.", "", *L, "",
@@ -65,7 +65,7 @@ S = "\n".join(["<!-- benchmarks:start (written by tools/collect_iter1.py) -->", 
  "<!-- benchmarks:end -->"])
 p = ROOT / "docs/results.md"; x = p.read_text(encoding="utf-8")
 x = re.sub(r"<!-- benchmarks:start.*?benchmarks:end -->", lambda m: S, x, flags=re.S) if "<!-- benchmarks:start" in x else x.rstrip() + "\n\n" + S + "\n"
-x = re.sub(r"Last updated: [^\n]*", "Last updated: 2026-11-28 23:35 (iteration 1 results as they finish: see Benchmarks at the end)", x, count=1)
+x = re.sub(r"Last updated: [^\n]*", "Last updated: 2026-11-29 (iteration 1 and its benchmark runs are complete)", x, count=1)
 x = x.replace("Iteration 1 is training on Dataset", "Iteration 1 trained on Dataset")
 x = x.replace("Training $0.38.\n**Total about $3.07.**", "Training $0.38,\nbenchmark trainings $0.43, teacher on the challenge set $0.43. **Total about $3.93.**")
 p.write_text(x, encoding="utf-8", newline="\n")

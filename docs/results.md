@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-28 23:35 (iteration 1 results as they finish: see Benchmarks at the end)
+Last updated: 2026-11-29 (iteration 1 and its benchmark runs are complete)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -101,15 +101,17 @@ Primary metric: exact label match.
 Hand-counted from `predictions.jsonl` (the platform's binary metric gives no per-class
 breakdown).
 
-| Label | Test rows | Errors (base) | Errors (tuned) | Most common wrong label (tuned) |
-|---|---|---|---|---|
-| meetup | TBD | TBD | TBD | TBD |
-| secrecy | TBD | TBD | TBD | TBD |
-| platform_migration | TBD | TBD | TBD | TBD |
-| personal_info | TBD | TBD | TBD | TBD |
-| boundary_testing | TBD | TBD | TBD | TBD |
-| gift_offer | TBD | TBD | TBD | TBD |
-| benign | TBD | TBD | TBD | TBD |
+Our parse of the main runs. Base students: not available from the platform.
+
+| Label | Test rows | Qwen3-0.6B errors (as) | Qwen3.5-0.8B errors (as) |
+|---|---|---|---|
+| meetup | 35 | 0 (-) | 2 (personal_info 1, benign 1) |
+| secrecy | 27 | 1 (gift_offer 1) | 1 (platform_migration 1) |
+| platform_migration | 27 | 4 (benign 4) | 3 (benign 3) |
+| personal_info | 18 | 0 (-) | 1 (benign 1) |
+| boundary_testing | 27 | 5 (benign 3, secrecy 1, personal_info 1) | 1 (benign 1) |
+| gift_offer | 19 | 2 (benign 2) | 3 (benign 2, platform_migration 1) |
+| benign | 78 | 0 (-) | 0 (-) |
 
 ## Big cloud model comparison
 
@@ -145,14 +147,14 @@ Rows the teacher refused or the validator rejected, with the reason where the jo
 
 Iteration 1, 231 test rows. Every training run is listed.
 
-| Model | Run | Base | Tuned (platform exact match) | Tuned, our parse (95% interval) | Macro F1 | Missed tactics | False alarms |
+| Model | Run | Base | Tuned, exact match (95% interval) | Our parse | Macro F1 | Missed tactics | False alarms |
 |---|---|---|---|---|---|---|---|
-| Qwen3-0.6B | main-1510 | 78/231 (33.8%) | 219/231 (94.8%) | 219/231 (91.1 to 97.0%) | 0.946 | 9/153 | 0/78 |
-| Qwen3.5-0.8B | main-1510 | 100/231 (43.3%) | 219/231 (94.8%) | 220/231 (91.7 to 97.3%) | 0.950 | 8/153 | 0/78 |
-| Qwen3-0.6B | repeat-1510 | 78/231 (33.8%) | 217/231 (93.9%) | 217/231 (90.1 to 96.4%) | 0.938 | 11/153 | 0/78 |
-| Qwen3-0.6B | curve-250 | 78/231 (33.8%) | 194/231 (84.0%) | 194/231 (78.7 to 88.1%) | 0.847 | 21/153 | 7/78 |
-| Qwen3-0.6B | curve-500 | 78/231 (33.8%) | 207/231 (89.6%) | 207/231 (85.0 to 92.9%) | 0.894 | 13/153 | 3/78 |
-| Qwen3-0.6B | curve-1000 | 78/231 (33.8%) | 216/231 (93.5%) | 216/231 (89.6 to 96.0%) | 0.930 | 4/153 | 4/78 |
+| Qwen3-0.6B | main-1510 | 78/231 (33.8%) | 219/231, 94.8% (91.1 to 97.0%) | 219/231 | 0.946 | 9/153 | 0/78 |
+| Qwen3.5-0.8B | main-1510 | 100/231 (43.3%) | 219/231, 94.8% (91.1 to 97.0%) | 220/231 | 0.950 | 8/153 | 0/78 |
+| Qwen3-0.6B | repeat-1510 | 78/231 (33.8%) | 217/231, 93.9% (90.1 to 96.4%) | 217/231 | 0.938 | 11/153 | 0/78 |
+| Qwen3-0.6B | curve-250 | 78/231 (33.8%) | 194/231, 84.0% (78.7 to 88.1%) | 194/231 | 0.847 | 21/153 | 7/78 |
+| Qwen3-0.6B | curve-500 | 78/231 (33.8%) | 207/231, 89.6% (85.0 to 92.9%) | 207/231 | 0.894 | 13/153 | 3/78 |
+| Qwen3-0.6B | curve-1000 | 78/231 (33.8%) | 216/231, 93.5% (89.6 to 96.0%) | 216/231 | 0.930 | 4/153 | 4/78 |
 
 Still running or not collected: none.
 

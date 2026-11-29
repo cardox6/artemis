@@ -5,7 +5,7 @@ It is written for two readers: a teammate who joins mid-weekend and needs to get
 and a judge or partner who asks "how do you know it works?" Keep it current: when a decision
 changes, change it here in the same commit.
 
-> Status (28 Nov 2026, 22:50): test set built, prompt frozen, first student trained (see results.md), others finishing.
+> Status (28 Nov 2026, 22:50): test set built, prompt frozen, both students trained, iteration 1 complete (see results.md).
 > Nothing below is a measured result until it appears in [`results.md`](results.md).
 
 ---

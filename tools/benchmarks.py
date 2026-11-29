@@ -107,7 +107,12 @@ def charts(B, Q):
         fig.savefig(OUT / name, dpi=200, metadata={"Software": None})
         plt.close(fig)
 
-    A = [b for b in B if b.get("accuracy") not in ("", None)]
+    A, seen = [], set()
+    for b in B:  # a base model is the same in every run: show it once
+        key = (b["model"], b["stage"], b["eval_set"], "" if b["stage"] == "base" else b["run"])
+        if b.get("accuracy") not in ("", None) and key not in seen:
+            seen.add(key)
+            A.append(b)
     if A:
         fig, ax = plt.subplots(figsize=(8.5, 1.3 + 0.5 * len(A)))
         for i, b in enumerate(reversed(A)):
@@ -116,7 +121,7 @@ def charts(B, Q):
             ax.plot([lo, hi], [i, i], color=c, lw=2)
             ax.plot(100 * b["accuracy"], i, "o", color=c, ms=8, mec="#fcfcfb", mew=2)
             ax.text(101.5, i, f"{100 * b['accuracy']:.1f}%", va="center", color="#0b0b0b")
-        ax.set_yticks(range(len(A)), [f"{b['model']} {b['stage']}, {b['run']}\n{b['eval_set']}, n={b['n']}" for b in reversed(A)], fontsize=8)
+        ax.set_yticks(range(len(A)), [f"{b['model']} {b['stage']}{'' if b['stage'] == 'base' else ', ' + b['run']}\n{b['eval_set']}, n={b['n']}" for b in reversed(A)], fontsize=8)
         ax.set_xlim(0, 112)
         ax.set_xticks(range(0, 101, 20))
         ax.set_ylim(-0.6, len(A) - 0.4)
@@ -128,7 +133,7 @@ def charts(B, Q):
             ax.legend(handles=[plt.Line2D([], [], color=c, marker="o", lw=2, label=s) for s, c in used], frameon=False,
                       loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
         save(fig, "accuracy.png")
-    P = [b for b in A if b["stage"] == "tuned" and b.get("meetup_f1") not in ("", None) and b["eval_set"].startswith("test")][-2:]
+    P = [b for b in A if b["stage"] == "tuned" and b.get("meetup_f1") not in ("", None) and b["eval_set"].startswith("test") and b["run"].startswith("main")][-2:]
     if P:
         fig, ax = plt.subplots(figsize=(8.5, 3.9))
         for i, b in enumerate(P):
@@ -178,6 +183,11 @@ def main():
         if m.get("predictions"):
             s, conf = score(RUNS / m["predictions"])
             r.update(s)
+            r["parse_correct"] = s["correct"]
+            if m.get("platform_binary") is not None:  # headline = the platform's strict exact match; per-label = our parse
+                k = round(m["platform_binary"] * s["n"])
+                lo, hi = wilson(k, s["n"])
+                r.update(correct=k, accuracy=round(k / s["n"], 4), ci_low=round(lo, 4), ci_high=round(hi, 4))
             with (OUT / "confusion" / f"{m['round']}_{m['run']}_{m['model']}_{m['stage']}_{m['eval_set']}.csv".replace(" ", "-")).open("w", newline="", encoding="utf-8") as fh:
                 w = csv.writer(fh, lineterminator="\n")
                 cols = LABELS + sorted({p for _, p in conf} - set(LABELS))
