@@ -61,3 +61,7 @@ Both servers listen on this machine only and have no API key. Don't bind them to
 - Parse the answer with `artemis.labels.parse_label()`. `None`, an error or a timeout is **`unscored`, never `benign`**: a broken detector must
   not look like "all clear".
 - Never log or store the message text.
+
+`artemis/classify.py` is the real client (T3.3) and follows these rules. `ARTEMIS_STUB=1` swaps in the keyword stub: never set it in a demo.
+On 29 Nov the four lines of `scripts/seed_demo.py`, the maths-test line and the 8 held-out demo messages all got the right label from the tuned 0.6B on this laptop.
+chDB has no Windows build that we know of: on Windows run the app in a Linux container, with `ARTEMIS_MODEL_URL=http://host.docker.internal:8090`.
