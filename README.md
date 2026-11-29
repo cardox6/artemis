@@ -34,6 +34,8 @@ A distilled **0.6B or 0.8B** model runs locally on the child's device and labels
 time** — which grooming tactic it uses, if any. The label goes into an on-device
 **chDB** table. The message text does not.
 
+![Pipeline, animated](docs/demo/pipeline.gif)
+
 ```mermaid
 flowchart TD
   A[Message on the child's account] -->|in memory only| B[Scheduler queue]
@@ -80,7 +82,7 @@ What the code does today; facts and file paths are in [`docs/TOOLS.md`](docs/TOO
 | **distil labs** | Training data, training and evaluation of the classifier. The result runs offline through llama.cpp (GGUF). |
 | **ClickHouse** | chDB, embedded in the app, stores labels only. The alert rule is one SQL query. |
 | **Vonage** | One SMS per contact per 3-day window. Without a key the text is printed instead. |
-| **Gradium** | Optional speech-to-text for voice notes. **Cloud**, off unless a key is set: it is the one path where message audio leaves the device. |
+| **Gradium** | Optional speech-to-text for voice notes. **Cloud**, off unless a key is set: it is the one path where message audio leaves the device. The demo video's narration is Gradium Phonon (open weights), run on the laptop; Phonon is not in the app. |
 | **Aikido** | Scanned this repo; two findings fixed, two assessed and left, see [`docs/TOOLS.md`](docs/TOOLS.md). |
 
 ```sql

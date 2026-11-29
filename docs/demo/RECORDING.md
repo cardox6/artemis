@@ -46,6 +46,7 @@ Cards with "PLACEHOLDER" are shots still to record. The narration is in `tools/v
 
 ```powershell
 python tools/video/cards.py
+python tools/video/pipeline.py               # scene 2, animated; also pipeline.gif
 pwsh tools/video/tts_sapi.ps1                # Windows voice; or put your own vo_1.wav, vo_2.wav, vo_3.wav, vo_4a.wav ... in the folder
 pwsh tools/video/capture.ps1 -Name compare -Cmd "python tools/compare_base_tuned.py --pause 0.7" -Seconds 42
 pwsh tools/video/capture.ps1 -Name demo -Cmd 'docker run --rm -v ${PWD}:/work artemis-app python -u tools/demo_offline.py --short --pause 1.2' -Seconds 22
