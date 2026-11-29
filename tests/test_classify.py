@@ -42,5 +42,6 @@ def test_stub_only_returns_known_labels():
 
 def test_without_the_flag_there_is_no_silent_fallback(monkeypatch):
     monkeypatch.delenv("ARTEMIS_STUB")
-    with pytest.raises(NotImplementedError):
+    monkeypatch.setenv("ARTEMIS_MODEL_URL", "http://127.0.0.1:9")  # nothing listens there
+    with pytest.raises(OSError):  # the scheduler records this as unscored
         classify("hello")

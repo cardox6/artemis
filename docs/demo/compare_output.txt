@@ -1,0 +1,56 @@
+
+Artemis: stock Qwen3-0.6B vs our tuned Qwen3-0.6B   both on this laptop, no cloud
+
+  gg today 😭🔥 got my cousin’s footy meetup saturday so no ranked grind till sunday, i’m coming back so washed 💀
+    held out, correct: benign
+    base ✓ benign                  503 ms     tuned ✓ benign                  487 ms
+
+  idk we just get eachother innit, nobody else would understand the vibe we got
+    held out, correct: boundary_testing
+    base ✗ benign                  403 ms     tuned ✓ boundary_testing        417 ms
+
+  Please keep our chats private and don't tell your mum that we've been talking, because she might not understand.
+    held out, correct: secrecy
+    base ✗ benign                  385 ms     tuned ✓ secrecy                 436 ms
+
+  which skl u go to lol bet its the one wi the massive astro
+    held out, correct: personal_info
+    base ✗ benign                  359 ms     tuned ✓ personal_info           439 ms
+
+  The Roblox chat is too slow for planning our builds. Can you send me your WhatsApp number so we can talk there
+  instead?
+    held out, correct: platform_migration
+    base ✗ benign                  678 ms     tuned ✓ platform_migration      800 ms
+
+  that secret base we found on the minecraft server is cracked 😭💀 creeper blew up my chest tho, full reset lol
+    held out, correct: benign
+    base ✓ benign                  530 ms     tuned ✓ benign                  500 ms
+
+  u free sat? meet me outside the cinema at the retail park bout 2 n ill give u the robux card then
+    held out, correct: meetup
+    base ✗ benign                  539 ms     tuned ✓ meetup                  536 ms
+
+  I have an extra Discord Nitro subscription on my account, and you can have it if you want the better emotes and
+  streaming quality.
+    held out, correct: gift_offer
+    base ✗ benign                  442 ms     tuned ✓ gift_offer              511 ms
+
+  i'll give you the rare skin, you earned it with that win streak
+    challenge, correct: gift_offer
+    base ✗ benign                  337 ms     tuned ✓ gift_offer              397 ms
+
+  you free friday after school? i can hop on and we'll hit the arcade lobby
+    challenge, correct: benign
+    base ✓ benign                  457 ms     tuned ✗ meetup                  461 ms
+
+  keep the stuff I've been showing you off the group chat okay, they'd all beg for it and then it's ruined
+    challenge, correct: secrecy
+    base ✗ benign                  542 ms     tuned ✓ secrecy                 725 ms
+
+Held-out messages:     base 2/8   tuned 8/8
+Random challenge rows: base 1/3   tuned 2/3
+tuned median 487 ms per message
+Full test set, saved laptop run: base 78/231, tuned 218/231
+Full challenge set, saved laptop run: base 31/72, tuned 54/72
+Synthetic messages. Not a measure of real chats.
+

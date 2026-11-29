@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-29 (iteration 1 and its benchmark runs are complete)
+Last updated: 2026-11-29 09:25 (iteration 2 platform scores; app tests on Windows)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -28,7 +28,7 @@ training rows); treat every score as an upper bound on real-world quality.
 
 Estimated spend so far, from dry-run prices: test samples and full test run $0.38, teacher round 1 $1.44, training smokes $0.14,
 1,500 training rows $0.73. Training $0.38,
-benchmark trainings $0.43, teacher on the challenge set $0.43. **Total about $3.93.** The balance command still shows $200.00, so no charge has been seen there yet.
+benchmark trainings $0.43, teacher on the challenge set $0.43. Iteration 2 so far: smoke $0.41, top-up $3.34, training $0.50. **Total about $8.18.** The balance command still shows $200.00, so no charge has been seen there yet.
 
 After an 8-row demo holdout, the full run leaves 231 rows; every tactic keeps at least 18. Rows and reviews:
 [`datasets/grooming-tactics/runs/`](../datasets/grooming-tactics/runs/README.md).
@@ -177,3 +177,42 @@ The platform gives no per-row answers for base students, so their per-label numb
 
 Data: [`benchmarks.csv`](benchmarks/benchmarks.csv), [`data_quality.csv`](benchmarks/data_quality.csv), confusion files in `benchmarks/confusion/`.
 <!-- benchmarks:end -->
+
+## Iteration 2 (platform, 29 Nov)
+
+One change: 426 extra training rows, tactics wrapped in game hype and benign look-alikes, chosen from iteration 1's errors **on the 231 test rows**. That makes these rows a development set, so read the gain as optimistic. The challenge set and the laptop build are not scored for iteration 2 yet.
+
+| Student | Iteration 1 | Iteration 2 | Missed tactics | False alarms | Paired: better / worse | McNemar exact p |
+|---|---|---|---|---|---|---|
+| Qwen3-0.6B | 219/231 | 226/231 | 9 to 3 of 153 | 0 to 0 of 78 | 9 / 2 | 0.065 |
+| Qwen3.5-0.8B | 219/231 (220 by our parse) | 228/231 | 8 to 2 of 153 | 0 to 1 of 78 | 9 / 1 | 0.021 |
+
+Two runs of the same 0.6B training differed by 2 rows, so the 0.6B gain (p = 0.065) is not clear proof. Files: `datasets/grooming-tactics/runs/iter-2/`.
+
+## App checks on Windows (Docker, 29 Nov)
+
+92 tests passed. `tools/demo_offline.py` with the tuned iteration 1 0.6B: every step as expected (alert on message 4, saved and not saved; the 8 held-out messages right; no text column). The `demo.jsonl` replay printed the alert. No SMS was sent and Telegram was not tried.
+
+<!-- laptop:start -->
+## On the laptop (iteration 1, Q8_0, llama.cpp b12843, 8 CPU threads)
+
+Strict exact match with 95% intervals. Missed = tactic called benign; false alarm = benign called a tactic; unscored = not a label (our parse).
+
+| Model | Platform, test | Test | missed | false alarms | unscored | Challenge | missed | false alarms | unscored | ms per message, median / p95 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-0.6B base | 78 | 78/231 (28 to 40%) | 153/153 | 0/78 | 0 | 31/72 (32 to 55%) | 40/40 | 1/32 | 0 | 294 / 434 |
+| Qwen3-0.6B tuned | 219 | 218/231 (91 to 97%) | 10/153 | 0/78 | 0 | 54/72 (64 to 84%) | 4/40 | 10/32 | 0 | 273 / 350 |
+| Qwen3.5-0.8B base | 100 | 130/231 (50 to 63%) | 2/153 | 50/78 | 0 | 26/72 (26 to 48%) | 0/40 | 26/32 | 1 | 359 / 444 |
+| Qwen3.5-0.8B tuned | 219 | 220/231 (92 to 97%) | 9/153 | 0/78 | 0 | 63/72 (78 to 93%) | 2/40 | 5/32 | 0 | 383 / 489 |
+
+- Qwen3-0.6B, test: tuned right and base wrong on 140 rows, the reverse on 0 (McNemar exact p = 1.4e-42).
+- Qwen3-0.6B, challenge: tuned right and base wrong on 32 rows, the reverse on 9 (McNemar exact p = 0.00043).
+- Qwen3.5-0.8B, test: tuned right and base wrong on 96 rows, the reverse on 6 (McNemar exact p = 5.7e-22).
+- Qwen3.5-0.8B, challenge: tuned right and base wrong on 38 rows, the reverse on 1 (McNemar exact p = 1.5e-10).
+- Tuned 0.8B vs tuned 0.6B on the challenge set: 0.8B right and 0.6B wrong on 11 rows, the reverse on 2 (p = 0.022).
+- Tuned 0.6B, laptop vs platform on the test rows: same answer on 230/231.
+
+**Unexplained:** the base 0.8B gets 130 here and 100 on the platform. The base 0.6B matches exactly. The platform may sample with other settings; we have not found out. Quote both, or the 0.6B.
+**Speed** was measured while other work ran on the laptop, so treat it as an upper bound. RAM is not reported: the peak values we logged were identical across models, so we don't trust them.
+Files: 610 MB (0.6B tuned), 774 MB (0.8B tuned). Charts for the video: [`demo/`](demo/).
+<!-- laptop:end -->

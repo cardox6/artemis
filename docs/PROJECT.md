@@ -335,3 +335,5 @@ model on held-out examples, and holds up against a big cloud model.
 6. **Real chats (15 s).** The PAN-2012 replay numbers, with the decoy caveat.
 7. **Close (10 s).** "Trained only on synthetic data. Runs offline. Never stores a word of
    the chat."
+
+**Update 09:25, 29 Nov.** Iteration 2 (one aimed change, 426 extra rows) scores 226 (0.6B) and 228 (0.8B) of 231 on the platform, from 219 and 219. The rows were used to pick the change, so this is not a clean held-out gain. The app passes its 92 tests on Windows in Docker.

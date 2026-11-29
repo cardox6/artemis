@@ -4,9 +4,17 @@
 
 Built at BIG BERLIN HACK, 28–29 November 2026, for the distil labs **Going Offline** track.
 
-> ⚠️ **Status: in progress.** The model is not trained yet. This README describes the
-> system being built this weekend; nothing here is a measured claim until the
-> base-vs-tuned scores land in [`docs/results.md`](docs/results.md).
+> **Status, 29 Nov 2026.** Two students are trained, run on a laptop CPU and are measured against their stock versions and the
+> teacher. Every number comes from synthetic messages; nothing has been measured on real chats. Details: [`docs/results.md`](docs/results.md).
+
+## Quick start
+
+Needs a model file (see [Setup](#setup-and-installation)). With two model servers running, and **Wi-Fi off if you like**:
+
+```
+python tools/compare_base_tuned.py      # stock model vs ours on held-out messages (Python only, no packages)
+python tools/demo_offline.py            # the whole app: model, chDB, 3-day rule, alert text (needs chDB)
+```
 
 ## The problem
 
@@ -22,30 +30,24 @@ simply moves to a device their parent cannot see.
 
 ## How Artemis works
 
-A distilled **0.6B** model runs locally on the child's device and labels **one message at a
+A distilled **0.6B or 0.8B** model runs locally on the child's device and labels **one message at a
 time** — which grooming tactic it uses, if any. The label goes into an on-device
 **chDB** table. The message text does not.
 
-```
-message arrives
-      │
-      ▼
-  llama-server  ·  Qwen3-0.6B tuned on distil labs  ·  ~35 ms  ·  610 MB  ·  offline
-      │
-      ▼  (timestamp, contact_id, label, confidence)        ← text is never written to disk
-  chDB on device
-      │
-      ▼  SQL: 3-day rolling window, per contact
-  threshold crossed?
-      │
-      ▼
-  Vonage SMS → parent's phone        Gradium Phonon speaks the finding aloud
+```mermaid
+flowchart TD
+  A[Message on the child's account] -->|in memory only| B[Scheduler queue]
+  B --> C[llama-server on this device<br/>tuned Qwen3, Q8_0, no internet]
+  C -->|one label, or unscored| D[(chDB: ts, contact_id, known, label<br/>no text column)]
+  D --> E{SQL: 3-day window per contact}
+  E -->|over the threshold| F[SMS to the parent: tactics and counts, no text]
+  D --> G[Parent dashboard: counts only]
 ```
 
 Three deliberate splits:
 
 - **The model only reads text.** It does not infer who sent a message or how old they are.
-  Known-versus-unknown contact is a lookup against a parent-approved list, not a prediction.
+  Known-versus-unknown comes from the child's saved contacts and only changes the alert threshold; nobody is exempt.
 - **Accumulation is SQL, not inference.** The 3-day window, the thresholds and the
   per-contact grouping are a chDB query. One message never raises an alert.
 - **Only derived signals leave the device.** The alert carries tactic names and counts.
@@ -61,23 +63,104 @@ that surfaces only risk signals is something a 14-year-old can live with.
 
 ## Demo versus product
 
-The demo runs as a **bot inside a gaming-clan group chat** on Telegram, because that is
+The demo reads a **test account's own Telegram chats** (through MTProto, no bot in the chat) or replays a file, because that is
 observable on stage in a weekend — and because game-adjacent group chats are a real
 grooming vector, not a contrivance.
 
 In production this is a **local agent on the child's device** reading their message store.
 Same model, same chDB, same alert path; different source of messages. We are not pretending
-the bot is the product.
+the demo is the product.
 
-## Partner tracks
+## Side tracks
+
+What the code does today; facts and file paths are in [`docs/TOOLS.md`](docs/TOOLS.md).
 
 | Partner | Role in Artemis |
 |---|---|
-| **distil labs** | Trains the 0.6B tactic classifier. Runs offline via llama.cpp (GGUF). |
-| **ClickHouse** | chDB on the child's device holds the labels; the 3-day window is SQL. |
-| **Vonage** | SMS alert to the parent; Verify as the 2FA gate on the dashboard. |
-| **Gradium** | Phonon 31M (Apache 2.0) speaks the alert on the parent dashboard — the second on-device model, so the pipeline stays local. |
-| **Aikido** | Scans this repo: SCA, SAST and secrets. A product that reads children's messages and has not been scanned is a bad product. |
+| **distil labs** | Training data, training and evaluation of the classifier. The result runs offline through llama.cpp (GGUF). |
+| **ClickHouse** | chDB, embedded in the app, stores labels only. The alert rule is one SQL query. |
+| **Vonage** | One SMS per contact per 3-day window. Without a key the text is printed instead. |
+| **Gradium** | Optional speech-to-text for voice notes. **Cloud**, off unless a key is set: it is the one path where message audio leaves the device. |
+| **Aikido** | Scanned this repo; two findings fixed, two assessed and left, see [`docs/TOOLS.md`](docs/TOOLS.md). |
+
+```sql
+SELECT contact_id, min(known) AS known, uniqExact(label) AS distinct_tactics, count() AS total_flags
+FROM artemis.events
+WHERE label IN ('meetup', 'secrecy', 'platform_migration', 'personal_info', 'boundary_testing', 'gift_offer')
+  AND ts > toDateTime(<now>) - INTERVAL 3 DAY
+GROUP BY contact_id
+HAVING known = 1 AND (distinct_tactics >= 3 OR total_flags >= 4)
+    OR known = 0 AND (distinct_tactics >= 2 OR total_flags >= 3)
+ORDER BY contact_id
+```
+
+## Results
+
+Strict exact match, Q8_0 on a laptop CPU. Test: 231 easy synthetic messages. Challenge: 72 hard ones.
+
+| Model | Size | Test | Missed tactics | False alarms | Challenge | Missed | False alarms |
+|---|---|---|---|---|---|---|---|
+| Qwen3-0.6B, stock | 767 MB | 78 (34%) | 153/153 | 0/78 | 31 (43%) | 40/40 | 1/32 |
+| **Qwen3-0.6B, ours** | 610 MB | **218 (94%)** | 10/153 | 0/78 | **54 (75%)** | 4/40 | 10/32 |
+| Qwen3.5-0.8B, stock | 795 MB | 130 (56%) | 2/153 | 50/78 | 26 (36%) | 0/40 | 26/32 |
+| **Qwen3.5-0.8B, ours** | 774 MB | **220 (95%)** | 9/153 | 0/78 | **63 (88%)** | 2/40 | 5/32 |
+| Teacher, GLM 5.3 (cloud) | - | 230 and 231 | 1 and 0 | 0 | 68 (94%) | 0/40 | 1/32 |
+
+About 270 to 380 ms per message (median) on an 8-core laptop, with other work running. The stock 0.6B calls almost everything benign,
+so its 34% is just the share of benign messages. The platform scores the stock 0.8B 100 instead of 130; we don't know why yet.
+
+![Base, tuned and teacher](docs/demo/base_tuned_teacher.png)
+
+## Limits and ethics
+
+- The messages are synthetic and **no person has read the test set yet**. The challenge set was written and judged by Claude models.
+  None of this shows how Artemis does on real chats.
+- On hard harmless messages our models raise false alarms (10 and 5 of 32). The per-contact rule is there because single labels can be wrong.
+- One label per message, English, gaming chat. Explicit messages and extortion are out of scope and would probably be called benign.
+- The dashboard has no login and listens on all network interfaces. Use it on a trusted network only.
+- Voice notes, if switched on, send audio to a cloud service. Text never leaves the device for scoring. The SMS carries tactic names and counts.
+- No sexual or explicit content was generated. PAN-2012 is not used for training; a local check that reports counts only has not been run yet.
+
+## Setup and installation
+
+**1. The model** (any system): [`docs/TEAM.md`](docs/TEAM.md) has both ways to get it. The model files are not in this repo.
+
+**2. Serve it** (two terminals; `tools/serve_model.ps1` does the same on Windows):
+
+```
+llama-server -m Qwen3-0.6B-tuned-Q8_0.gguf --host 127.0.0.1 --port 8090 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
+llama-server -m Qwen3-0.6B-base-Q8_0.gguf  --host 127.0.0.1 --port 8081 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
+```
+
+**3a. The app on macOS or Linux** (Python 3.12; written from the code, not tested by us on these systems this weekend):
+
+```
+git clone https://github.com/sneharao/artemis && cd artemis
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env          # set ARTEMIS_MODEL_URL=http://127.0.0.1:8090; the other keys are optional
+set -a; source .env; set +a
+.venv/bin/python tools/demo_offline.py
+.venv/bin/python -m artemis.app --replay demo.jsonl --delay 2     # or --telegram; dashboard on port 3000
+```
+
+**3b. The app on Windows** (chDB runs in a Linux container; run from the repo root in PowerShell; tested on 29 Nov: 92 tests pass):
+
+```
+docker build -t artemis-app tools/app-docker
+docker run --rm -v ${PWD}:/work artemis-app python tools/demo_offline.py
+docker run --rm -v ${PWD}:/work artemis-app python -m pytest -q
+docker run --rm -p 127.0.0.1:3000:3000 -v ${PWD}:/work artemis-app python -m artemis.app --replay demo.jsonl --delay 2
+```
+
+`demo.jsonl` holds the four scripted demo lines. A replay file has one JSON object per line: `{"contact_id": 7, "text": "...", "known": false}`. Without `VONAGE_API_KEY` the SMS is printed.
+
+## Training with distil labs
+
+- **Task:** one message in, one of 7 labels out: `meetup`, `secrecy`, `platform_migration`, `personal_info`, `boundary_testing`, `gift_offer`, `benign`.
+- **Prompt:** `task_description` in `datasets/grooming-tactics/job_description.json`, frozen before training (tag `prompt-freeze`).
+- **Data:** GLM 5.3 wrote the training messages and Kimi K3.1 Pro the test messages, so the test does not reward copying one writer.
+  1,510 rows in iteration 1. Every run, row and setting is in `datasets/grooming-tactics/runs/`.
+- **Students:** Qwen3-0.6B and Qwen3.5-0.8B, LoRA, 3 epochs. How and why: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Training data
 
@@ -94,20 +177,22 @@ boundary testing, gift offers — never sexual content.
 ## Repo layout
 
 ```
-datasets/grooming-tactics/   distil labs dataset: config, job description, seeds, test split
-  test-gen/                  test-split-only generation settings (different teacher)
-tools/qa_rows.py             local QA for generated rows (schema, safety, leakage, shortcuts)
-docs/PROJECT.md              how and why we build it: labels, pipeline, safety, pitch notes
-docs/research.md             evidence behind each label, with sources
-docs/results.md              scores and error counts as they come in
-tools/distil-docker/         Dockerfile for running the distil CLI on Windows
-artemis/                     labels, chDB store, classifier client, alert, voice
-bot/                         Telegram group bot (long-polling)
-dashboard/                   parent dashboard
-docs/results.md              base-vs-tuned scores, per-label errors, iteration log
-.github/workflows/           Aikido scan
+datasets/grooming-tactics/   prompt, training and test settings, seeds
+  runs/                      every generation, training and laptop run, with its rows and log
+  challenge/                 72 hard messages, a separate score
+artemis/                     labels, model client, scheduler, chDB store, alert, dashboard server, voice notes
+adapters/                    Telegram (MTProto) and file replay
+dashboard/                   the parent page
+tests/                       unit tests
+tools/                       data QA, benchmarks, model build, serving, comparison and offline demo
+docs/                        results, architecture, tools, team guide, research, recording guide
 ```
+
+## Team
+
+Built by [sneharao](https://github.com/sneharao) and [cardox6](https://github.com/cardox6) (git authors; add the rest of the team here).
+Much of the code, data checking and documentation was written with Claude Code.
 
 ## Licence
 
-TBD before submission.
+TBD before submission: no licence file yet.
