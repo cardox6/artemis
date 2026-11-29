@@ -8,6 +8,7 @@ Run everything from the repo root in PowerShell 7, with a large font. `$L` is th
 
 ```powershell
 $L = "..\laptop-build"
+$env:ARTEMIS_MODEL_URL = 'http://127.0.0.1:8090'          # this laptop: 8080 was taken; elsewhere leave it out and use -Port 8080
 # two windows, left running (skip if they already answer)
 pwsh tools/serve_model.ps1 -Server $L\bin\llama-server.exe -Gguf $L\gguf\Qwen3-0.6B-tuned-Q8_0.gguf -Port 8090
 pwsh tools/serve_model.ps1 -Server $L\bin\llama-server.exe -Gguf $L\gguf\Qwen3-0.6B-base-Q8_0.gguf -Port 8081
@@ -24,7 +25,7 @@ Plug the laptop in and close other programs: the model runs on the CPU, so anyth
 | 0:00 | the problem, one line; then the model file's size (610 MB) | `Get-Item $L\gguf\Qwen3-0.6B-tuned-Q8_0.gguf \| Select Name,Length` |
 | 0:20 | **turn Wi-Fi off**, and show the network icon | |
 | 0:25 | base vs tuned on held-out messages, live | `$env:PYTHONUTF8=1; python tools/compare_base_tuned.py --pause 1` |
-| 1:00 | the app: queue, model, chDB, 3-day rule, SMS text printed (not sent) | `docker run --rm -v ${PWD}:/work artemis-app python -u tools/demo_offline.py --short --pause 1.2` |
+| 1:00 | the app: queue, model, chDB, 3-day rule, SMS text printed (not sent) | `docker run --rm -e ARTEMIS_MODEL_URL=http://host.docker.internal:8090 -v ${PWD}:/work artemis-app python -u tools/demo_offline.py --short --pause 1.2` |
 | 1:30 | `base_tuned_teacher.png`, then `learning_curve.png` | |
 | 1:50 | limits, one line: synthetic data, no real chats, not yet read by people | |
 

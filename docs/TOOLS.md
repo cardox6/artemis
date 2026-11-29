@@ -8,7 +8,7 @@
 | GLM 5.3 (`zai.glm-5.3-low-thinking`) | | teacher: writes training rows, judges, sets the bar |
 | Kimi K3.1 Pro (`moonshotai.kimi-k3.1-pro-low-thinking`) | | writes the test rows |
 | Qwen3-0.6B, Qwen3.5-0.8B | Hugging Face `Qwen/` | the students |
-| llama.cpp | b12843 | GGUF conversion, Q8_0 quantization, local server |
+| llama.cpp | b12843 | GGUF conversion, Q8_0 quantization, local server (port 8080 by default; 8090 on the laptop in the video) |
 | PyTorch, transformers, peft, accelerate | 2.15.0 (CPU), 5.24.1, 0.22.0, 1.16.0 | merging the LoRA adapter |
 | `merge.py` | distil-labs/hackathon | the merge script |
 | matplotlib | 3.10.8 | charts |

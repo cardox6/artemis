@@ -44,7 +44,7 @@ flowchart LR
   subgraph device ["Child's device: runs with no internet"]
     AD[Telethon adapter<br/>adapters/telegram.py]
     Q[Scheduler<br/>asyncio queue, text in RAM only]
-    LS[llama-server 127.0.0.1:8080<br/>tuned Qwen3 GGUF, Q8_0<br/>grammar allows 7 labels]
+    LS[llama-server 127.0.0.1:8080<br/>tuned Qwen3 GGUF, Q8_0<br/>client accepts 7 labels, else unscored]
     DB[("chDB (ClickHouse)<br/>artemis.events: ts, contact_id, known, label<br/>no text column")]
     RR{Risk rule<br/>SQL per contact, last 3 days}
     DA[Dashboard :3000<br/>GET /state, counts only]
@@ -160,10 +160,11 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 
 **1. The model** (any system): [`docs/TEAM.md`](docs/TEAM.md) has both ways to get it. The model files are not in this repo.
 
-**2. Serve it** (two terminals; `tools/serve_model.ps1` does the same on Windows):
+**2. Serve it** (two terminals; `tools/serve_model.ps1` does the same on Windows). 8080 is the default port; the laptop in our video used 8090,
+because 8080 was taken by another program when we set it up. `ARTEMIS_MODEL_URL` points the app anywhere else:
 
 ```
-llama-server -m Qwen3-0.6B-tuned-Q8_0.gguf --host 127.0.0.1 --port 8090 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
+llama-server -m Qwen3-0.6B-tuned-Q8_0.gguf --host 127.0.0.1 --port 8080 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
 llama-server -m Qwen3-0.6B-base-Q8_0.gguf  --host 127.0.0.1 --port 8081 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
 ```
 
@@ -172,7 +173,7 @@ llama-server -m Qwen3-0.6B-base-Q8_0.gguf  --host 127.0.0.1 --port 8081 --jinja 
 ```
 git clone https://github.com/sneharao/artemis && cd artemis
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # set ARTEMIS_MODEL_URL=http://127.0.0.1:8090; the other keys are optional
+cp .env.example .env          # ARTEMIS_MODEL_URL is already 8080; the other keys are optional
 set -a; source .env; set +a
 .venv/bin/python tools/demo_offline.py
 .venv/bin/python -m artemis.app --replay demo.jsonl --delay 2     # or --telegram; dashboard on port 3000

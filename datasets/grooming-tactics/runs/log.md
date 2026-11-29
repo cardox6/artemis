@@ -83,3 +83,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 09:51 script: iteration 2 line added, draft v3 rebuilt (local).
 - 2026-11-29 09:53 fix: build.py scene times totalled 120.2 s in PR 9 and stopped the build; now 119.9 s, draft v3 rebuilt. Iteration 2 line completed.
 - 2026-11-29 10:12 animated pipeline (tools/video/pipeline.py, docs/demo/pipeline.gif); draft v4 at 1:56 (local).
+- 2026-11-29 10:19 port 8080 documented as the default (8090 only on the demo laptop); README diagram wording for the grammar corrected; grammar serving listed as a next step.
