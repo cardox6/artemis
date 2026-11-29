@@ -47,7 +47,8 @@ PHRASING = {
     "gift_offer": "offered money, gift cards, or game currency",
 }
 
-assert set(PHRASING) == set(TACTICS), "PHRASING must cover every tactic and nothing else"
+if set(PHRASING) != set(TACTICS):  # not assert: `python -O` would strip it
+    raise ValueError("PHRASING must cover every tactic and nothing else")
 
 
 def is_tactic(label: str) -> bool:
