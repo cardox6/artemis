@@ -98,3 +98,7 @@ Every job is done and collected; nothing is running.
 
 Teacher on the challenge set: 68/72 (`d62b5eaa-4c05-43fc-925b-263c6c35f6cc`). Full numbers and limits: [`results.md`](results.md).
 To rebuild the tables and charts: `python -X utf8 tools/benchmarks.py`.
+
+## 6. Laptop build and demo serving (29 Nov)
+
+Built on Matias's laptop in `laptop-build\gguf\` (Q8_0). Commands, ports, request shape and checksums: [`TEAM.md`](TEAM.md). The tuned 0.6B is on port **8090** (8080 is taken by PostgreSQL Enterprise Manager's Apache), the base on 8081. The servers do not survive a reboot: start them again with `tools/serve_model.ps1`. Laptop scores and the iteration 2 top-up (`topup-2/config.yaml`, Dataset `456d97e4-78c3-4fd7-ba5f-dba9e08cc6a5`) are in progress.
