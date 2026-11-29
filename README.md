@@ -225,7 +225,7 @@ docs/                        results, architecture, tools, team guide, research,
 
 ## Team
 
-Built by [sneharao](https://github.com/sneharao) and [cardox6](https://github.com/cardox6) (git authors; add the rest of the team here).
+Sneha Rao ([sneharao](https://github.com/sneharao)), Janine Magayanes and Matias Cardone ([cardox6](https://github.com/cardox6)).
 Much of the code, data checking and documentation was written with Claude Code.
 
 ## Licence
