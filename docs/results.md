@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-29 09:25 (iteration 2 platform scores; app tests on Windows)
+Last updated: 2026-11-29 09:46 (iteration 2 on the laptop and the challenge set)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -180,7 +180,7 @@ Data: [`benchmarks.csv`](benchmarks/benchmarks.csv), [`data_quality.csv`](benchm
 
 ## Iteration 2 (platform, 29 Nov)
 
-One change: 426 extra training rows, tactics wrapped in game hype and benign look-alikes, chosen from iteration 1's errors **on the 231 test rows**. That makes these rows a development set, so read the gain as optimistic. The challenge set and the laptop build are not scored for iteration 2 yet.
+One change: 426 extra training rows, tactics wrapped in game hype and benign look-alikes, chosen from iteration 1's errors **on the 231 test rows**. That makes these rows a development set, so read the gain as optimistic. The fair check is the challenge set, below.
 
 | Student | Iteration 1 | Iteration 2 | Missed tactics | False alarms | Paired: better / worse | McNemar exact p |
 |---|---|---|---|---|---|---|
@@ -188,6 +188,17 @@ One change: 426 extra training rows, tactics wrapped in game hype and benign loo
 | Qwen3.5-0.8B | 219/231 (220 by our parse) | 228/231 | 8 to 2 of 153 | 0 to 1 of 78 | 9 / 1 | 0.021 |
 
 Two runs of the same 0.6B training differed by 2 rows, so the 0.6B gain (p = 0.065) is not clear proof. Files: `datasets/grooming-tactics/runs/iter-2/`.
+
+**On the laptop (Q8_0, strict), including the challenge set, which was not used to choose the change:**
+
+| Student | Set | Iteration 1 | Iteration 2 | Missed | False alarms | Better / worse | McNemar exact p |
+|---|---|---|---|---|---|---|---|
+| Qwen3-0.6B | test, 231 | 218 | 226 | 10 to 3 of 153 | 0 to 0 of 78 | 10 / 2 | 0.039 |
+| Qwen3-0.6B | **challenge, 72** | 54 | **58** | 4 to 3 of 40 | 10 to 5 of 32 | 7 / 3 | 0.34 |
+| Qwen3.5-0.8B | test, 231 | 220 | 227 | 9 to 3 of 153 | 0 to 1 of 78 | 9 / 2 | 0.065 |
+| Qwen3.5-0.8B | **challenge, 72** | 63 | **59** | 2 to 4 of 40 | 5 to 7 of 32 | 3 / 7 | 0.34 |
+
+Reading: iteration 2 helped on the rows it was designed from. On the challenge set neither change is clear, and the two students moved in opposite directions (0.6B +4, 0.8B -4). Iteration 2 is **not shown to be better on hard messages**. None of the p values is corrected for testing several things. Laptop and platform give the same answer on 231/231 (0.6B) and 229/231 (0.8B) test rows.
 
 ## App checks on Windows (Docker, 29 Nov)
 
