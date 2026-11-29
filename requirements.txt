@@ -1,3 +1,4 @@
 chdb
+defusedxml==0.7.1
 pytest
 telethon==1.45.0

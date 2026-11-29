@@ -46,7 +46,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET  # refuses entity declarations (XML bombs, XXE)
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
