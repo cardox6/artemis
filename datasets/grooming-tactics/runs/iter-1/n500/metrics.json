@@ -1,0 +1,14 @@
+{
+  "base_model_performance": {
+    "rouge": 0.3376623377,
+    "binary": 0.3376623377,
+    "llm-as-a-judge": 0.3376623377,
+    "llm-as-a-judge-reference-free": 0.3376623377
+  },
+  "tuned_model_performance": {
+    "rouge": 0.8961038961,
+    "binary": 0.8961038961,
+    "llm-as-a-judge": 0.8961038961,
+    "llm-as-a-judge-reference-free": 0.8961038961
+  }
+}

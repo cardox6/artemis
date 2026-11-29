@@ -5,7 +5,7 @@ It is written for two readers: a teammate who joins mid-weekend and needs to get
 and a judge or partner who asks "how do you know it works?" Keep it current: when a decision
 changes, change it here in the same commit.
 
-> Status (28 Nov 2026, 22:50): test set built, prompt frozen, 1,514 training rows generated. No model trained yet.
+> Status (28 Nov 2026, 22:50): test set built, prompt frozen, both students trained, iteration 1 complete (see results.md).
 > Nothing below is a measured result until it appears in [`results.md`](results.md).
 
 ---
@@ -230,7 +230,7 @@ at **$0.06**. Every platform job is priced with `--dry-run` before submission an
 |---|---|
 | Credit available | $200 ($50 signup + $150 hackathon credit) |
 | Agreed spend without asking | up to $60 total, no single job over $15 |
-| Spent so far | about $2.69 by dry-run prices (see `results.md`); the balance still shows $200.00 |
+| Spent so far | about $3.93 by dry-run prices (see `results.md`); the balance still shows $200.00 |
 
 ## 7. Working setup (for teammates)
 

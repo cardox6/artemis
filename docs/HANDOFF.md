@@ -1,6 +1,6 @@
 # Artemis: handoff for the dataset and training work
 
-> **Update, 28 Nov 22:30: this replaces the state and steps below where they differ.** Work continues on Matias's laptop. Test set: 239 rows, 231 scored. Teacher round 1: 230/231 and 231/231, prompt frozen (tag `prompt-freeze`). Training smokes 1 and 2 are done, and the 1,500-row run (`43733511-6bca-4f98-b79d-5befbe7388c4`) is done: 1,514 rows, 3 known wrong labels, see `runs/train-1500/`. A 72-message challenge set is a separate score. Training is quoted at $0.19 per student. Next: drop the known bad rows, then train both students **only on Matias's go**. Still open: the team's read of the 231 test rows and the 72 challenge rows. Scores and spend: [`results.md`](results.md).
+> **Update, 28 Nov 22:30: this replaces the state and steps below where they differ.** Work continues on Matias's laptop. Test set: 239 rows, 231 scored. Teacher round 1: 230/231 and 231/231, prompt frozen (tag `prompt-freeze`). Training smokes 1 and 2 are done, and the 1,500-row run (`43733511-6bca-4f98-b79d-5befbe7388c4`) is done: 1,514 rows, 3 known wrong labels, see `runs/train-1500/`. A 72-message challenge set is a separate score. Iteration 1 is training both students since 22:55 (1,510 rows, $0.19 each; ids in the run log). Iteration 1 and its benchmark runs are complete, see §5. Next: Matias decides on the laptop build and iteration 2. Still open: the team's read of the 231 test rows and the 72 challenge rows. Scores and spend: [`results.md`](results.md).
 
 Written Saturday 28 Nov, 18:20 Berlin. Matias's Claude usage is almost used up (it resets at 21:00). Whoever picks this up can run it with their own coding agent (Claude Code, Codex, ...): give it this file, `tasks/plan.md`, and the distil hackathon guide.
 
@@ -82,3 +82,19 @@ Follow the distil-cli skill for the exact commands, plus https://github.com/dist
 - Remove `tools/merge_lora.py` and its `docs/PROJECT.md` row (use the guide's `merge.py`).
 - Plan T3.2 says `classify()` maps unrecognised output to benign. `labels.py` says it must be `unscored`, and `labels.py` is right.
 - Plan open question 5 is settled: the synthetic test rows ship in the public repo (Matias and the team, 28 Nov).
+
+## 5. Iteration 1 is complete (29 Nov)
+
+Every job is done and collected; nothing is running.
+
+| Model | Run | Tuned, exact match | Job (slm id) |
+|---|---|---|---|
+| Qwen3-0.6B | main-1510 | 219/231 | `c6d37fb0-8bff-49f3-af8a-673d846b7fa0` |
+| Qwen3.5-0.8B | main-1510 | 219/231 | `84e69ec4-4e70-4817-b517-adc0cf7b8ed9` |
+| Qwen3-0.6B | repeat-1510 | 217/231 | `c1aeedcb-a876-41b3-831a-492f08592a95` |
+| Qwen3-0.6B | curve-250 | 194/231 | `44a5a1fb-8de5-40e8-bb3f-84b1c9af1338` |
+| Qwen3-0.6B | curve-500 | 207/231 | `13933054-aabb-4ceb-b161-01dedc5c6b55` |
+| Qwen3-0.6B | curve-1000 | 216/231 | `fd938048-8fd3-4a9d-82d3-8dbf59139154` |
+
+Teacher on the challenge set: 68/72 (`d62b5eaa-4c05-43fc-925b-263c6c35f6cc`). Full numbers and limits: [`results.md`](results.md).
+To rebuild the tables and charts: `python -X utf8 tools/benchmarks.py`.

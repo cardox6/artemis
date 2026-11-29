@@ -1,0 +1,7 @@
+run,kind,dataset_id,rows,requested,n_meetup,n_secrecy,n_platform_migration,n_personal_info,n_boundary_testing,n_gift_offer,n_benign,wrong_labels,labels_checked,check_note,question_personal_info,question_benign,question_share_personal_info,question_share_benign,phrases_4word_in_3plus_rows,qa_schema,qa_safety,qa_meta,qa_format,qa_exact_dup,qa_near_dup,qa_leaks,cue_warnings,price_usd_dry_run
+test-smoke-1,test,8e278f4f-b7fc-4353-aabd-3733aa9d8ab3,48,48,8,4,4,0,4,4,24,0,48,"3 Claude reviewers, row numbers visible; 21 rows also checked by the team",0,3,,0.125,0,0,0,0,0,0,1,0,5,0.06
+test-smoke-2,test,6eea7611-436d-4850-9fc4-aac2ec8ca3f0,64,64,4,4,4,12,0,4,36,0,64,"3 Claude reviewers, row numbers visible; uneven weights on purpose",9,3,0.75,0.0833,4,0,0,0,0,0,0,0,8,0.08
+test-full-1,test,064c3b02-a973-40d2-a603-64f3368ff222,239,200,36,28,28,19,28,20,80,0,239,"3 Claude Sonnet reviewers, row numbers visible; no person has read it",7,4,0.3684,0.05,34,0,0,0,0,0,0,0,0,0.24
+train-smoke-1,train,97be7324-c6c8-4b8e-a222-7fe0ef53e850,223,128,21,22,22,31,19,30,78,3,223,read by one Claude session,19,10,0.6129,0.1282,45,0,0,0,0,0,1,0,2,0.07
+train-smoke-2,train,a1d1019d-2205-4915-a373-0afe39fab4d8,232,128,22,27,32,20,23,14,94,1,232,read by one Claude session,8,16,0.4,0.1702,23,0,0,0,0,0,0,0,1,0.07
+train-1500,train,43733511-6bca-4f98-b79d-5befbe7388c4,1514,1500,125,162,193,157,139,145,593,0,100,"random 100 read by one Claude session; 3 more wrong labels among 37 benign rows about meeting, not a random sample",60,131,0.3822,0.2209,1138,0,0,0,0,1,30,0,0,0.73
