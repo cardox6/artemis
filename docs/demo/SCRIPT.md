@@ -21,7 +21,7 @@ The distil labs track needs two things on camera: a model trained with distil la
 
 | Time | Scene | On screen | Voice-over |
 | --- | --- | --- | --- |
-| 0:00-0:15 | 1. The problem | Title card, then a harmless-looking chat | "Grooming rarely starts with anything explicit. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud." |
+| 0:00-0:15 | 1. The problem | Title card, then a harmless-looking chat | "Grooming is a pattern, not a message. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud." |
 | 0:15-0:30 | 2. How it works | Architecture diagram from the README | "Artemis is a small model on the device. It labels each message with one of six tactics, or benign. It stores labels, never text. Enough flags from one contact in three days, and the parent gets one SMS." |
 | 0:30-0:40 | 3. Offline | Wi-Fi off on camera, the model file size, llama-server running | "Everything you'll see runs on this laptop with the network off." |
 | 0:40-1:05 | 4a. Base vs tuned | `tools/compare_base_tuned.py`, summary line at the end | "These messages were held out from training. Here's the base Qwen3 model next to ours. The base model gets [N] of 8. Ours gets [N] of 8. On three random hard messages, base gets [N] and ours [N]." |

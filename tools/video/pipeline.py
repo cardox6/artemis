@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 R = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(os.environ.get("ARTEMIS_VIDEO_DIR", R.parent / "laptop-build/video")); OUT.mkdir(parents=True, exist_ok=True)
 W, H, FPS, T = 1920, 1080, 30, 14.5
-INK, MUT, ACC, GRN, ORG, BG, GRY = "#0b0b0b", "#52514e", "#2a78d6", "#1a7f5a", "#eb6834", "#fcfcfb", "#d6d5cf"
+INK, MUT, ACC, GRN, ORG, BG, GRY = "#121A2B", "#4A5366", "#8A4F00", "#1F5F4A", "#E9A23B", "#FCFBF8", "#D6D1C4"
 F = lambda s, b=False: ImageFont.truetype("C:/Windows/Fonts/" + ("segoeuib.ttf" if b else "segoeui.ttf"), s)
 BOX = {  # name: (x, y, w, h, lines, colour, appears at second)
  "data": (150, 190, 380, 150, ["Synthetic messages", "GLM 5.3 writes and judges"], ACC, 0.4),

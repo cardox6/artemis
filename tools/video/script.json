@@ -1,5 +1,5 @@
 [
- {"id":"1","v":["title","chat"],"t":"Grooming rarely starts with anything explicit. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud."},
+ {"id":"1","v":["title","chat"],"t":"Grooming is a pattern, not a message. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud."},
  {"id":"2","v":["architecture"],"t":"Artemis is a small model on the device. It labels each message with one of six tactics, or benign. It stores labels, never text. Enough flags from one contact in three days, and the parent gets one SMS."},
  {"id":"3","v":["take_scene3"],"t":"Everything you'll see runs on this laptop."},
  {"id":"4a","v":["take_compare"],"t":"These messages were held out from training: the stock Qwen3 model next to ours. Stock gets two of eight. Ours gets eight of eight. On three random hard messages, stock gets one and ours two."},
