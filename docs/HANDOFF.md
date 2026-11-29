@@ -102,3 +102,7 @@ To rebuild the tables and charts: `python -X utf8 tools/benchmarks.py`.
 ## 6. Laptop build and demo serving (29 Nov)
 
 Built on Matias's laptop in `laptop-build\gguf\` (Q8_0). Commands, ports, request shape and checksums: [`TEAM.md`](TEAM.md). The tuned 0.6B is on port **8090** (8080 was taken by PostgreSQL Enterprise Manager's Apache, stopped since), the base on 8081. The servers do not survive a reboot: start them again with `tools/serve_model.ps1`. The app runs on Windows in Docker: 92 tests pass, `tools/demo_offline.py` passes. Iteration 2 platform scores are in (226 and 228 of 231, see [`results.md`](results.md)); its Q8_0 GGUFs are in `laptop-build\gguf\` (`*-it2-tuned-Q8_0.gguf`) and score 58 (0.6B) and 59 (0.8B) of 72 on the challenge set, against 54 and 63 in iteration 1: no clear gain. The demo keeps iteration 1. Top-up Dataset: `456d97e4-78c3-4fd7-ba5f-dba9e08cc6a5`.
+
+**Next step, not done before the demo:** serve with the grammar from `artemis/labels.py` (`llama-server --grammar-file`), so the model can only emit the 7 labels. Not done because it could change the scored outputs. Our saved runs had 0 invalid outputs without it. Default port is 8080 again in the docs; the video laptop runs on 8090.
+
+**PAN replay done (10:24).** False alarms in 53% of normal chats; see [`results.md`](results.md). Before trusting the alert rule: lower the false flag rate, and test on chats that are not gaming chat. Don't re-tune the rule on these conversations and report it as held out.

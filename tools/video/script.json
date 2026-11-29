@@ -1,10 +1,10 @@
 [
- {"id":"1","v":["title","chat"],"t":"Grooming rarely starts with anything explicit. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud."},
+ {"id":"1","v":["title","chat"],"t":"Grooming is a pattern, not a message. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud."},
  {"id":"2","v":["architecture"],"t":"Artemis is a small model on the device. It labels each message with one of six tactics, or benign. It stores labels, never text. Enough flags from one contact in three days, and the parent gets one SMS."},
- {"id":"3","v":["slot_wifi"],"t":"Everything you'll see runs on this laptop."},
+ {"id":"3","v":["take_scene3"],"t":"Everything you'll see runs on this laptop."},
  {"id":"4a","v":["take_compare"],"t":"These messages were held out from training: the stock Qwen3 model next to ours. Stock gets two of eight. Ours gets eight of eight. On three random hard messages, stock gets one and ours two."},
- {"id":"4b","v":["take_demo"],"t":"Each label goes into a local database with no message text. After a second tactic from this unknown contact, the parent gets this text."},
+ {"id":"4b","v":["take_demo","sms"],"t":"Each label goes into a local database with no message text. After a second tactic from this unknown contact, the parent gets this text."},
  {"id":"5a","v":["chart","curve"],"t":"We trained it with distil labs on synthetic, non-explicit messages, with a GLM teacher. On 231 test messages, stock catches none of 153 tactics; ours catches 143. On hard messages there is still a gap to the teacher. A second, aimed round helped on the messages we built it from, but not clearly on harder ones. The next step is harder data."},
- {"id":"5b","v":["sidetracks"],"t":"ClickHouse's chDB runs inside the app, and one SQL query decides. Vonage sends the SMS. Aikido scanned the repo, and we fixed two findings. Gradium can transcribe voice notes: cloud, optional, off by default."},
+ {"id":"5b","v":["sidetracks"],"t":"ClickHouse's chDB runs inside the app, and one SQL query decides. Vonage sends the SMS. Aikido scanned the repo, and we fixed two findings. Gradium can transcribe voice notes: cloud, optional, off by default. And this voice is Gradium's Phonon, running on the laptop."},
  {"id":"6","v":["repo"],"t":"Public code, private chats, no cloud model. That's Artemis."}
 ]

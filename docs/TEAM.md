@@ -39,11 +39,11 @@ By USB or the local network, from `laptop-build\gguf\`. Check it before use (`Ge
 ## Serve it
 
 ```
-pwsh tools/serve_model.ps1 -Server <build>\bin\llama-server.exe -Gguf <build>\gguf\Qwen3-0.6B-tuned-Q8_0.gguf -Port 8090
+pwsh tools/serve_model.ps1 -Server <build>\bin\llama-server.exe -Gguf <build>\gguf\Qwen3-0.6B-tuned-Q8_0.gguf -Port 8080
 pwsh tools/serve_model.ps1 -Server <build>\bin\llama-server.exe -Gguf <build>\gguf\Qwen3-0.6B-base-Q8_0.gguf  -Port 8081
 ```
 
-On Matias's laptop port 8080 is taken by an Apache server, so the tuned model is on **8090**: set `ARTEMIS_MODEL_URL=http://127.0.0.1:8090`.
+8080 is the default everywhere. On Matias's laptop an Apache server had taken it, so there the tuned model runs on **8090**: set `ARTEMIS_MODEL_URL=http://127.0.0.1:8090` (and `http://host.docker.internal:8090` for containers).
 Before a demo, check that it is really our model and not another service: a chat request must return a label.
 Both servers listen on this machine only and have no API key. Don't bind them to the network.
 
@@ -64,4 +64,4 @@ Both servers listen on this machine only and have no API key. Don't bind them to
 
 `artemis/classify.py` is the real client (T3.3) and follows these rules. `ARTEMIS_STUB=1` swaps in the keyword stub: never set it in a demo.
 On 29 Nov the four lines of `scripts/seed_demo.py`, the maths-test line and the 8 held-out demo messages all got the right label from the tuned 0.6B on this laptop.
-chDB has no Windows build that we know of: on Windows run the app in a Linux container, with `ARTEMIS_MODEL_URL=http://host.docker.internal:8090`.
+chDB has no Windows build that we know of: on Windows run the app in a Linux container, with `ARTEMIS_MODEL_URL=http://host.docker.internal:8080` (the image's default).
