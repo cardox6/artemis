@@ -1,0 +1,56 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-11-29T08:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "problem",
+    "how",
+    "training",
+    "results",
+    "benchmarks",
+    "close",
+    "partners"
+  ],
+  "sections": {
+    "s1": {
+      "description": "The problem: grooming is a pattern of ordinary-looking messages.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "The product and how the model was made: on-device architecture and the synthetic-data training pipeline.",
+      "start": "how"
+    },
+    "s3": {
+      "description": "The proof: base vs tuned accuracy, the benchmarks, and one message side by side.",
+      "start": "results"
+    },
+    "s4": {
+      "description": "The close.",
+      "start": "close"
+    }
+  },
+  "title": "Artemis pitch deck"
+}
