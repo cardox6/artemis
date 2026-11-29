@@ -143,7 +143,7 @@ set -a; source .env; set +a
 .venv/bin/python -m artemis.app --replay demo.jsonl --delay 2     # or --telegram; dashboard on port 3000
 ```
 
-**3b. The app on Windows** (chDB runs in a Linux container; run from the repo root in PowerShell):
+**3b. The app on Windows** (chDB runs in a Linux container; run from the repo root in PowerShell; tested on 29 Nov: 92 tests pass):
 
 ```
 docker build -t artemis-app tools/app-docker

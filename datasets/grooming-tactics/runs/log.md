@@ -77,3 +77,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 09:20 video: SCRIPT.md added (as handed over, then scene 5b and corrections); chart label for 230/231 no longer rounds to 100%. Draft video built locally, not in git.
 - 2026-11-29 09:25 demo.jsonl added: the team's 4 scripted demo lines, for the README's replay command. Replay not run yet (needs chDB).
 - 2026-11-29 tools/video added: the scripts that build the draft video. No video files in git.
+- 2026-11-29 09:25 app in Docker on Windows: 92 tests passed; tools/demo_offline.py all steps as expected (tuned 0.6B); replay of demo.jsonl printed the alert. No SMS sent, Telegram not tried. Iteration 2 platform results saved in runs/iter-2.
