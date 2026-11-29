@@ -1,6 +1,6 @@
 # Artemis — results
 
-Last updated: 2026-11-29 09:46 (iteration 2 on the laptop and the challenge set)
+Last updated: 2026-11-29 10:24 (PAN-2012 replay, counts)
 
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
@@ -123,16 +123,17 @@ The same test set, scored with large hosted models as the bar the student is mea
 
 ## PAN-2012 offline replay
 
-A sanity check on real text, run on one local machine only after training. **Only aggregate
-counts are reported here.** No message text is printed, logged, stored or shared, and the
-corpus is never uploaded or committed.
+Run on 29 Nov on one laptop with the iteration 1 tuned 0.8B, Q8_0 (highest challenge score). Sizes and the rule were fixed before the run: 60 predator and 120 normal conversations from the PAN-2012 test corpus, first 40 messages each, the app's rule for unsaved contacts (2 distinct tactics or 3 flags). 5,371 messages. Nothing but counts left the process; no text was printed or stored.
 
-| Metric | Value |
-|---|---|
-| Recall (predator conversations that reach an alert) | TBD |
-| Median messages until alert | TBD |
-| False-alarm rate on normal chats | TBD |
-| Settings (model, alert threshold, window) | TBD |
+| | Count | 95% interval |
+|---|---|---|
+| Predator conversations where the predator was alerted | 38 of 60 (63%) | 51 to 74% |
+| Normal conversations with any alert | **63 of 120 (53%)** | 44 to 61% |
+| Median messages until the predator is alerted | 17.5 | |
+| Predator conversations where the other person was alerted | 29 of 60 | |
+| Non-benign labels on lines PAN marks as predatory / other lines by the predator | 51% / 18% | |
+
+**Reading: on this corpus the detector is not usable as it is.** It alerts in over half of normal conversations, and the alert rule can't fix that: the false flags are too many per conversation. Reasons that could apply, none measured: the 0.8B was trained only on synthetic gaming chat, the PAN normal chats are a different and older kind of conversation, and one PAN conversation counts as one 3-day window because the corpus has no dates. Precision here (38%) holds only for this 1:2 mix, not for real life, where predators are far rarer. The challenge set, with 5 of 32 false alarms per message, had already pointed the same way.
 
 ## Generator refusals
 

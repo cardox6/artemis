@@ -5,7 +5,7 @@
 Built at BIG BERLIN HACK, 28–29 November 2026, for the distil labs **Going Offline** track.
 
 > **Status, 29 Nov 2026.** Two students are trained, run on a laptop CPU and are measured against their stock versions and the
-> teacher. Every number comes from synthetic messages; nothing has been measured on real chats. Details: [`docs/results.md`](docs/results.md).
+> teacher. The model was trained and scored on synthetic messages. One check on real chats, PAN-2012 counts, shows it alerts far too often there. Details: [`docs/results.md`](docs/results.md).
 
 ## Quick start
 
@@ -149,12 +149,12 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 ## Limits and ethics
 
 - The messages are synthetic and **no person has read the test set yet**. The challenge set was written and judged by Claude models.
-  None of this shows how Artemis does on real chats.
+  The PAN-2012 check below is the only result on real chats, and it is poor.
 - On hard harmless messages our models raise false alarms (10 and 5 of 32). The per-contact rule is there because single labels can be wrong.
 - One label per message, English, gaming chat. Explicit messages and extortion are out of scope and would probably be called benign.
 - The dashboard has no login and listens on all network interfaces. Use it on a trusted network only.
 - Voice notes, if switched on, send audio to a cloud service. Text never leaves the device for scoring. The SMS carries tactic names and counts.
-- No sexual or explicit content was generated. PAN-2012 is not used for training; a local check that reports counts only has not been run yet.
+- No sexual or explicit content was generated. PAN-2012 is not used for training. **A local check on it (counts only, 180 conversations) failed:** 38 of 60 predator conversations were alerted, but so were 63 of 120 normal ones. Full numbers: [`docs/results.md`](docs/results.md).
 
 ## Setup and installation
 
