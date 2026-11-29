@@ -37,14 +37,47 @@ time** — which grooming tactic it uses, if any. The label goes into an on-devi
 ![Pipeline, animated](docs/demo/pipeline.gif)
 
 ```mermaid
-flowchart TD
-  A[Message on the child's account] -->|in memory only| B[Scheduler queue]
-  B --> C[llama-server on this device<br/>tuned Qwen3, Q8_0, no internet]
-  C -->|one label, or unscored| D[(chDB: ts, contact_id, known, label<br/>no text column)]
-  D --> E{SQL: 3-day window per contact}
-  E -->|over the threshold| F[SMS to the parent: tactics and counts, no text]
-  D --> G[Parent dashboard: counts only]
+flowchart LR
+  subgraph inet_in [Internet]
+    TG[Telegram<br/>MTProto servers]
+  end
+  subgraph device ["Child's device: runs with no internet"]
+    AD[Telethon adapter<br/>adapters/telegram.py]
+    Q[Scheduler<br/>asyncio queue, text in RAM only]
+    LS[llama-server 127.0.0.1:8080<br/>tuned Qwen3 GGUF, Q8_0<br/>grammar allows 7 labels]
+    DB[("chDB (ClickHouse)<br/>artemis.events: ts, contact_id, known, label<br/>no text column")]
+    RR{Risk rule<br/>SQL per contact, last 3 days}
+    DA[Dashboard :3000<br/>GET /state, counts only]
+    AL[alert.py]
+  end
+  subgraph inet_out [Internet]
+    GR[Gradium ASR<br/>optional, voice notes only]
+    VO[Vonage SMS API]
+  end
+  P[Parent's phone]
+  subgraph build [Build time]
+    DL[distil labs<br/>GLM 5.3 teacher, synthetic rows, LoRA student]
+    AK[Aikido<br/>repo scan]
+  end
+
+  TG -->|MTProto over TLS| AD
+  AD -.->|voice-note audio, HTTPS| GR
+  GR -.->|transcript| AD
+  AD -->|text| Q
+  Q -->|POST /v1/chat/completions| LS
+  LS -->|one label, or unscored| Q
+  Q -->|INSERT label, text dropped| DB
+  DB -->|SELECT, 3-day window| RR
+  DB -->|counts| DA
+  RR -->|over the threshold| AL
+  AL -->|HTTPS: signals and counts, no text| VO
+  VO -->|SMS| P
+  DL -.->|GGUF file| LS
+  AK -.->|scans the code| device
 ```
+
+Solid lines run on every message. Dashed lines are optional (Gradium) or happen once at build time (distil labs, Aikido).
+Only three things cross the device boundary: Telegram in, the SMS out, and voice-note audio if a Gradium key is set.
 
 Three deliberate splits:
 
