@@ -6,33 +6,34 @@
 <meta name="color-scheme" content="light dark">
 <title>Artemis</title>
 <style>
-  /* Design direction (ui-ux-pro-max): calm cyan + health green, red reserved for real alerts.
-     System fonts only: this page must work with no network. */
+  /* Design direction: matches the team pitch deck (navy, warm cream, amber), red/green reserved for real states.
+     Space Grotesk + Inter load from Google Fonts when online; system fonts are the offline fallback. */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@300..700&display=swap");
   :root {
-    --bg: #ecfeff; --card: #ffffff; --ink: #164e63; --muted: #4b6573; --line: #cdeaf0;
-    --primary: #0e7490; --soft: #e6f4f8; --track: #d6e9ee;
-    --ok: #047857; --ok-bg: #e7f7ef;
-    --alert: #b91c1c; --alert-bg: #fdecec; --alert-line: #f3b4b4;
-    --warn: #b45309;
-    --code-bg: #0f2a35; --code-ink: #d7f3fa;
-    --never-bg: #eef0f2; --never-ink: #6b7280;
-    --focus: #0e7490; --radius: 16px;
+    --bg: #F5F3EE; --card: #FCFBF8; --ink: #121A2B; --muted: #4A5366; --line: #D9D2C2;
+    --primary: #8A4F00; --soft: #EAE5DA; --track: #D9D2C2;
+    --ok: #1F6B3A; --ok-bg: #E3F0E0;
+    --alert: #A32A1F; --alert-bg: #FBE9E4; --alert-line: #E3A89E; --alert-solid: #A32A1F;
+    --warn: #9A3B0A;
+    --never-bg: #EAE5DA; --never-ink: #4A5366;
+    --focus: #8A4F00; --radius: 16px;
+    --font-head: 'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #06141a; --card: #0d222b; --ink: #e4f6fa; --muted: #9db9c4; --line: #1b3a46;
-      --primary: #22d3ee; --soft: #12303b; --track: #1d414e;
-      --ok: #34d399; --ok-bg: #0c2a22;
-      --alert: #ff8a8a; --alert-bg: #3a1417; --alert-line: #8f2a30;
-      --warn: #fbbf24;
-      --code-bg: #04100f; --code-ink: #c9eef5;
-      --never-bg: #101a1e; --never-ink: #8497a0;
-      --focus: #22d3ee;
+      --bg: #121A2B; --card: #1B2539; --ink: #F5F3EE; --muted: #B9C2D3; --line: #2E3A52;
+      --primary: #E9A23B; --soft: #243049; --track: #3A4863;
+      --ok: #6FD08C; --ok-bg: #15301F;
+      --alert: #FF9D8F; --alert-bg: #3A1A1E; --alert-line: #8F3A3A; --alert-solid: #B3261E;
+      --warn: #F28C4E;
+      --never-bg: #182034; --never-ink: #A3AEC2;
+      --focus: #E9A23B;
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  body { margin: 0; font: 16px/1.5 var(--font-body); color: var(--ink); background: var(--bg); }
   main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
   svg { display: block; flex: none; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
@@ -40,6 +41,7 @@
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 16px; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand svg { color: var(--primary); }
+  h1, h2, h3 { font-family: var(--font-head); }
   h1 { font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: .01em; }
   .pill { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
   .pill:empty { display: none; }
@@ -47,7 +49,7 @@
   #offline { display: none; align-items: flex-start; gap: 12px; background: var(--alert); color: #fff; padding: 14px 16px; border-radius: var(--radius); margin-bottom: 16px; font-weight: 600; }
   #offline.on { display: flex; }
   #offline svg { margin-top: 2px; }
-  @media (prefers-color-scheme: dark) { #offline { background: #b91c1c; } }
+  @media (prefers-color-scheme: dark) { #offline { background: var(--alert-solid); } }
 
   .summary { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); margin-bottom: 16px; }
   .summary .icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--primary); }
@@ -66,7 +68,7 @@
   .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
   .tag.alert { background: var(--alert); color: #fff; border-color: var(--alert); }
   .tag.calm { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
-  @media (prefers-color-scheme: dark) { .tag.alert { background: #b91c1c; } }
+  @media (prefers-color-scheme: dark) { .tag.alert { background: var(--alert-solid); } }
   .kind { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
   .kind.unsaved { color: var(--warn); font-weight: 600; }
   .verdict { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
@@ -96,14 +98,6 @@
 
   .empty { text-align: center; color: var(--muted); padding: 28px 18px; }
 
-  h2.label { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  details.query summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  details.query summary::-webkit-details-marker { display: none; }
-  details.query summary h2 { margin: 0; }
-  details.query summary svg { color: var(--muted); transition: transform .2s ease; }
-  details.query[open] summary svg { transform: rotate(180deg); }
-  .query p { margin: 10px 0; color: var(--muted); font-size: 14px; }
-  pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-ink); padding: 14px; border-radius: 10px; overflow-x: auto; }
 
   .never { display: flex; gap: 14px; background: var(--never-bg); color: var(--never-ink); border: 1px dashed var(--line); filter: grayscale(1); }
   .never h2 { margin: 0 0 4px; font-size: 16px; }
@@ -138,19 +132,6 @@
   </div>
 
   <div id="contacts"><section class="card empty">No messages yet.</section></div>
-
-  <section class="card">
-    <details class="query" open>
-      <summary>
-        <h2 class="label">The query that decides an alert</h2>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </summary>
-      <div class="query">
-        <p>This is the exact check the parent alert runs on labels only. Nothing is hidden behind it.</p>
-        <pre id="query"></pre>
-      </div>
-    </details>
-  </section>
 
   <section class="card never">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
@@ -210,7 +191,7 @@
 
     if (bar) {
       const meters = el("div", "meters");
-      meters.append(meter("Different tactics seen", distinct, bar.distinct), meter("Flagged messages", flags, bar.flags));
+      meters.append(meter("Different signals seen", distinct, bar.distinct), meter("Flagged messages", flags, bar.flags));
       card.append(meters);
     }
 
@@ -232,7 +213,7 @@
     let kind, title, sub, ic;
     if (contacts.length === 0) { kind = ""; ic = ICONS.wait; title = "Waiting for messages"; sub = "Nothing has been scored yet."; }
     else if (s.detector_online === false && !alerting) { kind = "alert"; ic = ICONS.alert; title = "Messages are not being checked"; sub = "Treat this as unknown, not as safe."; }
-    else if (alerting) { kind = "alert"; ic = ICONS.alert; title = plural(alerting, "contact") + " need" + (alerting === 1 ? "s" : "") + " your attention"; sub = "Open the red card below to see which tactics were seen."; }
+    else if (alerting) { kind = "alert"; ic = ICONS.alert; title = plural(alerting, "contact") + " need" + (alerting === 1 ? "s" : "") + " your attention"; sub = "Open the red card below to see which signals were seen."; }
     else { kind = "ok"; ic = ICONS.ok; title = "No alerts right now"; sub = "Watching " + plural(contacts.length, "contact") + "; none has crossed the alert threshold."; }
     box.className = "summary" + (kind ? " " + kind : "");
     document.getElementById("summary-icon").replaceChildren(icon(ic, 26));
@@ -244,8 +225,6 @@
   function render(s) {
     document.getElementById("offline").classList.toggle("on", s.detector_online === false);
     if (s.window_days) document.getElementById("window").textContent = "Last " + s.window_days + " days";
-    const q = document.getElementById("query");
-    if (s.risk_query && q.textContent !== s.risk_query) q.textContent = s.risk_query;
     const view = JSON.stringify([s.contacts, s.labels, s.thresholds]);
     if (view === lastView) return;  // nothing changed: leave the DOM (and any text selection) alone
     lastView = view;
