@@ -1,0 +1,18 @@
+<section id="results" class="dark">
+<div class="head">
+<p class="eyebrow">Results · 231 held-out test messages</p>
+<h2>Fine-tuning took it from 34% to 95%</h2>
+</div>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">Qwen3-0.6B, as downloaded · <b>33.8%</b> (78/231)</p><div class="bar base" style="width:33.8%"></div></div>
+<div class="bar-row"><p class="bar-label">Artemis, fine-tuned 0.6B · <b>94.8%</b> (219/231)</p><div class="bar tuned" style="width:94.8%"></div></div>
+<div class="bar-row"><p class="bar-label">GLM-5.3 teacher, the ceiling · <b>99.8%</b></p><div class="bar" style="width:99.8%;background:var(--soft-dark)"></div></div>
+</div>
+<div class="spacer"></div>
+<div class="bench">
+<div class="fact"><p class="big">0 / 78</p><p class="what">false alarms on the normal test messages</p></div>
+<div class="fact"><p class="big">84 → 95%</p><p class="what">learning curve, 250 → 1,510 rows</p></div>
+<div class="fact"><p class="big">93.9%</p><p class="what">second training run, same data</p></div>
+</div>
+<aside>(15 s) Out of the box, the 0.6B model gets a third of messages right. After fine-tuning it gets 95 percent, close to the big teacher model on the test set. On the 78 normal test messages it raised no false alarm; on 32 hard harmless ones it raised ten. The test set was written by a different model family than the training data, so the model can’t just copy the teacher’s style.</aside>
+</section>

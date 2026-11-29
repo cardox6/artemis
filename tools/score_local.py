@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run a synthetic split through a local llama-server and save per-row predictions in the platform's schema (stdlib only).
 
-  python tools/score_local.py --url http://127.0.0.1:8090/v1 --split datasets/.../test.jsonl --out datasets/.../runs/laptop/x
+  python tools/score_local.py --url http://127.0.0.1:8080/v1 --split datasets/.../test.jsonl --out datasets/.../runs/laptop/x
 Writes <out>/predictions.jsonl and <out>/latency.json. Refuses a server that is not on this machine.
 """
 import argparse, json, statistics, sys, time, urllib.request

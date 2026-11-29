@@ -5,7 +5,7 @@
 Built at BIG BERLIN HACK, 28–29 November 2026, for the distil labs **Going Offline** track.
 
 > **Status, 29 Nov 2026.** Two students are trained, run on a laptop CPU and are measured against their stock versions and the
-> teacher. Every number comes from synthetic messages; nothing has been measured on real chats. Details: [`docs/results.md`](docs/results.md).
+> teacher. The model was trained and scored on synthetic messages. One check on real chats, PAN-2012 counts, shows it alerts far too often there. Details: [`docs/results.md`](docs/results.md).
 
 ## Quick start
 
@@ -34,6 +34,8 @@ A distilled **0.6B or 0.8B** model runs locally on the child's device and labels
 time** — which grooming tactic it uses, if any. The label goes into an on-device
 **chDB** table. The message text does not.
 
+![Pipeline, animated](docs/demo/pipeline.gif)
+
 ```mermaid
 flowchart LR
   subgraph inet_in [Internet]
@@ -42,7 +44,7 @@ flowchart LR
   subgraph device ["Child's device: runs with no internet"]
     AD[Telethon adapter<br/>adapters/telegram.py]
     Q[Scheduler<br/>asyncio queue, text in RAM only]
-    LS[llama-server 127.0.0.1:8080<br/>tuned Qwen3 GGUF, Q8_0<br/>grammar allows 7 labels]
+    LS[llama-server 127.0.0.1:8080<br/>tuned Qwen3 GGUF, Q8_0<br/>client accepts 7 labels, else unscored]
     DB[("chDB (ClickHouse)<br/>artemis.events: ts, contact_id, known, label<br/>no text column")]
     RR{Risk rule<br/>SQL per contact, last 3 days}
     DA[Dashboard :3000<br/>GET /state, counts only]
@@ -113,7 +115,7 @@ What the code does today; facts and file paths are in [`docs/TOOLS.md`](docs/TOO
 | **distil labs** | Training data, training and evaluation of the classifier. The result runs offline through llama.cpp (GGUF). |
 | **ClickHouse** | chDB, embedded in the app, stores labels only. The alert rule is one SQL query. |
 | **Vonage** | One SMS per contact per 3-day window. Without a key the text is printed instead. |
-| **Gradium** | Optional speech-to-text for voice notes. **Cloud**, off unless a key is set: it is the one path where message audio leaves the device. |
+| **Gradium** | Optional speech-to-text for voice notes. **Cloud**, off unless a key is set: it is the one path where message audio leaves the device. The demo video's narration is Gradium Phonon (open weights), run on the laptop; Phonon is not in the app. |
 | **Aikido** | Scanned this repo; two findings fixed, two assessed and left, see [`docs/TOOLS.md`](docs/TOOLS.md). |
 
 ```sql
@@ -147,12 +149,12 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 ## Limits and ethics
 
 - The messages are synthetic and **no person has read the test set yet**. The challenge set was written and judged by Claude models.
-  None of this shows how Artemis does on real chats.
+  The PAN-2012 check below is the only result on real chats, and it is poor.
 - On hard harmless messages our models raise false alarms (10 and 5 of 32). The per-contact rule is there because single labels can be wrong.
 - One label per message, English, gaming chat. Explicit messages and extortion are out of scope and would probably be called benign.
 - The dashboard has no login and listens on all network interfaces. Use it on a trusted network only.
 - Voice notes, if switched on, send audio to a cloud service. Text never leaves the device for scoring. The SMS carries tactic names and counts.
-- No sexual or explicit content was generated. PAN-2012 is not used for training; a local check that reports counts only has not been run yet.
+- No sexual or explicit content was generated. PAN-2012 is not used for training. **A local check on it (counts only, 180 conversations) failed:** 38 of 60 predator conversations were alerted, but so were 63 of 120 normal ones. Full numbers: [`docs/results.md`](docs/results.md).
 
 ## Setup and installation
 
@@ -160,10 +162,11 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 On macOS, `brew install llama.cpp` gives `llama-server` and `llama-quantize`; then run TEAM.md's three manual build steps
 (tested on an Apple M1 on 29 Nov: about 2 minutes after the downloads; the file is a few bytes off the Windows build but labels the same).
 
-**2. Serve it** (two terminals; `tools/serve_model.ps1` does the same on Windows):
+**2. Serve it** (two terminals; `tools/serve_model.ps1` does the same on Windows). 8080 is the default port; the laptop in our video used 8090,
+because 8080 was taken by another program when we set it up. `ARTEMIS_MODEL_URL` points the app anywhere else:
 
 ```
-llama-server -m Qwen3-0.6B-tuned-Q8_0.gguf --host 127.0.0.1 --port 8090 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
+llama-server -m Qwen3-0.6B-tuned-Q8_0.gguf --host 127.0.0.1 --port 8080 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
 llama-server -m Qwen3-0.6B-base-Q8_0.gguf  --host 127.0.0.1 --port 8081 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
 ```
 
@@ -172,7 +175,7 @@ llama-server -m Qwen3-0.6B-base-Q8_0.gguf  --host 127.0.0.1 --port 8081 --jinja 
 ```
 git clone https://github.com/sneharao/artemis && cd artemis
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # set ARTEMIS_MODEL_URL=http://127.0.0.1:8090; the other keys are optional
+cp .env.example .env          # ARTEMIS_MODEL_URL is already 8080; the other keys are optional
 set -a; source .env; set +a
 .venv/bin/python tools/demo_offline.py
 .venv/bin/python -m artemis.app --replay demo.jsonl --delay 2     # or --telegram; dashboard on port 3000
@@ -203,9 +206,8 @@ docker run --rm -p 127.0.0.1:3000:3000 -v ${PWD}:/work artemis-app python -m art
 
 Research corpora in this area (PAN12, ChatCoder2, PANC) are redistribution-restricted and
 contain sexual content directed at purported minors. None of them is used for training,
-uploaded anywhere, or kept in this repo. (A planned offline sanity check may replay the
-trained model over PAN-2012 on one local machine, reporting aggregate counts only; see
-[`docs/PROJECT.md`](docs/PROJECT.md) § 5.) Labels are **non-explicit behavioural tactics** —
+uploaded anywhere, or kept in this repo. (The check on PAN-2012 ran on one local machine, reporting counts only; see
+[`docs/results.md`](docs/results.md).) Labels are **non-explicit behavioural tactics** —
 meet-up requests, secrecy requests, platform migration, personal-information probing,
 boundary testing, gift offers — never sexual content.
 
@@ -225,7 +227,7 @@ docs/                        results, architecture, tools, team guide, research,
 
 ## Team
 
-Built by [sneharao](https://github.com/sneharao) and [cardox6](https://github.com/cardox6) (git authors; add the rest of the team here).
+Sneha Rao ([sneharao](https://github.com/sneharao)), Janine Magayanes and Matias Cardone ([cardox6](https://github.com/cardox6)).
 Much of the code, data checking and documentation was written with Claude Code.
 
 ## Licence

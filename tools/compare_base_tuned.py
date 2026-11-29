@@ -11,7 +11,7 @@ R = Path(__file__).resolve().parent.parent
 G = R / "datasets/grooming-tactics"
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--base", default=os.environ.get("ARTEMIS_BASE_MODEL_URL", "http://127.0.0.1:8081"))
-ap.add_argument("--tuned", default=os.environ.get("ARTEMIS_MODEL_URL", "http://127.0.0.1:8090"))
+ap.add_argument("--tuned", default=os.environ.get("ARTEMIS_MODEL_URL", "http://127.0.0.1:8080"))
 ap.add_argument("--pause", type=float, default=0.0, help="seconds between messages, for recording")
 a = ap.parse_args()
 for u in (a.base, a.tuned):

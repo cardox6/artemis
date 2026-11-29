@@ -1,0 +1,25 @@
+<section id="training" class="alt">
+<div class="head">
+<p class="eyebrow">How we trained it</p>
+<h2>No real chats. A big model taught a small one.</h2>
+</div>
+<div class="flow">
+<div class="step"><p class="k">1 · brief</p><p class="v">7 label definitions + 3 example rows</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="k">2 · teacher</p><p class="v">GLM-5.3 writes 1,510 synthetic messages</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="k">3 · checks</p><p class="v">QA, blind review, bad rows dropped</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step hot"><p class="k">4 · distil labs</p><p class="v">Fine-tune Qwen3-0.6B</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="k">5 · ship</p><p class="v">GGUF on the device</p></div>
+</div>
+<div class="spacer"></div>
+<div class="nums">
+<div class="stat"><p class="num" style="font-size:72px;font-style:normal;line-height:1.1;letter-spacing:0;text-transform:none">35 min</p><p class="what">to train the model on distil labs</p></div>
+<div class="stat"><p class="num" style="font-size:72px;font-style:normal;line-height:1.1;letter-spacing:0;text-transform:none">2 → 8 runs</p><p class="what">2 data iterations, 8 fine-tuning runs (2 models, 4 benchmark runs, 2 models again)</p></div>
+<div class="stat"><p class="num" style="font-size:72px;font-style:normal;line-height:1.1;letter-spacing:0;text-transform:none">1,510</p><p class="what">&nbsp;training messages</p></div>
+<div class="stat"><p class="num" style="font-size:72px;font-style:normal;line-height:1.1;letter-spacing:0;text-transform:none">$8.18</p><p class="what">estimated platform spend (prices before each job)</p></div>
+</div>
+<aside>(18 s) We never used a real conversation. We wrote down what each signal means. A large teacher model, GLM-5.3, wrote 1,510 synthetic chat messages from that, we checked them, and distil labs distilled them into a 0.6-billion-parameter student. Training took thirty-five minutes. We trained in two rounds of data: eight fine-tuning runs, for about eight dollars estimated. The second, aimed round helped on the messages it was built from, but not clearly on harder ones. Note: 35 minutes is the logged run (22:55 to 23:30); both models trained in parallel.</aside>
+</section>

@@ -339,3 +339,5 @@ model on held-out examples, and holds up against a big cloud model.
 **Update 09:25, 29 Nov.** Iteration 2 (one aimed change, 426 extra rows) scores 226 (0.6B) and 228 (0.8B) of 231 on the platform, from 219 and 219. The rows were used to pick the change, so this is not a clean held-out gain. The app passes its 92 tests on Windows in Docker.
 
 **Update 09:46, 29 Nov.** Iteration 2 on the challenge set: 0.6B 54 to 58, 0.8B 63 to 59 of 72 (p = 0.34 each). It improved the rows it was built from and did not clearly improve hard messages. Demo numbers stay at iteration 1.
+
+**Update 10:24, 29 Nov. PAN-2012 replay (0.8B, 180 conversations, counts only):** 38 of 60 predator conversations alerted, 63 of 120 normal ones too. The synthetic-data model does not carry over to this corpus.
