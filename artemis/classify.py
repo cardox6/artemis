@@ -10,11 +10,13 @@ import functools
 import http.client
 import json
 import os
-import urllib.request
+import urllib.parse
 
 from artemis import labels
 
 TIMEOUT_SECONDS = 10
+# The model runs on the device (or on the Docker host); any other server is refused (Aikido: SSRF).
+LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1", "host.docker.internal")
 
 # One tuple of trigger phrases per tactic, in labels.TACTICS order. Order is the tie-break.
 _KEYWORDS = (
@@ -42,18 +44,25 @@ def _system_prompt() -> str:
 
 def _ask(text: str) -> str:
     """The model's raw answer. Raises OSError when the server cannot be reached."""
-    url = os.environ.get("ARTEMIS_MODEL_URL", "http://127.0.0.1:8080").rstrip("/") + "/v1/chat/completions"
-    if not url.startswith(("http://", "https://")):  # urlopen would also read file:// and others
-        raise OSError("ARTEMIS_MODEL_URL must start with http:// or https://")
+    url = urllib.parse.urlsplit(os.environ.get("ARTEMIS_MODEL_URL", "http://127.0.0.1:8080"))
+    if url.scheme != "http" or url.hostname not in LOCAL_HOSTS:
+        raise OSError("ARTEMIS_MODEL_URL must be an http:// server on this machine")
     body = {
         "messages": [{"role": "system", "content": _system_prompt()}, {"role": "user", "content": text}],
         "temperature": 0,
         "max_tokens": 12,
         "chat_template_kwargs": {"enable_thinking": False},
     }
-    request = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+    # http.client, not urlopen: one fixed local host, no redirects followed
+    connection = http.client.HTTPConnection(url.hostname, url.port or 80, timeout=TIMEOUT_SECONDS)
+    try:
+        connection.request("POST", url.path.rstrip("/") + "/v1/chat/completions", json.dumps(body), {"Content-Type": "application/json"})
+        response = connection.getresponse()
+        if response.status != 200:
+            raise OSError(f"model server answered HTTP {response.status}")
         return json.load(response)["choices"][0]["message"]["content"]
+    finally:
+        connection.close()
 
 
 def classify(text: str) -> str:

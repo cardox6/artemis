@@ -58,6 +58,14 @@ class Client(unittest.TestCase):
         with self.assertRaises(OSError):
             classify("hello")
 
+    def test_a_model_server_off_this_machine_is_refused(self):
+        # Aikido SSRF finding: the model runs on the device, so e.g. a cloud metadata address is never asked
+        for url in ("http://169.254.169.254", "http://example.com:8080", "https://127.0.0.1:8080"):
+            with self.subTest(url=url), mock.patch.dict(os.environ, {"ARTEMIS_MODEL_URL": url}), \
+                    mock.patch("socket.create_connection", side_effect=AssertionError("tried to connect")), \
+                    self.assertRaises(OSError):
+                classify("hello")
+
     def test_unreachable_server_is_an_oserror(self):
         with mock.patch.dict(os.environ, {"ARTEMIS_MODEL_URL": "http://127.0.0.1:9"}), self.assertRaises(OSError):
             classify("hello")
