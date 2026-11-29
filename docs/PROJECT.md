@@ -242,7 +242,7 @@ WSL install or admin rights are needed:
 docker build -t artemis-distil tools/distil-docker
 
 # every command: sign-in and skill persist in two named volumes
-docker run --rm -v distil-config:/root/.config/distillabs -v distil-skill:/root/.agents `
+docker run --rm -v distil-config:/home/distil/.config/distillabs -v distil-skill:/home/distil/.agents `
   -v ${PWD}:/work -w /work artemis-distil distil <args>
 ```
 

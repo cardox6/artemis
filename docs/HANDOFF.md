@@ -27,7 +27,7 @@ Written Saturday 28 Nov, 18:20 Berlin. Matias's Claude usage is almost used up (
    Check that `.gitignore` covers `.env`, `data/`, `*.gguf`, `my-model*`, `*.zip` and `pan12*` before you add any files.
 2. **Distil CLI**
    - macOS or Linux: `curl -fsSL https://cli-assets.distillabs.ai/install.sh | sh`, then `distil update` and `distil skill install`.
-   - Windows: the CLI doesn't run natively. Build our image with `docker build -t artemis-distil tools/distil-docker` and run each command as `docker run --rm -v distil-config:/root/.config/distillabs -v distil-skill:/root/.agents -v ${PWD}:/work -w /work artemis-distil distil <args>` (see `docs/PROJECT.md` §7). Run `distil skill install` once inside it.
+   - Windows: the CLI doesn't run natively. Build our image with `docker build -t artemis-distil tools/distil-docker` and run each command as `docker run --rm -v distil-config:/home/distil/.config/distillabs -v distil-skill:/home/distil/.agents -v ${PWD}:/work -w /work artemis-distil distil <args>` (see `docs/PROJECT.md` §7). Run `distil skill install` once inside it.
 3. **Sign in to Matias's Distil account.** All the datasets and the credits are there. Run `distil auth`: it shows a device code, and **Matias approves it in his browser** (or gives you his login in person). Then `distil billing balance` should show about $199.6.
 4. **Laptop inference** (needed for step 5 below):
    - llama.cpp: `brew install llama.cpp` on a Mac, or a release build on Windows. Clone `llama.cpp` at the tag that matches `llama-server --version`, for `convert_hf_to_gguf.py`.
