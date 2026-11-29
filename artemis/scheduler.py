@@ -14,7 +14,7 @@ from artemis.store import Store
 
 class Message(NamedTuple):
     contact_id: int
-    text: str
+    text: str | None  # None: the message could not be read (e.g. a voice note not transcribed)
     ts: datetime | None = None
     known: bool = False  # sender is in the child's saved contacts
 
@@ -29,7 +29,7 @@ async def run(
     """Consume the inbox until an adapter puts None on it. `on_message` hears each recorded label."""
     while (message := await inbox.get()) is not None:
         try:
-            label = classify(message.text)
+            label = labels.UNSCORED if message.text is None else classify(message.text)
         except OSError:  # model server unreachable: say so, never guess benign
             label = labels.UNSCORED
         store.record(message.contact_id, label, message.ts, message.known)
