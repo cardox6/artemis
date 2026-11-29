@@ -152,7 +152,7 @@ docker run --rm -v ${PWD}:/work artemis-app python -m pytest -q
 docker run --rm -p 127.0.0.1:3000:3000 -v ${PWD}:/work artemis-app python -m artemis.app --replay demo.jsonl --delay 2
 ```
 
-A replay file has one JSON object per line: `{"contact_id": 7, "text": "...", "known": false}`. Without `VONAGE_API_KEY` the SMS is printed.
+`demo.jsonl` holds the four scripted demo lines. A replay file has one JSON object per line: `{"contact_id": 7, "text": "...", "known": false}`. Without `VONAGE_API_KEY` the SMS is printed.
 
 ## Training with distil labs
 
