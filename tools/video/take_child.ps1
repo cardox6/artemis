@@ -8,7 +8,7 @@ public class CF { [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
 "@
 $i=New-Object CF+I; $i.cb=[Runtime.InteropServices.Marshal]::SizeOf($i); $i.Y=26; $i.fam=54; $i.w=400; $i.face='Consolas'
 [void][CF]::SetCurrentConsoleFontEx([CF]::GetStdHandle(-11),$false,[ref]$i)
-$Host.UI.RawUI.WindowTitle='ArtemisDemo'; cmd /c "mode con cols=118 lines=34"; $env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Clear-Host
+$Host.UI.RawUI.WindowTitle='ArtemisDemo'; cmd /c "mode con cols=126 lines=34"; $env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Clear-Host
 Set-Location (Join-Path $PSScriptRoot '..\..'); Start-Sleep 3
 Write-Host "PS> $Cmd" -ForegroundColor Yellow
 Invoke-Expression $Cmd

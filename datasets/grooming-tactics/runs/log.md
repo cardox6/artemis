@@ -78,3 +78,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 09:25 demo.jsonl added: the team's 4 scripted demo lines, for the README's replay command. Replay not run yet (needs chDB).
 - 2026-11-29 tools/video added: the scripts that build the draft video. No video files in git.
 - 2026-11-29 09:25 app in Docker on Windows: 92 tests passed; tools/demo_offline.py all steps as expected (tuned 0.6B); replay of demo.jsonl printed the alert. No SMS sent, Telegram not tried. Iteration 2 platform results saved in runs/iter-2.
+- 2026-11-29 09:29 demo_offline.py --short/--pause; video tools updated; draft video v2 with Phonon voice (local, not in git). PR 7 merged (d68a349).

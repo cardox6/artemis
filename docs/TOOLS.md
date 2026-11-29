@@ -37,7 +37,7 @@ ORDER BY contact_id
 3-day window, with tactic wording and counts only. Without `VONAGE_API_KEY` the text is printed (`artemis/app.py`). Vonage Verify is **not** implemented.
 
 **Gradium.** `artemis/transcribe.py` sends Telegram voice notes to Gradium's speech-to-text API (`api.gradium.ai/api/speech/asr`). It is a **cloud** call
-and **off by default**: it runs only if `GRADIUM_API_KEY` is set. A failure is recorded as unscored. Phonon text-to-speech is planned and **not** in the code.
+and **off by default**: it runs only if `GRADIUM_API_KEY` is set. A failure is recorded as unscored. Phonon text-to-speech is **not** in the app. The draft video's voice-over was made with Phonon 31m EN (ptts 0.8.0, Apache-2.0 weights) running on the laptop.
 
 **Aikido.** Scanned the repository through its GitHub App. Pull request 5 fixed two of four findings: an unsafe XML parser in
 `tools/pan12_replay.py` (now `defusedxml` 0.7.1) and an `assert` in `artemis/labels.py`. Two were left on purpose: a server-side request forgery
