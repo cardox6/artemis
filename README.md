@@ -139,7 +139,7 @@ Strict exact match, Q8_0 on a laptop CPU. Test: 231 easy synthetic messages. Cha
 | **Qwen3.5-0.8B, ours** | 774 MB | **220 (95%)** | 9/153 | 0/78 | **63 (88%)** | 2/40 | 5/32 |
 | Teacher, GLM 5.3 (cloud) | - | 230 and 231 | 1 and 0 | 0 | 68 (94%) | 0/40 | 1/32 |
 
-About 270 to 380 ms per message (median) on an 8-core laptop, with other work running. The stock 0.6B calls almost everything benign,
+About 270 to 380 ms per message (median) on an 8-core laptop, with other work running; 67 ms median on an Apple M1 (30 calls, tuned 0.6B). The stock 0.6B calls almost everything benign,
 so its 34% is just the share of benign messages. The platform scores the stock 0.8B 100 instead of 130; we don't know why yet.
 
 ![Base, tuned and teacher](docs/demo/base_tuned_teacher.png)
@@ -157,6 +157,8 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 ## Setup and installation
 
 **1. The model** (any system): [`docs/TEAM.md`](docs/TEAM.md) has both ways to get it. The model files are not in this repo.
+On macOS, `brew install llama.cpp` gives `llama-server` and `llama-quantize`; then run TEAM.md's three manual build steps
+(tested on an Apple M1 on 29 Nov: about 2 minutes after the downloads; the file is a few bytes off the Windows build but labels the same).
 
 **2. Serve it** (two terminals; `tools/serve_model.ps1` does the same on Windows):
 
@@ -165,7 +167,7 @@ llama-server -m Qwen3-0.6B-tuned-Q8_0.gguf --host 127.0.0.1 --port 8090 --jinja 
 llama-server -m Qwen3-0.6B-base-Q8_0.gguf  --host 127.0.0.1 --port 8081 --jinja --chat-template-kwargs '{"enable_thinking": false}' -c 4096 -np 1
 ```
 
-**3a. The app on macOS or Linux** (Python 3.12; written from the code, not tested by us on these systems this weekend):
+**3a. The app on macOS or Linux** (Python 3.12; tested on macOS, Apple M1, on 29 Nov: 92 tests pass and live Telegram messages are scored; Linux not tested):
 
 ```
 git clone https://github.com/sneharao/artemis && cd artemis
