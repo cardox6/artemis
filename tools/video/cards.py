@@ -25,6 +25,14 @@ im, d = card(); d.text((140, 80), "The early moves look like ordinary chat", fon
 for x, n, a, b, s in ((140, "19%", "of 2,095 children aged 8-17 in Germany", "experienced cybergrooming (2026 survey)", "Landesanstalt f\u00fcr Medien NRW"), (1000, "45 min", "average time to reach a high-risk situation", "on social gaming platforms", "WeProtect Global Threat Assessment 2023, Crisp data")):
     d.rounded_rectangle((x, 240, x + 780, 820), 24, fill="white", outline="#E3DFD4", width=3); d.text((x + 60, 300), n, font=F(190, True), fill="#8A4F00"); d.text((x + 60, 560), a, font=F(38), fill=INK); d.text((x + 60, 615), b, font=F(38), fill=INK); d.text((x + 60, 730), "Source: " + s, font=F(26), fill=MUT)
 save(im, "stats")
+SMS = "Artemis: 3 safety flags from one contact in the last 3 days - asked to meet in person; offered money, gift cards, or game currency (x2). http://127.0.0.1:3000"  # exactly what demo_offline.py prints
+im, d = dark(); d.rounded_rectangle((430, 60, 1490, 960), 60, fill="#0b1220", outline="#3a475f", width=6); d.text((W / 2, 130), "Parent's phone", font=F(40), fill="#B9C2D3", anchor="mm")
+d.rounded_rectangle((500, 220, 1420, 860), 40, fill="#2a3a55")
+f, line, y = F(58), "", 270
+for w in SMS.split():
+    if d.textlength((line + " " + w).strip(), font=f) > 840: d.text((540, y), line, font=f, fill="white"); y += 82; line = w
+    else: line = (line + " " + w).strip()
+d.text((540, y), line, font=f, fill="white"); d.text((W / 2, 910), "the printed alert text; not sent in this demo", font=F(30), fill="#B9C2D3", anchor="mm"); save(im, "sms")
 im, d = card(); d.text((140, 90), "A chat (synthetic example)", font=F(40), fill=MUT)
 for i, t in enumerate(("gg!! want me to get u some vbucks for the new season", "for real ill send u a gift card tonight, just say which one", "i could pick u up after practice tmrw, its on my way")):
     y = 220 + i * 210; d.rounded_rectangle((140, y, 1560, y + 150), 36, fill="#F5F3EE"); d.text((190, y + 75), t, font=F(46), fill=INK, anchor="lm")

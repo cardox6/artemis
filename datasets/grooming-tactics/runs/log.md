@@ -86,3 +86,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 10:19 port 8080 documented as the default (8090 only on the demo laptop); README diagram wording for the grammar corrected; grammar serving listed as a next step.
 - 2026-11-29 10:24 PAN-2012 replay done (0.8B, 60+120 conversations, 40 messages, seed 7): recall 38/60, normal conversations alerted 63/120, 5,371 messages. Counts only.
 - 2026-11-29 10:29 video v6 (local): deck look and opening line, partner card, 1:56.
+- 2026-11-29 10:30 video v7 (local): full-size card with the exact SMS text, 1:58.

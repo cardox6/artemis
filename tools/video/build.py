@@ -1,7 +1,7 @@
 import json, os, pathlib, re, subprocess
 R = pathlib.Path(__file__).resolve().parents[2]
 V = pathlib.Path(os.environ.get("ARTEMIS_VIDEO_DIR", R.parent / "laptop-build/video")); V.mkdir(parents=True, exist_ok=True)
-SLOT = {"1": 12.6, "2": 14.5, "3": 5.5, "4a": 23.5, "4b": 9.8, "5a": 24, "5b": 21.2, "6": 5}  # seconds
+SLOT = {"1": 12.6, "2": 14.5, "3": 5.5, "4a": 23.5, "4b": 11.5, "5a": 24, "5b": 21.2, "6": 5}  # seconds
 run = lambda *a: subprocess.run(a, check=True, cwd=V)
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(V / f)]))
 assert sum(SLOT.values()) <= 120, sum(SLOT.values())
@@ -11,7 +11,7 @@ for s in S:
     i, n = s["id"], SLOT[s["id"]]; a = dur(f"vo_{i}.wav"); assert a <= n, (i, a, n)
     vis = []
     for k, v in enumerate(s["v"]):
-        d = n / len(s["v"]); src = V / f"{v}.mp4"; out = f"seg_{i}_{k}.mp4"
+        d = n / len(s["v"]); d = d if i != "4b" else (n - 5.2 if k == 0 else 5.2); src = V / f"{v}.mp4"; out = f"seg_{i}_{k}.mp4"
         vf = "fps=30,format=yuv420p" if not v.startswith("take_") else "scale=1920:1000:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:0:0x0c0c0c,fps=30,format=yuv420p"
         pre = ["-stream_loop", "0", "-i", str(src)] if src.exists() else ["-loop", "1", "-t", str(d), "-i", f"{v}.png"]
         if src.exists(): vf += f",tpad=stop_mode=clone:stop_duration=60"
