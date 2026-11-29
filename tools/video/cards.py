@@ -41,7 +41,7 @@ for i, (t, a, b) in enumerate((("ClickHouse (chDB)", "Runs inside the app. Store
     d.text((x + 40, y + 35), t, font=F(48, True), fill=INK); d.text((x + 40, y + 130), a, font=F(32), fill=INK); d.text((x + 40, y + 190), b, font=F(30), fill=MUT)
 save(im, "sidetracks")
 im, d = card(); d.text((W / 2, 420), "github.com/sneharao/artemis", font=F(84, True), fill=ACC, anchor="mm")
-d.text((W / 2, 540), "Trained on synthetic messages. Not yet tested on real chats.", font=F(44), fill=MUT, anchor="mm"); save(im, "repo")
+d.text((W / 2, 540), "Trained on synthetic messages. On old real chats (PAN-2012) it over-flags.", font=F(44), fill=MUT, anchor="mm"); save(im, "repo")
 for n, a, b in (("slot_wifi", "PLACEHOLDER: scene 3", "Matias records: Wi-Fi off, model file size (610 MiB), llama-server running"),
                 ("slot_demo", "PLACEHOLDER: scene 4b", "Real run of tools/demo_offline.py goes here (needs the app image)"),
                 ("slot_aikido", "PLACEHOLDER: Aikido", "Dashboard screenshot by Matias")):

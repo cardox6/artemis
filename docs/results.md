@@ -133,7 +133,7 @@ Run on 29 Nov on one laptop with the iteration 1 tuned 0.8B, Q8_0 (highest chall
 | Predator conversations where the other person was alerted | 29 of 60 | |
 | Non-benign labels on lines PAN marks as predatory / other lines by the predator | 51% / 18% | |
 
-**Reading: on this corpus the detector is not usable as it is.** It alerts in over half of normal conversations, and the alert rule can't fix that: the false flags are too many per conversation. Reasons that could apply, none measured: the 0.8B was trained only on synthetic gaming chat, the PAN normal chats are a different and older kind of conversation, and one PAN conversation counts as one 3-day window because the corpus has no dates. Precision here (38%) holds only for this 1:2 mix, not for real life, where predators are far rarer. The challenge set, with 5 of 32 false alarms per message, had already pointed the same way.
+**Reading: on this corpus the detector is not usable as it is.** It alerts in over half of normal conversations. We have not tested other alert rules; tuning them on these conversations would stop being a fair check. Reasons that could apply, none measured: the 0.8B was trained only on synthetic gaming chat, the PAN normal chats are a different and older kind of conversation, and one PAN conversation counts as one 3-day window because the corpus has no dates. Precision here (38%) holds only for this 1:2 mix, not for real life, where predators are far rarer. The challenge set, where 5 of 32 harmless messages were mislabelled, had already pointed the same way.
 
 ## Generator refusals
 

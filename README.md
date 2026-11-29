@@ -204,9 +204,8 @@ docker run --rm -p 127.0.0.1:3000:3000 -v ${PWD}:/work artemis-app python -m art
 
 Research corpora in this area (PAN12, ChatCoder2, PANC) are redistribution-restricted and
 contain sexual content directed at purported minors. None of them is used for training,
-uploaded anywhere, or kept in this repo. (A planned offline sanity check may replay the
-trained model over PAN-2012 on one local machine, reporting aggregate counts only; see
-[`docs/PROJECT.md`](docs/PROJECT.md) § 5.) Labels are **non-explicit behavioural tactics** —
+uploaded anywhere, or kept in this repo. (The check on PAN-2012 ran on one local machine, reporting counts only; see
+[`docs/results.md`](docs/results.md).) Labels are **non-explicit behavioural tactics** —
 meet-up requests, secrecy requests, platform migration, personal-information probing,
 boundary testing, gift offers — never sexual content.
 

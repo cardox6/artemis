@@ -51,7 +51,7 @@ Tuned = trained with distil labs, run as Q8_0 on the laptop.
 - Don't say "open source" while the repo has no licence, or "held out" for iteration 2 scores on the 231 rows.
 - Don't show the SMS as sent: the offline demo prints it. Don't show Gradium as offline: our use of it is a cloud call.
 - Say scene 3's line only over takes really recorded with Wi-Fi off.
-- Don't claim "matches a big cloud model" or results on real chats.
+- Don't claim "matches a big cloud model". On real chats (PAN-2012, counts only) it alerts in 53% of normal conversations: don't imply it works there.
 
 ## Recording checklist
 
