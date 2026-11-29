@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-29 10:24 (PAN-2012 replay, counts)
 
+Video presentation: [Loom](https://www.loom.com/share/633df8e083c441e4a448848af714ffe8). Project description: [`DESCRIPTION.md`](DESCRIPTION.md).
+
 Scores come from the distil labs platform runs logged in the local run log. Each table says
 which test-split Dataset it was measured on, because scores on different test sets are not
 comparable. The test set is synthetic (written by a different teacher family from the

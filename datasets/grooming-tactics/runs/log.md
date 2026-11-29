@@ -88,3 +88,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 10:29 video v6 (local): deck look and opening line, partner card, 1:56.
 - 2026-11-29 10:30 video v7 (local): full-size card with the exact SMS text, 1:58.
 - 2026-11-29 10:31 corrected copy of sneharao's pitch deck added (docs/demo/pitch-deck).
+- 2026-11-29 afternoon: video presentation published (https://www.loom.com/share/633df8e083c441e4a448848af714ffe8, 1:53); docs/DESCRIPTION.md added; Aikido wording updated for b091d19, b53b343, 517e6f8. No data, settings or scores changed.

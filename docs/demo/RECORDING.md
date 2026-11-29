@@ -1,5 +1,7 @@
 # Recording the 2-minute video
 
+Published: https://www.loom.com/share/633df8e083c441e4a448848af714ffe8 (1:53).
+
 The narration and timing are in [`SCRIPT.md`](SCRIPT.md).
 
 Run everything from the repo root in PowerShell 7, with a large font. `$L` is the build folder.

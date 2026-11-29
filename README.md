@@ -4,6 +4,8 @@
 
 Built at BIG BERLIN HACK, 28–29 November 2026, for the distil labs **Going Offline** track.
 
+**[Watch the video presentation on Loom (1:53)](https://www.loom.com/share/633df8e083c441e4a448848af714ffe8)** · [Full project description](docs/DESCRIPTION.md)
+
 > **Status, 29 Nov 2026.** Two students are trained, run on a laptop CPU and are measured against their stock versions and the
 > teacher. The model was trained and scored on synthetic messages. One check on real chats, PAN-2012 counts, shows it alerts far too often there. Details: [`docs/results.md`](docs/results.md).
 
@@ -85,12 +87,12 @@ Three deliberate splits:
   Known-versus-unknown comes from the child's saved contacts and only changes the alert threshold; nobody is exempt.
 - **Accumulation is SQL, not inference.** The 3-day window, the thresholds and the
   per-contact grouping are a chDB query. One message never raises an alert.
-- **Only derived signals leave the device.** The alert carries tactic names and counts.
+- **Only derived signals leave the device.** The alert carries tactic names, counts and a dashboard link.
 
 ## What the parent sees
 
-> *3 safety flags from an unknown contact in the last 3 days — asked to keep the
-> conversation secret; pushed to move to another app; asked when they are home alone.*
+> *Artemis: 3 safety flags from one contact in the last 3 days - asked to keep the
+> conversation secret; pushed to move to another app; asked when they are home alone.* (plus a dashboard link)
 
 **Not** the transcript. The parent never reads their child's messages, and neither do we.
 A monitor that shows parents everything gets uninstalled by the child within a week; one
@@ -116,7 +118,7 @@ What the code does today; facts and file paths are in [`docs/TOOLS.md`](docs/TOO
 | **ClickHouse** | chDB, embedded in the app, stores labels only. The alert rule is one SQL query. |
 | **Vonage** | One SMS per contact per 3-day window. Without a key the text is printed instead. |
 | **Gradium** | Optional speech-to-text for voice notes. **Cloud**, off unless a key is set: it is the one path where message audio leaves the device. The demo video's narration is Gradium Phonon (open weights), run on the laptop; Phonon is not in the app. |
-| **Aikido** | Scanned this repo; two findings fixed, two assessed and left, see [`docs/TOOLS.md`](docs/TOOLS.md). |
+| **Aikido** | Scanned this repo; code changed for all four findings of the first scan, see [`docs/TOOLS.md`](docs/TOOLS.md). |
 
 ```sql
 SELECT contact_id, min(known) AS known, uniqExact(label) AS distinct_tactics, count() AS total_flags
@@ -153,7 +155,7 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 - On hard harmless messages our models raise false alarms (10 and 5 of 32). The per-contact rule is there because single labels can be wrong.
 - One label per message, English, gaming chat. Explicit messages and extortion are out of scope and would probably be called benign.
 - The dashboard has no login and listens on all network interfaces. Use it on a trusted network only.
-- Voice notes, if switched on, send audio to a cloud service. Text never leaves the device for scoring. The SMS carries tactic names and counts.
+- Voice notes, if switched on, send audio to a cloud service. Text never leaves the device for scoring. The SMS carries tactic names, counts and a dashboard link.
 - No sexual or explicit content was generated. PAN-2012 is not used for training. **A local check on it (counts only, 180 conversations) failed:** 38 of 60 predator conversations were alerted, but so were 63 of 120 normal ones. Full numbers: [`docs/results.md`](docs/results.md).
 
 ## Setup and installation
@@ -222,7 +224,7 @@ adapters/                    Telegram (MTProto) and file replay
 dashboard/                   the parent page
 tests/                       unit tests
 tools/                       data QA, benchmarks, model build, serving, comparison and offline demo
-docs/                        results, architecture, tools, team guide, research, recording guide
+docs/                        project description, results, architecture, tools, team guide, research, recording guide
 ```
 
 ## Team

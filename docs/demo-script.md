@@ -1,5 +1,7 @@
 # Artemis: 2-minute demo video script
 
+The published video is on [Loom](https://www.loom.com/share/633df8e083c441e4a448848af714ffe8) (1:53). This script may differ from it.
+
 About 290 spoken words, roughly 145 per minute. Times are cumulative. **[Slide]** is a slide from the pitch deck. **[Screen]** is a screen recording.
 
 Before recording:

@@ -34,14 +34,15 @@ ORDER BY contact_id
 ```
 
 **Vonage.** `artemis/alert.py` posts to the SMS API (`rest.nexmo.com/sms/json`) when a contact crosses the rule, at most once per contact per
-3-day window, with tactic wording and counts only. Without `VONAGE_API_KEY` the text is printed (`artemis/app.py`). Vonage Verify is **not** implemented.
+3-day window, with tactic wording, counts and the dashboard link only. Without `VONAGE_API_KEY` the text is printed (`artemis/app.py`). Vonage Verify is **not** implemented.
 
 **Gradium.** `artemis/transcribe.py` sends Telegram voice notes to Gradium's speech-to-text API (`api.gradium.ai/api/speech/asr`). It is a **cloud** call
 and **off by default**: it runs only if `GRADIUM_API_KEY` is set. A failure is recorded as unscored. Phonon text-to-speech is **not** in the app. The draft video's voice-over was made with Phonon 31m EN (ptts 0.8.0, Apache-2.0 weights) running on the laptop.
 
 **Aikido.** Scanned the repository through its GitHub App. Pull request 5 fixed two of four findings: an unsafe XML parser in
-`tools/pan12_replay.py` (now `defusedxml` 0.7.1) and an `assert` in `artemis/labels.py`. Two were left on purpose: a server-side request forgery
-warning marked as a false positive (the operator types the URL), and a local Docker image that runs as root. **No report or screenshot is in the repo.**
+`tools/pan12_replay.py` (now `defusedxml` 0.7.1) and an `assert` in `artemis/labels.py`. The other two were first left
+and then changed on 29 Nov: the server-side request forgery warning (`artemis/classify.py` and `tools/score_local.py` now talk only to a local
+server and follow no redirects; b53b343, 517e6f8) and the Docker images running as root (unprivileged user; b091d19). We have not recorded a re-scan. **No report or screenshot is in the repo.**
 
 **Telegram.** telethon 1.45.0 (`adapters/telegram.py`) reads a test account over MTProto. The `.session` file is a full-account credential and stays out of git.
 

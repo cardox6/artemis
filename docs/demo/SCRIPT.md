@@ -3,6 +3,8 @@
 Last updated 2026-11-29 09:20. The draft is edited in Claude Docs; this file is the team copy. Scene 5b is filled in from the code, and lines that did not
 match the code were corrected (the handed-over version is commit 4d0c12f). The draft is cut to about 1:56. Scene 2 is the animated pipeline (`tools/video/pipeline.py`).
 
+**Published video (1:53):** https://www.loom.com/share/633df8e083c441e4a448848af714ffe8. This script is the working copy, so the published wording may differ. Later change: the two Aikido findings this script leaves open were changed in code on 29 Nov.
+
 ## What the video must show
 
 The distil labs track needs two things on camera: a model trained with distil labs running in the demo, and that model beating its base model on held-out examples. Every other scene supports those two.
