@@ -36,7 +36,7 @@ im, d = card(); d.text((140, 60), "Side tracks", font=F(64, True), fill=INK)
 for i, (t, a, b) in enumerate((("ClickHouse (chDB)", "Runs inside the app. Stores labels, no text column.", "The alert rule is one SQL query.  artemis/store.py"),
     ("Vonage", "One SMS per contact per 3-day window.", "Tactics and counts only.  artemis/alert.py"),
     ("Aikido", "Scanned the repo: 4 findings.", "2 fixed (PR 5), 2 assessed and left."),
-    ("Gradium", "Voice notes to text: cloud, optional, off by default.", "artemis/transcribe.py"))):
+    ("Gradium", "Voice notes to text: cloud, optional, off by default.", "Draft voice-over: Phonon, run on this laptop."))):
     x, y = 120 + (i % 2) * 870, 220 + (i // 2) * 350; d.rounded_rectangle((x, y, x + 830, y + 300), 18, outline=ACC, width=4, fill="white")
     d.text((x + 40, y + 35), t, font=F(48, True), fill=INK); d.text((x + 40, y + 130), a, font=F(32), fill=INK); d.text((x + 40, y + 190), b, font=F(30), fill=MUT)
 save(im, "sidetracks")

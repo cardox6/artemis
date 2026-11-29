@@ -24,7 +24,7 @@ Plug the laptop in and close other programs: the model runs on the CPU, so anyth
 | 0:00 | the problem, one line; then the model file's size (610 MB) | `Get-Item $L\gguf\Qwen3-0.6B-tuned-Q8_0.gguf \| Select Name,Length` |
 | 0:20 | **turn Wi-Fi off**, and show the network icon | |
 | 0:25 | base vs tuned on held-out messages, live | `$env:PYTHONUTF8=1; python tools/compare_base_tuned.py --pause 1` |
-| 1:00 | the app: queue, model, chDB, 3-day rule, SMS text printed (not sent) | `docker run --rm -v ${PWD}:/work artemis-app python tools/demo_offline.py` |
+| 1:00 | the app: queue, model, chDB, 3-day rule, SMS text printed (not sent) | `docker run --rm -v ${PWD}:/work artemis-app python -u tools/demo_offline.py --short --pause 1.2` |
 | 1:30 | `base_tuned_teacher.png`, then `learning_curve.png` | |
 | 1:50 | limits, one line: synthetic data, no real chats, not yet read by people | |
 
@@ -48,7 +48,8 @@ Cards with "PLACEHOLDER" are shots still to record. The narration is in `tools/v
 python tools/video/cards.py
 pwsh tools/video/tts_sapi.ps1                # Windows voice; or put your own vo_1.wav, vo_2.wav, vo_3.wav, vo_4a.wav ... in the folder
 pwsh tools/video/capture.ps1 -Name compare -Cmd "python tools/compare_base_tuned.py --pause 0.7" -Seconds 42
+pwsh tools/video/capture.ps1 -Name demo -Cmd 'docker run --rm -v ${PWD}:/work artemis-app python -u tools/demo_offline.py --short --pause 1.2' -Seconds 22
 python tools/video/build.py                  # artemis-demo-draft.mp4, stops if it would pass 2:00
 ```
 
-To replace a placeholder, put `take_wifi.mp4` or `take_demo.mp4` in the folder and change `slot_wifi` or `slot_demo` in `script.json` to that name.
+To replace a placeholder, put `take_wifi.mp4` in the folder and change `slot_wifi` in `script.json` to `take_wifi`.

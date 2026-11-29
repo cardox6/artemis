@@ -17,7 +17,7 @@ for s in S:
         if src.exists(): vf += f",tpad=stop_mode=clone:stop_duration=60"
         run("ffmpeg", "-v", "error", "-y", *pre, "-t", str(d), "-vf", vf, "-c:v", "libx264", "-crf", "20", out); vis.append(out)
     (V / "l.txt").write_text("".join(f"file '{x}'\n" for x in vis))
-    run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "l.txt", "-i", f"vo_{i}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-ar", "44100", "-ac", "2", "-c:a", "aac", "-t", str(n), f"scene_{i}.mp4")
+    run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "l.txt", "-i", f"vo_{i}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5,apad", "-ar", "44100", "-ac", "2", "-c:a", "aac", "-t", str(n), f"scene_{i}.mp4")
     sent = re.split(r"(?<=[.:]) ", s["t"]); L = sum(map(len, sent)); x = t
     for q in sent:
         e = x + a * len(q) / L; ev.append(f"Dialogue: 0,{ts(x)},{ts(e)},D,,0,0,0,,{q}"); x = e
