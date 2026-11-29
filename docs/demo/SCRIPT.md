@@ -1,6 +1,7 @@
 # Artemis: 2-minute demo video script
 
-Last updated 2026-11-29. The draft is edited in Claude Docs; this file is the team copy.
+Last updated 2026-11-29 09:20. The draft is edited in Claude Docs; this file is the team copy. Scene 5b is filled in from the code, and lines that did not
+match the code were corrected (the handed-over version is commit 4d0c12f). A spoken-length check gives 88 s of speech in a 2:00 cut.
 
 ## What the video must show
 
@@ -13,21 +14,21 @@ The distil labs track needs two things on camera: a model trained with distil la
 | Runs locally, offline | Scene 3: Wi-Fi off before any model answers |
 | Detailed explanation | Scenes 1, 2 and 5 |
 | Live walkthrough of key features | Scene 4b: message in, label, no text stored, parent alert |
-| Side tracks (Vonage, ClickHouse, Aikido, Gradium) | Scene 5b (being written) |
+| Side tracks (Vonage, ClickHouse, Aikido, Gradium) | Scene 5b |
 | Public repo, README, tools, technical docs | Scene 6: repo link card |
 
 ## Timed script
 
 | Time | Scene | On screen | Voice-over |
 | --- | --- | --- | --- |
-| 0:00-0:15 | 1. The problem | Title card, then a harmless-looking chat | "Grooming rarely starts with anything explicit. It starts with small moves: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and they shouldn't have to send their kid's messages to the cloud." |
-| 0:15-0:30 | 2. How it works | Architecture diagram from the README | "Artemis is a small model that runs on the device. It labels each message with one of six social tactics, or benign. Only the label and the time are stored, never the text. If one contact keeps using tactics over three days, the parent gets one SMS." |
+| 0:00-0:15 | 1. The problem | Title card, then a harmless-looking chat | "Grooming rarely starts with anything explicit. It starts small: keep this secret, let's switch apps, where do you live. Parents can't read every chat, and shouldn't have to send it to a cloud." |
+| 0:15-0:30 | 2. How it works | Architecture diagram from the README | "Artemis is a small model on the device. It labels each message with one of six tactics, or benign. It stores labels, never text. Enough flags from one contact in three days, and the parent gets one SMS." |
 | 0:30-0:40 | 3. Offline | Wi-Fi off on camera, the model file size, llama-server running | "Everything you'll see runs on this laptop with the network off." |
-| 0:40-1:05 | 4a. Base vs tuned | `tools/compare_base_tuned.py`, summary line at the end | "These messages were held out from training. Here's the base Qwen3 model next to ours. The base model gets [N] of 8. Ours gets [N] of 8." |
+| 0:40-1:05 | 4a. Base vs tuned | `tools/compare_base_tuned.py`, summary line at the end | "These messages were held out from training. Here's the base Qwen3 model next to ours. The base model gets [N] of 8. Ours gets [N] of 8. On three random hard messages, base gets [N] and ours [N]." |
 | 1:05-1:20 | 4b. The alert | `tools/demo_offline.py`: labels, the database row with no text, the printed parent SMS | "Each label goes into a local database with no message text. After a second tactic from this unknown contact, the parent gets this text." |
-| 1:20-1:35 | 5a. How we trained it | Benchmark chart, then the learning curve | "We trained it with distil labs from synthetic, non-explicit examples, judged by a GLM teacher. On 231 held-out test messages the base model catches none of the 153 tactics; ours catches 143. On a harder challenge set there's still a gap to the teacher. [Iteration 2 line.]" |
-| 1:35-1:52 | 5b. Side tracks | One shot each: Vonage, ClickHouse, Aikido, Gradium | (being written from the code) |
-| 1:52-2:00 | 6. Close | Repo link: github.com/sneharao/artemis | "Open source, runs offline, keeps the chat private. That's Artemis." |
+| 1:20-1:35 | 5a. How we trained it | Benchmark chart, then the learning curve | "We trained it with distil labs on synthetic, non-explicit messages, with a GLM teacher. On 231 test messages, stock catches none of 153 tactics; ours catches 143. On hard messages there is still a gap to the teacher. [Iteration 2 line, one short sentence.]" |
+| 1:35-1:52 | 5b. Side tracks | About 4 s each: the SQL query in `artemis/store.py`; the SMS text printed by `tools/demo_offline.py`; the Aikido dashboard; `artemis/transcribe.py` | "ClickHouse's chDB runs inside the app, and one SQL query decides. Vonage sends the SMS. Aikido scanned the repo, and we fixed two findings. Gradium can transcribe voice notes: cloud, optional, off by default." |
+| 1:52-2:00 | 6. Close | Repo link: github.com/sneharao/artemis | "Public code, private chats, no cloud model. That's Artemis." |
 
 Fill [N] from the run on camera, never from this file. Iteration 2 line: if it improved, "a second, aimed round lifted the challenge score to X"; if not, "a second round on the weak labels didn't help, which told us the next step is harder data, not more data".
 
@@ -46,6 +47,10 @@ Tuned = trained with distil labs, run as Q8_0 on the laptop.
 - Base vs tuned is significant on every set (McNemar p <= 0.0004).
 - The base 0.8B scores 130 on the laptop but 100 on the platform (unexplained), so quote base numbers for the 0.6B.
 - Timings so far ran alongside other jobs; re-measure before quoting speed.
+- The 231 rows were not trained on, but iteration 2's change was chosen from errors on them, so they are a development set by now.
+- Don't say "open source" while the repo has no licence, or "held out" for iteration 2 scores on the 231 rows.
+- Don't show the SMS as sent: the offline demo prints it. Don't show Gradium as offline: our use of it is a cloud call.
+- Say scene 3's line only over takes really recorded with Wi-Fi off.
 - Don't claim "matches a big cloud model" or results on real chats.
 
 ## Recording checklist

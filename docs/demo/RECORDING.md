@@ -1,5 +1,7 @@
 # Recording the 2-minute video
 
+The narration and timing are in [`SCRIPT.md`](SCRIPT.md).
+
 Run everything from the repo root in PowerShell 7, with a large font. `$L` is the build folder.
 
 ## Before recording

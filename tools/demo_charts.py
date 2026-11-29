@@ -23,7 +23,7 @@ for ax, s, key, title in ((axes[0], "test", "test-231", "Test set: 231 easy synt
             ("0.8B\nbase", "base", acc(f"Qwen3.5-0.8B-base-{s}")), ("0.8B\ntuned", "tuned", acc(f"Qwen3.5-0.8B-tuned-{s}")), ("GLM 5.3\nteacher", "teacher", T[key])]
     for i, (_, c, (k, n)) in enumerate(bars):
         ax.bar(i, 100 * k / n, 0.6, color=C[c])
-        ax.text(i, 100 * k / n + 1.5, f"{100 * k / n:.0f}%", ha="center", fontsize=15, weight="bold")
+        ax.text(i, 100 * k / n + 1.5, f"{100 * k / n:.1f}%" if k < n and 100 * k / n >= 99.5 else f"{100 * k / n:.0f}%", ha="center", fontsize=15, weight="bold")
         ax.text(i, 3, f"{k}/{n}", ha="center", fontsize=11, color="white")
     ax.set_xticks(range(5), [b[0] for b in bars], fontsize=12)
     ax.set_title(title, loc="left", fontsize=14, pad=14)
