@@ -1,5 +1,7 @@
 # Artemis: handoff for the dataset and training work
 
+> **Update, 29 Nov, afternoon:** Video presentation published on [Loom](https://www.loom.com/share/633df8e083c441e4a448848af714ffe8) (1:53). Submission text in [`DESCRIPTION.md`](DESCRIPTION.md). Aikido: the two findings left open earlier are changed in code; no re-scan recorded. No scores changed.
+
 > **Update, 28 Nov 22:30: this replaces the state and steps below where they differ.** Work continues on Matias's laptop. Test set: 239 rows, 231 scored. Teacher round 1: 230/231 and 231/231, prompt frozen (tag `prompt-freeze`). Training smokes 1 and 2 are done, and the 1,500-row run (`43733511-6bca-4f98-b79d-5befbe7388c4`) is done: 1,514 rows, 3 known wrong labels, see `runs/train-1500/`. A 72-message challenge set is a separate score. Iteration 1 is training both students since 22:55 (1,510 rows, $0.19 each; ids in the run log). Iteration 1 and its benchmark runs are complete, see §5. Next: Matias decides on the laptop build and iteration 2. Still open: the team's read of the 231 test rows and the 72 challenge rows. Scores and spend: [`results.md`](results.md).
 
 Written Saturday 28 Nov, 18:20 Berlin. Matias's Claude usage is almost used up (it resets at 21:00). Whoever picks this up can run it with their own coding agent (Claude Code, Codex, ...): give it this file, `tasks/plan.md`, and the distil hackathon guide.

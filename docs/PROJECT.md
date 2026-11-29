@@ -341,3 +341,5 @@ model on held-out examples, and holds up against a big cloud model.
 **Update 09:46, 29 Nov.** Iteration 2 on the challenge set: 0.6B 54 to 58, 0.8B 63 to 59 of 72 (p = 0.34 each). It improved the rows it was built from and did not clearly improve hard messages. Demo numbers stay at iteration 1.
 
 **Update 10:24, 29 Nov. PAN-2012 replay (0.8B, 180 conversations, counts only):** 38 of 60 predator conversations alerted, 63 of 120 normal ones too. The synthetic-data model does not carry over to this corpus.
+
+**Update, 29 Nov, afternoon.** Video presentation published on [Loom](https://www.loom.com/share/633df8e083c441e4a448848af714ffe8) (1:53). Submission text in [`DESCRIPTION.md`](DESCRIPTION.md). Aikido: the two findings left open earlier are changed in code; no re-scan recorded. No scores changed.
