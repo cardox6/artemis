@@ -1,7 +1,7 @@
 # Artemis: 2-minute demo video script
 
 Last updated 2026-11-29 09:20. The draft is edited in Claude Docs; this file is the team copy. Scene 5b is filled in from the code, and lines that did not
-match the code were corrected (the handed-over version is commit 4d0c12f). A spoken-length check gives 88 s of speech in a 2:00 cut.
+match the code were corrected (the handed-over version is commit 4d0c12f). The draft is cut to 2:00 exactly.
 
 ## What the video must show
 
@@ -26,7 +26,7 @@ The distil labs track needs two things on camera: a model trained with distil la
 | 0:30-0:40 | 3. Offline | Wi-Fi off on camera, the model file size, llama-server running | "Everything you'll see runs on this laptop with the network off." |
 | 0:40-1:05 | 4a. Base vs tuned | `tools/compare_base_tuned.py`, summary line at the end | "These messages were held out from training. Here's the base Qwen3 model next to ours. The base model gets [N] of 8. Ours gets [N] of 8. On three random hard messages, base gets [N] and ours [N]." |
 | 1:05-1:20 | 4b. The alert | `tools/demo_offline.py`: labels, the database row with no text, the printed parent SMS | "Each label goes into a local database with no message text. After a second tactic from this unknown contact, the parent gets this text." |
-| 1:20-1:35 | 5a. How we trained it | Benchmark chart, then the learning curve | "We trained it with distil labs on synthetic, non-explicit messages, with a GLM teacher. On 231 test messages, stock catches none of 153 tactics; ours catches 143. On hard messages there is still a gap to the teacher. A second, aimed round helped on the messages we built it from, but not clearly on harder ones." |
+| 1:20-1:35 | 5a. How we trained it | Benchmark chart, then the learning curve | "We trained it with distil labs on synthetic, non-explicit messages, with a GLM teacher. On 231 test messages, stock catches none of 153 tactics; ours catches 143. On hard messages there is still a gap to the teacher. A second, aimed round helped on the messages we built it from, but not clearly on harder ones. The next step is harder data." |
 | 1:35-1:52 | 5b. Side tracks | About 4 s each: the SQL query in `artemis/store.py`; the SMS text printed by `tools/demo_offline.py`; the Aikido dashboard; `artemis/transcribe.py` | "ClickHouse's chDB runs inside the app, and one SQL query decides. Vonage sends the SMS. Aikido scanned the repo, and we fixed two findings. Gradium can transcribe voice notes: cloud, optional, off by default." |
 | 1:52-2:00 | 6. Close | Repo link: github.com/sneharao/artemis | "Public code, private chats, no cloud model. That's Artemis." |
 
