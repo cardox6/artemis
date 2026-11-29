@@ -76,3 +76,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 09:15 — Laptop scores for both students and bases, recording assets in docs/demo. Base 0.8B differs from the platform (130 vs 100), unexplained.
 - 2026-11-29 09:20 video: SCRIPT.md added (as handed over, then scene 5b and corrections); chart label for 230/231 no longer rounds to 100%. Draft video built locally, not in git.
 - 2026-11-29 09:25 demo.jsonl added: the team's 4 scripted demo lines, for the README's replay command. Replay not run yet (needs chDB).
+- 2026-11-29 tools/video added: the scripts that build the draft video. No video files in git.

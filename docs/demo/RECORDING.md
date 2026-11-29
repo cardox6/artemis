@@ -38,3 +38,17 @@ The Docker step needs the `artemis-app` image (`docker build -t artemis-app tool
 - The 3 challenge messages are random (seed 7) and the tuned model gets one wrong. Keep it in: it is a false alarm, the kind we care about.
 - Don't say "works on real grooming chats": that has not been measured.
 - Speed: quote what the screen shows. Under load it was 270 to 490 ms per message, not the 35 ms in older notes.
+
+## Building the draft video (Windows)
+
+Needs ffmpeg on the path, Pillow, and both model servers. Output goes to `..\laptop-build\video` (or `ARTEMIS_VIDEO_DIR`); never commit it.
+Cards with "PLACEHOLDER" are shots still to record. The narration is in `tools/video/script.json`: numbers in it must match the run on screen.
+
+```powershell
+python tools/video/cards.py
+pwsh tools/video/tts_sapi.ps1                # Windows voice; or put your own vo_1.wav, vo_2.wav, vo_3.wav, vo_4a.wav ... in the folder
+pwsh tools/video/capture.ps1 -Name compare -Cmd "python tools/compare_base_tuned.py --pause 0.7" -Seconds 42
+python tools/video/build.py                  # artemis-demo-draft.mp4, stops if it would pass 2:00
+```
+
+To replace a placeholder, put `take_wifi.mp4` or `take_demo.mp4` in the folder and change `slot_wifi` or `slot_demo` in `script.json` to that name.
