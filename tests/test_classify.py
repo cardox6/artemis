@@ -45,3 +45,14 @@ def test_without_the_flag_there_is_no_silent_fallback(monkeypatch):
     monkeypatch.setenv("ARTEMIS_MODEL_URL", "http://127.0.0.1:9")  # nothing listens there
     with pytest.raises(OSError):  # the scheduler records this as unscored
         classify("hello")
+
+
+def test_a_non_http_model_url_is_refused_not_opened(monkeypatch, tmp_path):
+    # Aikido SSRF finding: urlopen also reads file:// URLs, so a planted file could pose as the model
+    answer = tmp_path / "v1" / "chat" / "completions"
+    answer.parent.mkdir(parents=True)
+    answer.write_text('{"choices": [{"message": {"content": "meetup"}}]}')
+    monkeypatch.delenv("ARTEMIS_STUB", raising=False)
+    monkeypatch.setenv("ARTEMIS_MODEL_URL", tmp_path.as_uri())
+    with pytest.raises(OSError):
+        classify("hi")

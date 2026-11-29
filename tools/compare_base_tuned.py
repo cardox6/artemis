@@ -27,6 +27,8 @@ load = lambda p: [(m[-2]["content"], m[-1]["content"]) for m in (json.loads(l)["
 hold, chal = load(G / "runs/test-full-1/demo-holdout.jsonl"), load(G / "challenge/challenge.jsonl")
 rows = [("held out", *r) for r in hold] + [("challenge", *r) for r in random.Random(7).sample(chal, 3)]
 def ask(url, text):
+    if not url.startswith(("http://", "https://")):  # urlopen would also read file:// and others
+        raise SystemExit(f"model URL must start with http:// or https://: {url}")
     body = {"messages": [{"role": "system", "content": prompt}, {"role": "user", "content": text}], "temperature": 0, "max_tokens": 12,
             "chat_template_kwargs": {"enable_thinking": False}}
     t = time.perf_counter()

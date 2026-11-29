@@ -16,6 +16,8 @@ root = Path(__file__).resolve().parent.parent
 prompt = json.loads((root / "datasets/grooming-tactics/job_description.json").read_text(encoding="utf-8"))["task_description"]
 rows = [json.loads(l)["messages"][-2:] for l in Path(a.split).read_text(encoding="utf-8").splitlines() if l.strip()]
 def ask(text):
+    if not a.url.startswith(("http://", "https://")):  # urlopen would also read file:// and others
+        raise SystemExit(f"--url must start with http:// or https://: {a.url}")
     body = {"messages": [{"role": "system", "content": prompt}, {"role": "user", "content": text}], "temperature": 0, "max_tokens": 12,
             "chat_template_kwargs": {"enable_thinking": False}}
     req = urllib.request.Request(a.url.rstrip("/") + "/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})

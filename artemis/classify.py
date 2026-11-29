@@ -43,6 +43,8 @@ def _system_prompt() -> str:
 def _ask(text: str) -> str:
     """The model's raw answer. Raises OSError when the server cannot be reached."""
     url = os.environ.get("ARTEMIS_MODEL_URL", "http://127.0.0.1:8080").rstrip("/") + "/v1/chat/completions"
+    if not url.startswith(("http://", "https://")):  # urlopen would also read file:// and others
+        raise OSError("ARTEMIS_MODEL_URL must start with http:// or https://")
     body = {
         "messages": [{"role": "system", "content": _system_prompt()}, {"role": "user", "content": text}],
         "temperature": 0,

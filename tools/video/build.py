@@ -4,11 +4,14 @@ V = pathlib.Path(os.environ.get("ARTEMIS_VIDEO_DIR", R.parent / "laptop-build/vi
 SLOT = {"1": 12.6, "2": 14.5, "3": 5.5, "4a": 23.5, "4b": 11.5, "5a": 24, "5b": 21.2, "6": 5}  # seconds
 run = lambda *a: subprocess.run(a, check=True, cwd=V)
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(V / f)]))
-assert sum(SLOT.values()) <= 120, sum(SLOT.values())
+if sum(SLOT.values()) > 120:
+    raise SystemExit(f"scene slots add up to {sum(SLOT.values())} s, more than 120 s")
 S = json.loads((pathlib.Path(__file__).parent / "script.json").read_text(encoding="utf-8-sig")); t, ev, parts = 0.0, [], []
 ts = lambda x: f"{int(x // 3600)}:{int(x // 60) % 60:02d}:{x % 60:05.2f}"
 for s in S:
-    i, n = s["id"], SLOT[s["id"]]; a = dur(f"vo_{i}.wav"); assert a <= n, (i, a, n)
+    i, n = s["id"], SLOT[s["id"]]; a = dur(f"vo_{i}.wav")
+    if a > n:
+        raise SystemExit(f"voice-over for {i} is {a:.1f} s, longer than its {n} s slot")
     vis = []
     for k, v in enumerate(s["v"]):
         d = n / len(s["v"]); d = d if i != "4b" else (n - 5.2 if k == 0 else 5.2); src = V / f"{v}.mp4"; out = f"seg_{i}_{k}.mp4"
