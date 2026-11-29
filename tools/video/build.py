@@ -1,7 +1,7 @@
 import json, os, pathlib, re, subprocess
 R = pathlib.Path(__file__).resolve().parents[2]
 V = pathlib.Path(os.environ.get("ARTEMIS_VIDEO_DIR", R.parent / "laptop-build/video")); V.mkdir(parents=True, exist_ok=True)
-SLOT = {"1": 15, "2": 16, "3": 10, "4a": 27.5, "4b": 11, "5a": 18, "5b": 17, "6": 5.3}  # seconds
+SLOT = {"1": 13.5, "2": 14.7, "3": 9.5, "4a": 27.5, "4b": 11, "5a": 22, "5b": 16.7, "6": 5.3}  # seconds
 run = lambda *a: subprocess.run(a, check=True, cwd=V)
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(V / f)]))
 assert sum(SLOT.values()) <= 120, sum(SLOT.values())
