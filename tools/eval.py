@@ -67,6 +67,7 @@ def cmd_run(a) -> None:
     system = golden.prompt_text()
 
     def go(url: str) -> None:
+        client.ask(url, system, "hi")  # loads the system prompt into the server's cache; not counted (as score_local.py)
         for split in splits:
             rows = golden.load(split)[: a.limit or None]
             calls = []
