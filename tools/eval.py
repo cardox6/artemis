@@ -70,6 +70,7 @@ def cmd_run(a) -> None:
         client.ask(url, system, "hi")  # loads the system prompt into the server's cache; not counted (as score_local.py)
         for split in splits:
             rows = golden.load(split)[: a.limit or None]
+            started = runs.now()
             calls = []
             for rep in range(a.repeats):
                 for i, r in enumerate(rows):
@@ -80,9 +81,9 @@ def cmd_run(a) -> None:
                                   "prompt_tokens": res["prompt_tokens"], "completion_tokens": res["completion_tokens"], "ts": runs.now()})
                     if (i + 1) % 50 == 0:
                         print(f"  {split} repeat {rep}: {i + 1}/{len(rows)}", flush=True)
-            stamp = runs.now().replace(":", "").replace("-", "")[:15]
+            stamp = started.replace(":", "").replace("-", "")[:15]  # the run id carries the start time
             run_id = a.run_id or f"{stamp}-{name}-{split}" + (f"-n{a.limit}" if a.limit else "")
-            meta = {"created": runs.now(), "source": "live",
+            meta = {"created": started, "finished": runs.now(), "source": "live",
                     "model": {"name": name, "kind": "local", "file": model["gguf"], "sha256": model["sha256"],
                               "distil_job": model.get("distil_job", "")},
                     "prompt_sha256": golden.prompt_sha(),

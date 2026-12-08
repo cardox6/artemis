@@ -78,7 +78,7 @@ def gate(policy: dict, root: Path = runs.RUNS) -> tuple[bool, list[str]]:
 
             def worse_interval(alpha):
                 _, lo, hi = metrics.paired_bootstrap(gold, pa, pb, metrics.STATS[name], n_boot, seed, alpha)
-                return sorted((sign * lo, sign * hi))
+                return sorted((sign * lo + 0.0, sign * hi + 0.0))  # + 0.0 turns -0.0 into 0.0
 
             # Per-tactic recalls are one family of six tests: Bonferroni, so that six small labels
             # do not turn a pass of an unchanged model into a coin flip.
@@ -92,7 +92,7 @@ def gate(policy: dict, root: Path = runs.RUNS) -> tuple[bool, list[str]]:
             else:
                 verdict = "ok  "
             ok &= verdict != "FAIL"
-            lines.append(f"  {verdict} {name:28} {s['a']:.3f} -> {s['b']:.3f}  worse by {sign * s['delta']:+.3f}"
+            lines.append(f"  {verdict} {name:28} {s['a']:.3f} -> {s['b']:.3f}  worse by {sign * s['delta'] + 0.0:+.3f}"
                          f" (95%: {lo_warn:+.3f} to {hi_warn:+.3f}; seed noise {floor:.3f})")
         unscored = c["stats"]["unscored_rate"]["b"]
         if unscored > policy.get("max_unscored_rate", 0.0):
