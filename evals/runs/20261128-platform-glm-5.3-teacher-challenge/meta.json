@@ -1,0 +1,35 @@
+{
+ "run_id": "20261128-platform-glm-5.3-teacher-challenge",
+ "created": "20261128",
+ "source": "imported from datasets/grooming-tactics/runs/challenge-teacher",
+ "model": {
+  "name": "glm-5.3-teacher",
+  "kind": "platform",
+  "distil_job": "d62b5eaa-4c05-43fc-925b-263c6c35f6cc"
+ },
+ "prompt_sha256": "b579d454f5f843ab809632a144368b634045938b2c8ae5878895953f2dbb239e",
+ "dataset": {
+  "split": "challenge",
+  "file": "datasets/grooming-tactics/golden/challenge.jsonl",
+  "sha256": "04df32381324739ee94e967123582586d523085978758ecaf1f3209d9652090a",
+  "rows": 72
+ },
+ "params": {
+  "temperature": 0,
+  "max_tokens": 12,
+  "parse": "artemis.labels.parse_label",
+  "repeats": 1
+ },
+ "git": {
+  "commit": "",
+  "note": "imported: the run predates the harness; see the source folder's git history"
+ },
+ "runtime": {
+  "server": "distil labs platform"
+ },
+ "note": "",
+ "cost": {
+  "usd_per_call": 0.00597,
+  "basis": "dry-run price $0.43 for the job / 72 rows (estimate)"
+ }
+}

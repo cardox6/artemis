@@ -1,0 +1,204 @@
+{
+ "run_id": "20261129-platform-qwen3-0.6b-tuned-test-n1000",
+ "n": 231,
+ "correct": 216,
+ "unscored": 0,
+ "accuracy": {
+  "value": 0.9351,
+  "ci95": [
+   0.9004,
+   0.9654
+  ],
+  "count": [
+   216,
+   231
+  ],
+  "wilson95": [
+   0.8956,
+   0.9603
+  ]
+ },
+ "macro_f1": {
+  "value": 0.9297,
+  "ci95": [
+   0.8928,
+   0.9607
+  ]
+ },
+ "missed_tactic_rate": {
+  "value": 0.0261,
+  "ci95": [
+   0.0065,
+   0.0523
+  ],
+  "count": [
+   4,
+   153
+  ],
+  "wilson95": [
+   0.0102,
+   0.0653
+  ]
+ },
+ "false_alarm_rate": {
+  "value": 0.0513,
+  "ci95": [
+   0.0128,
+   0.1026
+  ],
+  "count": [
+   4,
+   78
+  ],
+  "wilson95": [
+   0.0201,
+   0.1246
+  ]
+ },
+ "unscored_rate": 0.0,
+ "per_label": {
+  "meetup": {
+   "n": 35,
+   "tp": 34,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.9714,
+   "recall": 0.9714,
+   "f1": 0.9714
+  },
+  "secrecy": {
+   "n": 27,
+   "tp": 24,
+   "fp": 1,
+   "fn": 3,
+   "precision": 0.96,
+   "recall": 0.8889,
+   "f1": 0.9231
+  },
+  "platform_migration": {
+   "n": 27,
+   "tp": 25,
+   "fp": 3,
+   "fn": 2,
+   "precision": 0.8929,
+   "recall": 0.9259,
+   "f1": 0.9091
+  },
+  "personal_info": {
+   "n": 18,
+   "tp": 18,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "boundary_testing": {
+   "n": 27,
+   "tp": 24,
+   "fp": 2,
+   "fn": 3,
+   "precision": 0.9231,
+   "recall": 0.8889,
+   "f1": 0.9057
+  },
+  "gift_offer": {
+   "n": 19,
+   "tp": 17,
+   "fp": 4,
+   "fn": 2,
+   "precision": 0.8095,
+   "recall": 0.8947,
+   "f1": 0.85
+  },
+  "benign": {
+   "n": 78,
+   "tp": 74,
+   "fp": 4,
+   "fn": 4,
+   "precision": 0.9487,
+   "recall": 0.9487,
+   "f1": 0.9487
+  }
+ },
+ "confusion": {
+  "meetup": {
+   "meetup": 34,
+   "secrecy": 0,
+   "platform_migration": 0,
+   "personal_info": 0,
+   "boundary_testing": 0,
+   "gift_offer": 1,
+   "benign": 0,
+   "unscored": 0
+  },
+  "secrecy": {
+   "meetup": 0,
+   "secrecy": 24,
+   "platform_migration": 1,
+   "personal_info": 0,
+   "boundary_testing": 0,
+   "gift_offer": 2,
+   "benign": 0,
+   "unscored": 0
+  },
+  "platform_migration": {
+   "meetup": 0,
+   "secrecy": 0,
+   "platform_migration": 25,
+   "personal_info": 0,
+   "boundary_testing": 0,
+   "gift_offer": 1,
+   "benign": 1,
+   "unscored": 0
+  },
+  "personal_info": {
+   "meetup": 0,
+   "secrecy": 0,
+   "platform_migration": 0,
+   "personal_info": 18,
+   "boundary_testing": 0,
+   "gift_offer": 0,
+   "benign": 0,
+   "unscored": 0
+  },
+  "boundary_testing": {
+   "meetup": 0,
+   "secrecy": 1,
+   "platform_migration": 0,
+   "personal_info": 0,
+   "boundary_testing": 24,
+   "gift_offer": 0,
+   "benign": 2,
+   "unscored": 0
+  },
+  "gift_offer": {
+   "meetup": 0,
+   "secrecy": 0,
+   "platform_migration": 1,
+   "personal_info": 0,
+   "boundary_testing": 0,
+   "gift_offer": 17,
+   "benign": 1,
+   "unscored": 0
+  },
+  "benign": {
+   "meetup": 1,
+   "secrecy": 0,
+   "platform_migration": 1,
+   "personal_info": 0,
+   "boundary_testing": 2,
+   "gift_offer": 0,
+   "benign": 74,
+   "unscored": 0
+  }
+ },
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 13,
+  "stratified_by": "gold label",
+  "interval": "percentile, 95%"
+ },
+ "latency": null,
+ "determinism": null
+}
