@@ -1,0 +1,26 @@
+{
+ "items": 72,
+ "judges": [
+  "haiku",
+  "opus",
+  "sonnet"
+ ],
+ "fleiss_kappa": 0.927,
+ "cohen_kappa": {
+  "haiku-opus": 0.892,
+  "haiku-sonnet": 0.892,
+  "opus-sonnet": 1.0
+ },
+ "agreement_with_intended": {
+  "haiku": "66/72",
+  "opus": "72/72",
+  "sonnet": "72/72"
+ },
+ "cohen_kappa_with_intended": {
+  "haiku": 0.892,
+  "opus": 1.0,
+  "sonnet": 1.0
+ },
+ "unanimous": 66,
+ "note": "Writer and judges are all Claude models: consistency, not correctness. No person has labelled these rows."
+}
