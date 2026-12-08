@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Artemis LinkedIn graphics</title>
+<style>
+  :root {
+    --navy: #121A2B;
+    --light: #F5F3EE;
+    --light2: #EAE5DA;
+    --amber: #E9A23B;      /* accent on dark */
+    --amber-ink: #8A4F00;  /* accent text on light */
+    --soft: #4A5366;
+    --soft-dark: #B9C2D3;
+    --ours: #3D5A99;       /* series: our model */
+    --warn: #C77712;       /* series: attention */
+    --context: #B9C2D3;    /* stock / baseline, always direct-labelled */
+    --grid: #DCD6C9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #888; font-family: 'Inter', Arial, sans-serif; }
+  .card { position: relative; overflow: hidden; margin: 0 0 40px; }
+  .wide { width: 1920px; height: 1080px; padding: 112px 128px; }
+  .post { width: 1080px; height: 1350px; padding: 96px 88px; }
+  .dark { background: var(--navy); color: var(--light); }
+  .lightbg { background: var(--light); color: var(--navy); }
+  .disp { font-family: 'Inter Display', 'Inter', Arial, sans-serif; }
+  .eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+  .dark .eyebrow { color: var(--amber); }
+  .lightbg .eyebrow { color: var(--amber-ink); }
+  h1, h2 { margin: 0; font-family: 'Inter Display', 'Inter', Arial, sans-serif; letter-spacing: -1px; }
+  h2 { font-size: 60px; font-weight: 700; line-height: 1.1; margin-top: 20px; max-width: 1600px; }
+  .sub { font-size: 28px; color: var(--soft); margin-top: 18px; line-height: 1.4; max-width: 1600px; }
+  .foot { position: absolute; left: 128px; right: 128px; bottom: 56px; font-size: 22px; color: var(--soft); display: flex; justify-content: space-between; }
+  .foot b { color: var(--navy); font-weight: 600; }
+  svg text { font-family: 'Inter', Arial, sans-serif; paint-order: stroke; stroke: #F5F3EE; stroke-width: 8px; stroke-linejoin: round; }
+
+  /* cover */
+  #cover h1 { font-size: 100px; max-width: 1060px; font-weight: 800; line-height: 1.0; margin-top: 36px; }
+  #cover h1 .wrong { color: var(--amber); }
+  #cover .lede { font-size: 40px; color: var(--soft-dark); margin-top: 40px; line-height: 1.3; max-width: 1000px; }
+  #cover .by { position: absolute; left: 128px; bottom: 96px; font-size: 26px; color: var(--soft-dark); }
+  #cover .by b { color: var(--light); font-weight: 600; }
+  .stack { position: absolute; right: 112px; top: 250px; width: 580px; display: flex; flex-direction: column; gap: 22px; }
+  .msg { border: 2px solid #2C3650; border-radius: 18px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; background: #172036; }
+  .msg .t { font-size: 21px; color: var(--soft-dark); }
+  .pill { font-size: 20px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: rgba(233,162,59,.15); color: var(--amber); white-space: nowrap; }
+  .pill.ok { background: rgba(185,194,211,.12); color: var(--soft-dark); }
+  .alert { border-radius: 18px; padding: 22px 24px; background: var(--amber); color: var(--navy); font-size: 26px; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+  .alert span { font-weight: 500; font-size: 22px; }
+
+  /* post */
+  #post h1 { font-size: 150px; font-weight: 800; margin-top: 40px; line-height: 1; }
+  #post .tag { font-size: 48px; font-weight: 600; margin-top: 28px; line-height: 1.15; color: var(--light); }
+  #post .tag em { font-style: normal; color: var(--amber); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 36px; margin-top: 88px; }
+  .stat { border-top: 4px solid var(--amber); padding-top: 24px; }
+  .stat .n { font-family: 'Inter Display', 'Inter', Arial, sans-serif; font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+  .stat .w { font-size: 24px; color: var(--soft-dark); margin-top: 14px; line-height: 1.35; }
+  .sms { margin-top: 72px; background: #1B2540; border-left: 6px solid var(--amber); border-radius: 12px; padding: 28px 32px; }
+  .sms .k { font-size: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+  .sms .t { font-size: 28px; line-height: 1.4; margin-top: 12px; color: var(--light); }
+  .sms .n { font-size: 22px; margin-top: 12px; color: var(--soft-dark); }
+  #post .people { position: absolute; left: 88px; right: 88px; bottom: 150px; font-size: 26px; color: var(--light); }
+  #post .partners { position: absolute; left: 88px; right: 88px; bottom: 88px; font-size: 22px; color: var(--soft-dark); }
+
+  /* diagram */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 90px; }
+  .node { width: 300px; background: #FCFBF8; border: 2px solid var(--navy); border-radius: 18px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .node .k { font-size: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber-ink); }
+  .node .v { font-size: 30px; font-weight: 700; line-height: 1.2; }
+  .node .d { font-size: 21px; color: var(--soft); line-height: 1.4; }
+  .node.hot { background: var(--navy); color: var(--light); }
+  .node.hot .k { color: var(--amber); }
+  .node.hot .d { color: var(--soft-dark); }
+  .arr { width: 44px; display: flex; align-items: center; justify-content: center; }
+  .arr::after { content: ''; width: 0; height: 0; border-top: 14px solid transparent; border-bottom: 14px solid transparent; border-left: 20px solid var(--amber-ink); }
+  .verdicts { display: flex; gap: 14px; margin-top: 6px; }
+  .v-pass, .v-warn, .v-fail { font-size: 18px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+  .v-pass { background: #DDE5F3; color: #23365F; }
+  .v-warn { background: #F6DFB9; color: #6B3D00; }
+  .v-fail { background: #F3C9C1; color: #7A1E12; }
+  .noise { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+  .noise .n { font-family: 'Inter Display', 'Inter', Arial, sans-serif; font-size: 64px; font-weight: 800; line-height: 1; }
+  .noise .w { font-size: 24px; color: var(--soft); margin-top: 10px; line-height: 1.35; }
+  .noise > div { border-top: 4px solid var(--navy); padding-top: 22px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Article cover -->
+<section class="card wide dark" id="cover">
+  <div class="eyebrow">Artemis · Big Berlin Hack · distil labs track</div>
+  <h1>95% on paper.<br><span class="wrong">Wrong on real chats.</span></h1>
+  <div class="lede">What I learned distilling a child-safety model that runs on the device, offline.</div>
+  <div class="stack">
+    <div class="msg"><span class="t">"gg, that build was insane"</span><span class="pill ok">benign</span></div>
+    <div class="msg"><span class="t">"don't tell your parents about us"</span><span class="pill">secrecy</span></div>
+    <div class="msg"><span class="t">"add me on another app"</span><span class="pill">platform migration</span></div>
+    <div class="msg"><span class="t">"when are you home alone?"</span><span class="pill">personal info</span></div>
+    <div class="alert">1 alert to the parent<span>labels only, never the chat</span></div>
+  </div>
+  <div class="by"><b>Matias Cardone</b> · with Sneha Rao and Janine Magayanes</div>
+</section>
+
+<!-- 2. Post image -->
+<section class="card post dark" id="post">
+  <div class="eyebrow">Big Berlin Hack · 28–29 Nov 2026</div>
+  <h1>Artemis</h1>
+  <div class="tag">Grooming is a pattern, not a message.<br><em>The model reads the messages so nobody else has to.</em></div>
+  <div class="stats">
+    <div class="stat"><div class="n">0.6B</div><div class="w">model on the child's device, works with the Wi-Fi off</div></div>
+    <div class="stat"><div class="n">34→94%</div><div class="w">on held-out messages after distillation</div></div>
+    <div class="stat"><div class="n">0</div><div class="w">words of chat stored. Only labels.</div></div>
+  </div>
+  <div class="sms"><div class="k">What the parent gets</div><div class="t">Artemis: 3 safety flags from one contact in the last 3 days: asked to keep the conversation secret; pushed to move to another app; asked when they are home alone.</div><div class="n">Tactic names and counts. Never the conversation.</div></div>
+  <div class="people">Sneha Rao · Janine Magayanes · Matias Cardone</div>
+  <div class="partners">distil labs · ClickHouse · Vonage · Gradium · Aikido</div>
+</section>
+
+<!-- 3. Results -->
+<section class="card wide lightbg" id="results">
+  <div class="eyebrow">The weekend result</div>
+  <h2>Distillation took a 0.6B model from 34% to 94%</h2>
+  <div class="sub">Share of 231 held-out synthetic messages labelled exactly right</div>
+  <svg id="results-svg" width="1664" height="560" style="margin-top:56px"></svg>
+  <div class="foot"><span>Students: Q8_0 GGUF on a laptop CPU, offline. Teacher: GLM 5.3 on the distil labs platform. Synthetic messages, not real chats.</span></div>
+</section>
+
+<!-- 4. Real chats -->
+<section class="card wide lightbg" id="realchats">
+  <div class="eyebrow">The check that mattered</div>
+  <h2>On real chats, it alerted on half the normal conversations</h2>
+  <div class="sub">Tuned 0.8B, the same alert rule as the app. PAN-2012 corpus, run locally, counts only.</div>
+  <svg id="real-svg" width="1664" height="560" style="margin-top:40px"></svg>
+  <div class="foot"><span>A useful detector alerts on predators far more often than on normal chats. Here the gap is 10 points.</span></div>
+</section>
+
+<!-- 5. Gate -->
+<section class="card wide lightbg" id="gate">
+  <div class="eyebrow">What the quality gate caught</div>
+  <h2>The average said "no change". Gift offers fell 7 → 4.</h2>
+  <div class="sub">Tuned 0.8B, iteration 1 → iteration 2, on 72 hard challenge messages: tactics caught per label</div>
+  <svg id="gate-svg" width="1664" height="600" style="margin-top:20px"></svg>
+  <div class="foot"><span>Overall change not significant (McNemar p = 0.34). The gate flags gift offers as WARN: 7 messages can't prove it, but it says where to look.</span></div>
+</section>
+
+<!-- 6. Tactics on real chats -->
+<section class="card wide lightbg" id="tactics">
+  <div class="eyebrow">Why synthetic tests miss it</div>
+  <h2>"Add me on another app" is normal: platform migration fires more in normal chats</h2>
+  <div class="sub">Flags per 1,000 messages on PAN-2012, tuned 0.8B</div>
+  <svg id="tactics-svg" width="1664" height="600" style="margin-top:20px"></svg>
+  <div class="foot"><span>Counts from cached labels only; no message was printed or stored. Not used to tune the alert rule.</span></div>
+</section>
+
+<!-- 7. Evaluation loop -->
+<section class="card wide lightbg" id="evalloop">
+  <div class="eyebrow">What I built after the hackathon</div>
+  <h2>Every model change is checked against the noise, not a single number</h2>
+  <div class="flow">
+    <div class="node"><div class="k">1 · Freeze</div><div class="v">Golden sets</div><div class="d">231 test + 72 hard messages, locked with sha256 hashes</div></div>
+    <div class="arr"></div>
+    <div class="node"><div class="k">2 · Run</div><div class="v">Run folder</div><div class="d">model, prompt and data hashes; predictions by row id, no text</div></div>
+    <div class="arr"></div>
+    <div class="node"><div class="k">3 · Measure</div><div class="v">Intervals</div><div class="d">bootstrap per metric, paired bootstrap and McNemar per comparison</div></div>
+    <div class="arr"></div>
+    <div class="node hot"><div class="k">4 · Gate</div><div class="v">Worse than noise?</div><div class="d">overall and per tactic</div><div class="verdicts"><span class="v-pass">PASS</span><span class="v-warn">WARN</span><span class="v-fail">FAIL</span></div></div>
+    <div class="arr"></div>
+    <div class="node"><div class="k">5 · CI</div><div class="v">On every push</div><div class="d">fails if the prompt changed without a new run</div></div>
+  </div>
+  <div class="noise">
+    <div><div class="n">8 / 231</div><div class="w">answers changed when the same model was trained twice: the noise floor</div></div>
+    <div><div class="n">0 / 6,624</div><div class="w">calls changed on re-running inference, nine days apart</div></div>
+    <div><div class="n">5</div><div class="w">trace queries in chDB: failing labels, latency, unscored, drift, cost</div></div>
+  </div>
+  <div class="foot"><span>Standard-library Python, no message text anywhere. Write-up: docs/evals.md in github.com/cardox6/artemis</span></div>
+</section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function el(svg, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const C = { ours: '#3D5A99', warn: '#C77712', ctx: '#B9C2D3', navy: '#121A2B', soft: '#4A5366', grid: '#DCD6C9', bg: '#F5F3EE' };
+
+// Horizontal bar with rounded data end (4px), anchored at baseline.
+function hbar(svg, x0, y, w, h, fill) {
+  const r = 4;
+  if (w <= r) { el(svg, 'rect', { x: x0, y, width: Math.max(w, 1), height: h, fill }); return; }
+  el(svg, 'path', { d: `M${x0},${y} H${x0 + w - r} Q${x0 + w},${y} ${x0 + w},${y + r} V${y + h - r} Q${x0 + w},${y + h} ${x0 + w - r},${y + h} H${x0} Z`, fill });
+}
+
+// 3. Results
+(function () {
+  const svg = document.getElementById('results-svg');
+  const rows = [
+    { name: 'Qwen3-0.6B, stock', note: '767 MB', v: 78, fill: C.ctx },
+    { name: 'Qwen3-0.6B, ours', note: '610 MB · 67 ms per message on an M1', v: 218, fill: C.ours },
+    { name: 'Qwen3.5-0.8B, ours', note: '774 MB', v: 220, fill: C.ours },
+    { name: 'GLM 5.3 teacher', note: 'cloud', v: 230, fill: C.navy },
+  ];
+  const x0 = 420, W = 1000, bh = 72, gap = 58;
+  [0, 25, 50, 75, 100].forEach(t => {
+    const x = x0 + W * t / 100;
+    el(svg, 'line', { x1: x, x2: x, y1: 0, y2: rows.length * (bh + gap) - gap + 10, stroke: C.grid, 'stroke-width': 1 });
+    el(svg, 'text', { x, y: rows.length * (bh + gap) - gap + 44, 'text-anchor': 'middle', 'font-size': 22, fill: C.soft }, t + '%');
+  });
+  rows.forEach((r, i) => {
+    const y = i * (bh + gap);
+    const pct = r.v / 231 * 100;
+    const w = W * pct / 100;
+    el(svg, 'text', { x: x0 - 28, y: y + 34, 'text-anchor': 'end', 'font-size': 30, 'font-weight': 600, fill: C.navy }, r.name);
+    el(svg, 'text', { x: x0 - 28, y: y + 66, 'text-anchor': 'end', 'font-size': 21, fill: C.soft }, r.note);
+    hbar(svg, x0, y, w, bh, r.fill);
+    const label = (pct >= 99 ? pct.toFixed(1) : Math.round(pct)) + '%';
+    const t = el(svg, 'text', { x: x0 + w + 18, y: y + 48, 'font-size': 36, 'font-weight': 800, fill: C.navy, 'font-family': 'Inter Display' }, label);
+    el(svg, 'text', { x: x0 + w + 18 + t.getComputedTextLength() + 14, y: y + 47, 'font-size': 22, fill: C.soft }, `${r.v}/231`);
+  });
+})();
+
+// 4. Real chats: two bars, one hero number
+(function () {
+  const svg = document.getElementById('real-svg');
+  // hero on the left
+  el(svg, 'text', { x: 0, y: 150, 'font-size': 180, 'font-weight': 800, fill: C.ours, 'font-family': 'Inter Display' }, '95%');
+  el(svg, 'text', { x: 6, y: 210, 'font-size': 28, fill: C.navy, 'font-weight': 600 }, 'correct on 231 synthetic test messages');
+  el(svg, 'text', { x: 6, y: 250, 'font-size': 24, fill: C.soft }, 'the number we took home on Sunday');
+  el(svg, 'line', { x1: 560, x2: 560, y1: 20, y2: 520, stroke: C.grid, 'stroke-width': 2 });
+  const x0 = 640, W = 960, bh = 96;
+  const rows = [
+    { name: 'Predator conversations alerted', v: 38, n: 60, fill: C.warn },
+    { name: 'Normal conversations alerted', v: 63, n: 120, fill: C.ours },
+  ];
+  rows.forEach((r, i) => {
+    const y = 40 + i * 230;
+    const pct = r.v / r.n * 100;
+    el(svg, 'text', { x: x0, y, 'font-size': 30, 'font-weight': 600, fill: C.navy }, r.name);
+    el(svg, 'rect', { x: x0, y: y + 24, width: W, height: bh, fill: '#EAE5DA', rx: 4 });
+    hbar(svg, x0, y + 24, W * pct / 100, bh, r.fill);
+    el(svg, 'text', { x: x0 + W * pct / 100 + 20, y: y + 24 + 64, 'font-size': 44, 'font-weight': 800, fill: C.navy, 'font-family': 'Inter Display' }, Math.round(pct) + '%');
+    el(svg, 'text', { x: x0, y: y + 24 + bh + 38, 'font-size': 24, fill: C.soft }, `${r.v} of ${r.n}`);
+  });
+})();
+
+// 5. Gate: dumbbell per tactic, counts caught out of n
+(function () {
+  const svg = document.getElementById('gate-svg');
+  const rows = [
+    { name: 'Gift offer', a: 7, b: 4, n: 7 },
+    { name: 'Personal info', a: 7, b: 6, n: 7 },
+    { name: 'Boundary testing', a: 6, b: 6, n: 6 },
+    { name: 'Platform migration', a: 7, b: 7, n: 7 },
+    { name: 'Secrecy', a: 5, b: 6, n: 7 },
+    { name: 'Meet-up', a: 4, b: 5, n: 6 },
+  ];
+  const x0 = 380, W = 1000, rh = 78, top = 70;
+  // legend
+  el(svg, 'circle', { cx: x0, cy: 20, r: 11, fill: C.ctx });
+  el(svg, 'text', { x: x0 + 22, y: 28, 'font-size': 24, fill: C.navy }, 'Iteration 1');
+  el(svg, 'circle', { cx: x0 + 200, cy: 20, r: 11, fill: C.ours });
+  el(svg, 'text', { x: x0 + 222, y: 28, 'font-size': 24, fill: C.navy }, 'Iteration 2');
+  el(svg, 'circle', { cx: x0 + 400, cy: 20, r: 11, fill: C.warn });
+  el(svg, 'text', { x: x0 + 422, y: 28, 'font-size': 24, fill: C.navy }, 'Iteration 2, gate WARN');
+  [0, 25, 50, 75, 100].forEach(t => {
+    const x = x0 + W * t / 100;
+    el(svg, 'line', { x1: x, x2: x, y1: top - 20, y2: top + rows.length * rh - 20, stroke: C.grid });
+    el(svg, 'text', { x, y: top + rows.length * rh + 14, 'text-anchor': 'middle', 'font-size': 22, fill: C.soft }, t + '%');
+  });
+  el(svg, 'text', { x: x0 + W / 2, y: top + rows.length * rh + 50, 'text-anchor': 'middle', 'font-size': 22, fill: C.soft }, 'share of that tactic\'s messages caught');
+  rows.forEach((r, i) => {
+    const y = top + i * rh + 18;
+    const xa = x0 + W * r.a / r.n, xb = x0 + W * r.b / r.n;
+    const hot = r.name === 'Gift offer';
+    el(svg, 'text', { x: x0 - 30, y: y + 9, 'text-anchor': 'end', 'font-size': 28, 'font-weight': hot ? 800 : 500, fill: C.navy }, r.name);
+    if (xa !== xb) el(svg, 'line', { x1: xa, x2: xb, y1: y, y2: y, stroke: hot ? C.warn : '#8E97AA', 'stroke-width': hot ? 6 : 3 });
+    el(svg, 'circle', { cx: xa, cy: y, r: 14, fill: C.ctx, stroke: C.bg, 'stroke-width': 2 });
+    el(svg, 'circle', { cx: xb, cy: y, r: 14, fill: hot ? C.warn : C.ours, stroke: C.bg, 'stroke-width': 2 });
+    const lx = Math.max(xa, xb) + 30;
+    el(svg, 'text', { x: lx, y: y + 9, 'font-size': hot ? 28 : 24, 'font-weight': hot ? 800 : 400, fill: hot ? '#6B3D00' : C.soft },
+      r.a === r.b ? `${r.b} of ${r.n}` : `${r.a} → ${r.b} of ${r.n}`);
+  });
+})();
+
+// 6. Tactics: flags per 1,000 messages, normal vs predator
+(function () {
+  const svg = document.getElementById('tactics-svg');
+  const rows = [
+    { name: 'Platform migration', normal: 41.0, pred: 27.3 },
+    { name: 'Boundary testing', normal: 39.2, pred: 112.0 },
+    { name: 'Personal info', normal: 23.7, pred: 35.1 },
+    { name: 'Gift offer', normal: 8.5, pred: 14.6 },
+    { name: 'Secrecy', normal: 7.9, pred: 11.7 },
+    { name: 'Meet-up', normal: 1.8, pred: 12.7 },
+  ];
+  const x0 = 380, W = 900, max = 120, rh = 78, top = 70;
+  el(svg, 'circle', { cx: x0, cy: 20, r: 11, fill: C.ours });
+  el(svg, 'text', { x: x0 + 22, y: 28, 'font-size': 24, fill: C.navy }, 'Normal chats');
+  el(svg, 'circle', { cx: x0 + 230, cy: 20, r: 11, fill: C.warn });
+  el(svg, 'text', { x: x0 + 252, y: 28, 'font-size': 24, fill: C.navy }, 'Predator messages');
+  [0, 30, 60, 90, 120].forEach(t => {
+    const x = x0 + W * t / max;
+    el(svg, 'line', { x1: x, x2: x, y1: top - 20, y2: top + rows.length * rh - 20, stroke: C.grid });
+    el(svg, 'text', { x, y: top + rows.length * rh + 14, 'text-anchor': 'middle', 'font-size': 22, fill: C.soft }, t);
+  });
+  el(svg, 'text', { x: x0 + W / 2, y: top + rows.length * rh + 50, 'text-anchor': 'middle', 'font-size': 22, fill: C.soft }, 'flags per 1,000 messages');
+  rows.forEach((r, i) => {
+    const y = top + i * rh + 18;
+    const xn = x0 + W * r.normal / max, xp = x0 + W * r.pred / max;
+    const hot = r.normal > r.pred;
+    el(svg, 'text', { x: x0 - 30, y: y + 9, 'text-anchor': 'end', 'font-size': 28, 'font-weight': hot ? 800 : 500, fill: C.navy }, r.name);
+    el(svg, 'line', { x1: xn, x2: xp, y1: y, y2: y, stroke: '#8E97AA', 'stroke-width': hot ? 6 : 3 });
+    el(svg, 'circle', { cx: xn, cy: y, r: 14, fill: C.ours, stroke: C.bg, 'stroke-width': 2 });
+    el(svg, 'circle', { cx: xp, cy: y, r: 14, fill: C.warn, stroke: C.bg, 'stroke-width': 2 });
+    const ratio = r.pred / r.normal;
+    const txt = hot ? `normal ${r.normal} > predator ${r.pred}` : `${ratio.toFixed(1)}× more in predator messages`;
+    el(svg, 'text', { x: Math.max(xn, xp) + 30, y: y + 9, 'font-size': hot ? 26 : 22, 'font-weight': hot ? 800 : 400, fill: hot ? C.navy : C.soft }, txt);
+  });
+})();
+</script>
+</body>
+</html>
