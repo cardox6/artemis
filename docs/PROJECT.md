@@ -306,6 +306,9 @@ platform id, price, score and decision. This document summarises it; the log has
 - Isolation, guilt and sympathy moves are only partly covered, by the "special bond" case.
 - The PAN-2012 check uses 2000s chat logs in which adult volunteers posed as children, so it
   is a sanity check, not ground truth.
+- On that check, `platform_migration` fires more often in normal chats than in predator
+  messages and is in 56 of 63 false alerts; the synthetic sets cannot show this because every
+  message was written from a label. How it is measured and gated: [`evals.md`](evals.md).
 
 ## 10. Demo flow and judging map
 

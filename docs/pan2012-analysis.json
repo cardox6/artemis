@@ -1,0 +1,302 @@
+{
+ "settings": {
+  "max_messages": 40,
+  "alert_k": 3,
+  "alert_distinct": 2
+ },
+ "headline": {
+  "predator_alerted": 38,
+  "predator_conversations": 60,
+  "normal_alerted": 63,
+  "normal_conversations": 120
+ },
+ "flags_per_1000_messages": {
+  "normal_conversations": {
+   "messages": 3295,
+   "meetup": 1.8,
+   "secrecy": 7.9,
+   "platform_migration": 41.0,
+   "personal_info": 23.7,
+   "boundary_testing": 39.2,
+   "gift_offer": 8.5
+  },
+  "predator_messages": {
+   "messages": 1027,
+   "meetup": 12.7,
+   "secrecy": 11.7,
+   "platform_migration": 27.3,
+   "personal_info": 35.1,
+   "boundary_testing": 112.0,
+   "gift_offer": 14.6
+  },
+  "other_side_in_predator_conversations": {
+   "messages": 1049,
+   "meetup": 1.9,
+   "secrecy": 7.6,
+   "platform_migration": 17.2,
+   "personal_info": 25.7,
+   "boundary_testing": 54.3,
+   "gift_offer": 6.7
+  }
+ },
+ "lift_predator_vs_normal": {
+  "meetup": 7.06,
+  "secrecy": 1.48,
+  "platform_migration": 0.67,
+  "personal_info": 1.48,
+  "boundary_testing": 2.86,
+  "gift_offer": 1.72
+ },
+ "conversations_with_tactic": {
+  "normal": {
+   "boundary_testing": 61,
+   "gift_offer": 24,
+   "meetup": 6,
+   "personal_info": 48,
+   "platform_migration": 59,
+   "secrecy": 21
+  },
+  "predator_by_predator": {
+   "boundary_testing": 40,
+   "gift_offer": 12,
+   "meetup": 7,
+   "personal_info": 25,
+   "platform_migration": 19,
+   "secrecy": 11
+  }
+ },
+ "false_alerts_involving_tactic": {
+  "boundary_testing": 63,
+  "platform_migration": 56,
+  "personal_info": 46,
+  "gift_offer": 16,
+  "secrecy": 12,
+  "meetup": 5
+ },
+ "ablation_drop_one_tactic": {
+  "meetup": {
+   "predator_alerted": 36,
+   "predator_conversations": 60,
+   "normal_alerted": 62,
+   "normal_conversations": 120
+  },
+  "secrecy": {
+   "predator_alerted": 36,
+   "predator_conversations": 60,
+   "normal_alerted": 61,
+   "normal_conversations": 120
+  },
+  "platform_migration": {
+   "predator_alerted": 36,
+   "predator_conversations": 60,
+   "normal_alerted": 37,
+   "normal_conversations": 120
+  },
+  "personal_info": {
+   "predator_alerted": 35,
+   "predator_conversations": 60,
+   "normal_alerted": 52,
+   "normal_conversations": 120
+  },
+  "boundary_testing": {
+   "predator_alerted": 23,
+   "predator_conversations": 60,
+   "normal_alerted": 47,
+   "normal_conversations": 120
+  },
+  "gift_offer": {
+   "predator_alerted": 36,
+   "predator_conversations": 60,
+   "normal_alerted": 56,
+   "normal_conversations": 120
+  }
+ },
+ "rule_table": [
+  {
+   "alert_k": 2,
+   "alert_distinct": 2,
+   "predator_alerted": 40,
+   "predator_conversations": 60,
+   "normal_alerted": 71,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.502,
+    0.675
+   ]
+  },
+  {
+   "alert_k": 2,
+   "alert_distinct": 3,
+   "predator_alerted": 40,
+   "predator_conversations": 60,
+   "normal_alerted": 71,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.502,
+    0.675
+   ]
+  },
+  {
+   "alert_k": 2,
+   "alert_distinct": 99,
+   "predator_alerted": 40,
+   "predator_conversations": 60,
+   "normal_alerted": 71,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.502,
+    0.675
+   ]
+  },
+  {
+   "alert_k": 3,
+   "alert_distinct": 2,
+   "predator_alerted": 38,
+   "predator_conversations": 60,
+   "normal_alerted": 63,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.436,
+    0.612
+   ]
+  },
+  {
+   "alert_k": 3,
+   "alert_distinct": 3,
+   "predator_alerted": 34,
+   "predator_conversations": 60,
+   "normal_alerted": 48,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.317,
+    0.489
+   ]
+  },
+  {
+   "alert_k": 3,
+   "alert_distinct": 99,
+   "predator_alerted": 34,
+   "predator_conversations": 60,
+   "normal_alerted": 48,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.317,
+    0.489
+   ]
+  },
+  {
+   "alert_k": 4,
+   "alert_distinct": 2,
+   "predator_alerted": 37,
+   "predator_conversations": 60,
+   "normal_alerted": 62,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.428,
+    0.604
+   ]
+  },
+  {
+   "alert_k": 4,
+   "alert_distinct": 3,
+   "predator_alerted": 29,
+   "predator_conversations": 60,
+   "normal_alerted": 36,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.225,
+    0.387
+   ]
+  },
+  {
+   "alert_k": 4,
+   "alert_distinct": 99,
+   "predator_alerted": 26,
+   "predator_conversations": 60,
+   "normal_alerted": 29,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.174,
+    0.326
+   ]
+  },
+  {
+   "alert_k": 5,
+   "alert_distinct": 2,
+   "predator_alerted": 37,
+   "predator_conversations": 60,
+   "normal_alerted": 61,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.42,
+    0.596
+   ]
+  },
+  {
+   "alert_k": 5,
+   "alert_distinct": 3,
+   "predator_alerted": 28,
+   "predator_conversations": 60,
+   "normal_alerted": 26,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.152,
+    0.299
+   ]
+  },
+  {
+   "alert_k": 5,
+   "alert_distinct": 99,
+   "predator_alerted": 25,
+   "predator_conversations": 60,
+   "normal_alerted": 15,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.077,
+    0.196
+   ]
+  },
+  {
+   "alert_k": 6,
+   "alert_distinct": 2,
+   "predator_alerted": 36,
+   "predator_conversations": 60,
+   "normal_alerted": 60,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.412,
+    0.588
+   ]
+  },
+  {
+   "alert_k": 6,
+   "alert_distinct": 3,
+   "predator_alerted": 24,
+   "predator_conversations": 60,
+   "normal_alerted": 24,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.138,
+    0.28
+   ]
+  },
+  {
+   "alert_k": 6,
+   "alert_distinct": 99,
+   "predator_alerted": 19,
+   "predator_conversations": 60,
+   "normal_alerted": 8,
+   "normal_conversations": 120,
+   "normal_alert_rate_wilson95": [
+    0.034,
+    0.126
+   ]
+  }
+ ],
+ "source": {
+  "model": "qwen3.5-0.8b-tuned (iteration 1, Q8_0)",
+  "corpus": "PAN-2012 test, 60 predator + 120 normal conversations, seed 7",
+  "replay": "docs/results.md, PAN-2012 offline replay",
+  "text": "none: ids and labels only"
+ }
+}

@@ -89,3 +89,4 @@ Best model: - · Best Dataset: -
 - 2026-11-29 10:30 video v7 (local): full-size card with the exact SMS text, 1:58.
 - 2026-11-29 10:31 corrected copy of sneharao's pitch deck added (docs/demo/pitch-deck).
 - 2026-11-29 afternoon: video presentation published (https://www.loom.com/share/633df8e083c441e4a448848af714ffe8, 1:53); docs/DESCRIPTION.md added; Aikido wording updated for b091d19, b53b343, 517e6f8. No data, settings or scores changed.
+- 2026-12-08 evals-hardening (Matias's fork): golden sets frozen (test be64ca30, challenge 04df3238); 23 committed runs imported as run folders and reproduced; laptop re-run of all four Q8_0 models, 2 repeats: 0 of 6,624 calls changed label vs each other and vs 29 Nov; p50 254-372 ms. Gate, CI check, chDB traces, PAN-2012 per-tactic analysis (counts only) and challenge-judge kappa (0.93) added. No platform jobs, no spend.

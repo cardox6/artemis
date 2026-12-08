@@ -148,6 +148,34 @@ so its 34% is just the share of benign messages. The platform scores the stock 0
 
 ![Base, tuned and teacher](docs/demo/base_tuned_teacher.png)
 
+## Evaluation
+
+Details, method and limits: [`docs/evals.md`](docs/evals.md). Standard library only, except the chDB traces.
+
+```
+python tools/eval.py run --model tuned --split all --server <llama-server>   # score a model, write a run folder
+python tools/eval.py diff evals/runs/<A> evals/runs/<B>                       # what changed, row by row
+python tools/eval.py gate                                                     # fail on a regression beyond noise
+python tools/eval.py check                                                    # evidence still matches the code
+```
+
+- **Golden sets, frozen**: 231 test and 72 challenge messages with sha256 hashes
+  (`datasets/grooming-tactics/golden/`). Runs store row ids, never message text.
+- **Every number is traceable**: each run in `evals/runs/` records the model's sha256, the prompt's, the dataset's and the git
+  commit; `metrics.json` is recomputed in CI. The 23 hackathon runs are imported in the same format.
+- **Per label**: precision, recall, F1, confusion matrix, missed tactics, false alarms, with bootstrap and Wilson intervals.
+- **Noise**: test sampling (paired bootstrap), training randomness (two identical trainings differ on 8 of 231 rows), inference
+  (temperature 0: two repeats, and a re-run nine days later, gave identical labels on every row).
+- **Gate** (`evals/gate.json`, CI): fails when a metric is worse than baseline beyond sampling and seed noise; per-tactic recall
+  is Bonferroni-corrected, with a non-blocking WARN tier. It fails the stock model, passes a second identical training, and flags
+  iteration 2 of the 0.8B with a WARN: three challenge gift offers it now calls benign. CI runs no model (the GGUFs are not
+  published), but it fails if the prompt changes without a new run.
+- **Traces in chDB**: `tools/traces.py` and five queries in `evals/sql/` (failing labels, latency p50/p95, unscored rate,
+  drift, cost per 1,000 messages).
+- **Synthetic vs real**: on PAN-2012, `platform_migration` fires more often in normal chats than in predator messages and is in
+  56 of 63 false alerts; `boundary_testing` is in all of them. The synthetic sets cannot show this, because every message was
+  written from a label and filtered to be decidable. [`docs/evals.md`](docs/evals.md#synthetic-test-vs-real-chats)
+
 ## Limits and ethics
 
 - The messages are synthetic and **no person has read the test set yet**. The challenge set was written and judged by Claude models.

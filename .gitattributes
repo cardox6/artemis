@@ -5,3 +5,6 @@
 Dockerfile text eol=lf
 *.sh text eol=lf
 *.py text eol=lf
+# Hashed files: byte-exact on every checkout, or their sha256 in MANIFEST.json and run meta stops matching
+datasets/grooming-tactics/golden/** -text
+evals/runs/** -text

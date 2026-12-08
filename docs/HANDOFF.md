@@ -1,5 +1,7 @@
 # Artemis: handoff for the dataset and training work
 
+> **Update, 8 Dec (Matias's fork, branch `evals-hardening`):** evaluation harness added: frozen golden sets, run folders for every score, `tools/eval.py` (run, diff, gate, check), a CI gate, chDB trace queries and a per-tactic PAN-2012 analysis. See §7 and [`evals.md`](evals.md). The re-run on the laptop gave identical labels; no score changed.
+
 > **Update, 29 Nov, afternoon:** Video presentation published on [Loom](https://www.loom.com/share/633df8e083c441e4a448848af714ffe8) (1:53). Submission text in [`DESCRIPTION.md`](DESCRIPTION.md). Aikido: the two findings left open earlier are changed in code; no re-scan recorded. No scores changed.
 
 > **Update, 28 Nov 22:30: this replaces the state and steps below where they differ.** Work continues on Matias's laptop. Test set: 239 rows, 231 scored. Teacher round 1: 230/231 and 231/231, prompt frozen (tag `prompt-freeze`). Training smokes 1 and 2 are done, and the 1,500-row run (`43733511-6bca-4f98-b79d-5befbe7388c4`) is done: 1,514 rows, 3 known wrong labels, see `runs/train-1500/`. A 72-message challenge set is a separate score. Iteration 1 is training both students since 22:55 (1,510 rows, $0.19 each; ids in the run log). Iteration 1 and its benchmark runs are complete, see §5. Next: Matias decides on the laptop build and iteration 2. Still open: the team's read of the 231 test rows and the 72 challenge rows. Scores and spend: [`results.md`](results.md).
@@ -108,3 +110,12 @@ Built on Matias's laptop in `laptop-build\gguf\` (Q8_0). Commands, ports, reques
 **Next step, not done before the demo:** serve with the grammar from `artemis/labels.py` (`llama-server --grammar-file`), so the model can only emit the 7 labels. Not done because it could change the scored outputs. Our saved runs had 0 invalid outputs without it. Default port is 8080 again in the docs; the video laptop runs on 8090.
 
 **PAN replay done (10:24).** False alarms in 53% of normal chats; see [`results.md`](results.md). Before trusting the alert rule: lower the false flag rate, and test on chats that are not gaming chat. Don't re-tune the rule on these conversations and report it as held out.
+
+## 7. Evaluation harness (8 Dec)
+
+- Golden sets: `datasets/grooming-tactics/golden/` (231 test, 72 challenge), hashed in `MANIFEST.json`. Rebuild check: `python tools/freeze_golden.py --check`.
+- Score a model: `python tools/eval.py run --model tuned --split all --repeats 2 --server <llama-server>` (GGUFs in `../laptop-build/gguf` or `ARTEMIS_GGUF_DIR`; the sha256 must match `evals/models.json`).
+- Changing the prompt or the model: commit the new run folders and point `evals/gate.json`'s `candidate` at them, or CI fails (`tools/eval.py check` binds the candidate to the current `task_description`).
+- Traces: `docker run --rm -v ${PWD}:/work artemis-app python tools/traces.py` on Windows.
+- PAN-2012 per tactic: `python tools/pan12_analysis.py --predators <problem1 ground truth>`; needs the local label cache `data/pan12/labels-08b.jsonl`. Writes counts only.
+- Open: about 30 human-written hard negatives per tactic for the golden set (see `evals.md`, "What a better golden set looks like").

@@ -230,3 +230,32 @@ Strict exact match with 95% intervals. Missed = tactic called benign; false alar
 **Speed** was measured while other work ran on the laptop, so treat it as an upper bound. RAM is not reported: the peak values we logged were identical across models, so we don't trust them.
 Files: 610 MB (0.6B tuned), 774 MB (0.8B tuned). Charts for the video: [`demo/`](demo/).
 <!-- laptop:end -->
+
+## Evaluation harness (8 Dec, branch `evals-hardening`)
+
+Method and limits: [`evals.md`](evals.md). Every run above is now a run folder in `evals/runs/`, re-scored from its predictions; all 23 reproduce the numbers in this file.
+
+**Re-run on the laptop, 9 days later** (same GGUFs, llama.cpp b12843, 8 threads, temperature 0, 2 repeats each): all four models gave the same label on every row as on 29 Nov, and both repeats agreed (0 of 6,624 calls changed). Scores are therefore unchanged: 0.6B base 78/231 and 31/72, 0.6B tuned 218 and 54, 0.8B base 130 and 26 (1 unscored), 0.8B tuned 220 and 63.
+
+| Model | ms per message, median / p95, test | challenge | prompt tokens per call |
+|---|---|---|---|
+| Qwen3-0.6B base | 285 / 362 | 263 / 321 | 428 |
+| Qwen3-0.6B tuned | 288 / 365 | 254 / 318 | 428 |
+| Qwen3.5-0.8B base | 372 / 463 | 335 / 396 | 443 |
+| Qwen3.5-0.8B tuned | 351 / 453 | 330 / 413 | 443 |
+
+Measured with one uncounted warm-up call and nothing else heavy running; close to the 29 Nov numbers. Completion is 3 tokens per call.
+
+**Quality gate** (`evals/gate.json`; fails only when the paired-bootstrap interval of the change is worse than the training-seed noise, per-tactic recalls Bonferroni-corrected):
+
+| Candidate vs baseline | Gate |
+|---|---|
+| stock 0.8B vs tuned 0.8B | FAIL on 11 checks |
+| second training of the 0.6B vs the first | pass |
+| 0.6B iteration 2 vs iteration 1 | pass |
+| 0.8B iteration 2 vs iteration 1 | pass, WARN on `gift_offer` challenge recall (7/7 to 4/7) |
+| 0.8B tuned, 8 Dec re-run vs 29 Nov | pass (identical labels) |
+
+**PAN-2012 by tactic** (counts only, [`pan2012-analysis.json`](pan2012-analysis.json)): `platform_migration` is flagged more often in normal chats than in predator messages (41.0 vs 27.3 per 1,000) and is in 56 of the 63 false alerts; `boundary_testing` is in all 63. Diagnostic only: the alert rule was not changed.
+
+**Challenge-label agreement** ([`challenge-agreement.json`](challenge-agreement.json)): Fleiss κ 0.93 across Opus, Sonnet and Haiku; Opus and Sonnet agree with the intended label on 72/72, Haiku on 66/72.

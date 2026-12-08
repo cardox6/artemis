@@ -1,0 +1,45 @@
+name: evals
+
+# Quality gate on every push and pull request. No model runs here: the GGUF files are not
+# published, and CI should not depend on a 600 MB download. Instead CI checks that the
+# committed evidence still holds (hashes bind, metrics reproduce, no text in runs) and gates
+# the committed candidate run against the baseline. A prompt change without a new run fails
+# `check`, because the candidate's prompt hash no longer matches task_description.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests (app and evals)
+        run: python -m pytest -q
+      - name: Evidence check (golden hashes, prompt binding, metrics reproduce, no text)
+        run: python tools/eval.py check
+      - name: Quality gate (candidate vs baseline, evals/gate.json)
+        run: |
+          set -o pipefail
+          python tools/eval.py gate | tee gate.txt
+          { echo '```'; cat gate.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Trace analysis (chDB)
+        if: always()
+        run: python tools/traces.py | tee traces.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            gate.txt
+            traces.txt
