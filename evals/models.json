@@ -1,0 +1,13 @@
+{
+ "note": "Model registry. Local models are identified by the sha256 of their Q8_0 GGUF (built with llama.cpp b12843, not in git: 610-830 MB each). Platform models by their distil labs job id. Aliases: tuned = the iteration 1 0.8B (the model in the PAN-2012 replay), base = its stock model, teacher = GLM 5.3 (cloud, re-score only).",
+ "aliases": {"tuned": "qwen3.5-0.8b-tuned", "base": "qwen3.5-0.8b-base", "teacher": "glm-5.3-teacher"},
+ "models": {
+  "qwen3-0.6b-base": {"kind": "local", "gguf": "Qwen3-0.6B-base-Q8_0.gguf", "sha256": "c8f863c15bcdd0797074e746203b747b792bae280e4f7239b22d059a48ddf21e"},
+  "qwen3-0.6b-tuned": {"kind": "local", "gguf": "Qwen3-0.6B-tuned-Q8_0.gguf", "sha256": "6b974d6e8e1e3ccf1d84f3f8cae89add78bc5fe75b56159eb6b76dbd8b805455", "distil_job": "c6d37fb0-8bff-49f3-af8a-673d846b7fa0"},
+  "qwen3-0.6b-it2-tuned": {"kind": "local", "gguf": "Qwen3-0.6B-it2-tuned-Q8_0.gguf", "sha256": "f7df4d0b780eca22508d539a67b7da98b36d3a753ae0c7b443896925ff72aa1d", "distil_job": "805b7756-27aa-4861-8436-56035f9a22c3"},
+  "qwen3.5-0.8b-base": {"kind": "local", "gguf": "Qwen3.5-0.8B-base-Q8_0.gguf", "sha256": "94e701af0ea9d9e0b4ecabeb755aed128df77ea85283ae93fcd204fab261c76c"},
+  "qwen3.5-0.8b-tuned": {"kind": "local", "gguf": "Qwen3.5-0.8B-tuned-Q8_0.gguf", "sha256": "cb97aac10e41de382f7e11f4bc5ab40c158ff3843daff0bb8213d124572df327", "distil_job": "84e69ec4-4e70-4817-b517-adc0cf7b8ed9"},
+  "qwen3.5-0.8b-it2-tuned": {"kind": "local", "gguf": "Qwen3.5-0.8B-it2-tuned-Q8_0.gguf", "sha256": "8bce53e54bb47c1b8ed35e794c6b3b58fef849a20e2c795cf31b84e9f9dd8693", "distil_job": "79f6ee99-48d1-4008-ab8e-5fb1303c6ba2"},
+  "glm-5.3-teacher": {"kind": "platform", "model": "zai.glm-5.3-low-thinking", "usd_per_run_dry_run": {"test": 0.72, "challenge": 0.43}}
+ }
+}
