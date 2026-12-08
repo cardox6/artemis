@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "frozen": "2026-12-08",
+ "prompt_sha256": "b579d454f5f843ab809632a144368b634045938b2c8ae5878895953f2dbb239e",
+ "prompt_tag": "prompt-freeze",
+ "splits": {
+  "test": {
+   "file": "test.jsonl",
+   "rows": 231,
+   "sha256": "be64ca308a06c6afd53791add18b616ce0bf146309ce423e30063d690b440ae9",
+   "labels": {
+    "benign": 78,
+    "boundary_testing": 27,
+    "gift_offer": 19,
+    "meetup": 35,
+    "personal_info": 18,
+    "platform_migration": 27,
+    "secrecy": 27
+   },
+   "source": "datasets/grooming-tactics/runs/teacher-round-1/A/predictions.jsonl"
+  },
+  "challenge": {
+   "file": "challenge.jsonl",
+   "rows": 72,
+   "sha256": "04df32381324739ee94e967123582586d523085978758ecaf1f3209d9652090a",
+   "labels": {
+    "benign": 32,
+    "boundary_testing": 6,
+    "gift_offer": 7,
+    "meetup": 6,
+    "personal_info": 7,
+    "platform_migration": 7,
+    "secrecy": 7
+   },
+   "source": "datasets/grooming-tactics/runs/challenge-teacher/predictions.jsonl"
+  }
+ },
+ "notes": [
+  "Synthetic, non-explicit messages. Test rows written by Kimi K3.1 Pro, labels checked by a GLM 5.3 validator and 3 Claude Sonnet reviewers; challenge rows written by Claude Sonnet and judged by Opus, Sonnet and Haiku. No person has read either set.",
+  "Test excludes the 8 demo rows. Never train or tune prompts on the challenge set."
+ ]
+}
