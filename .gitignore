@@ -34,3 +34,4 @@ my-model*
 pan12*
 # the replay script is code, not corpus data
 !tools/pan12_replay.py
+!tools/pan12_analysis.py
