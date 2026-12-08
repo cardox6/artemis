@@ -1,0 +1,39 @@
+{
+ "description": "Quality gate. A metric fails when the candidate is worse than the baseline by more than its band: max(seed noise, half-width of the paired-bootstrap 95% interval of the change). See docs/evals.md.",
+ "baseline": {
+  "test": "20261129-laptop-qwen3.5-0.8b-tuned-test",
+  "challenge": "20261129-laptop-qwen3.5-0.8b-tuned-challenge"
+ },
+ "candidate": {
+  "test": "20261129-laptop-qwen3.5-0.8b-tuned-test",
+  "challenge": "20261129-laptop-qwen3.5-0.8b-tuned-challenge"
+ },
+ "metrics": [
+  "macro_f1",
+  "missed_tactic_rate",
+  "false_alarm_rate",
+  "recall_meetup",
+  "recall_secrecy",
+  "recall_platform_migration",
+  "recall_personal_info",
+  "recall_boundary_testing",
+  "recall_gift_offer"
+ ],
+ "max_unscored_rate": 0.0,
+ "resamples": 2000,
+ "seed": 13,
+ "seed_noise": {
+  "source": "|20261129-platform-qwen3-0.6b-tuned-test-repeat - 20261129-platform-qwen3-0.6b-tuned-test-main|: two trainings of Qwen3-0.6B with the same data and settings, test split. One pair, so a floor, not a distribution.",
+  "values": {
+   "macro_f1": 0.0079,
+   "missed_tactic_rate": 0.0131,
+   "false_alarm_rate": 0.0,
+   "recall_meetup": 0.0,
+   "recall_secrecy": 0.0,
+   "recall_platform_migration": 0.0,
+   "recall_personal_info": 0.0,
+   "recall_boundary_testing": 0.0741,
+   "recall_gift_offer": 0.0
+  }
+ }
+}
