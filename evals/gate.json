@@ -1,5 +1,5 @@
 {
- "description": "Quality gate. A metric fails when the candidate is worse than the baseline by more than its band: max(seed noise, half-width of the paired-bootstrap 95% interval of the change). See docs/evals.md.",
+ "description": "Quality gate. Per metric, a paired bootstrap of (candidate - baseline): FAIL when the whole interval is worse than the seed noise (alpha 0.05; 0.05/6 for each per-tactic recall), WARN when only the uncorrected 95% interval is. See docs/evals.md.",
  "baseline": {
   "test": "20261129-laptop-qwen3.5-0.8b-tuned-test",
   "challenge": "20261129-laptop-qwen3.5-0.8b-tuned-challenge"

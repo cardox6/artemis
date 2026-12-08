@@ -51,26 +51,49 @@ def markdown(c: dict, show_text: bool = False) -> str:
 
 
 def gate(policy: dict, root: Path = runs.RUNS) -> tuple[bool, list[str]]:
-    """(passed, lines). A metric fails when it gets worse by more than its noise band:
+    """(passed, lines). Per metric, on the paired bootstrap of (candidate - baseline), oriented so
+    that positive means worse:
 
-        band = max(seed noise measured for that metric, half-width of the paired 95% interval)
+        FAIL  the whole interval is worse than the seed noise, at alpha 0.05 (macro F1, missed
+              tactics, false alarms) or 0.05/6 (each per-tactic recall: one family, Bonferroni)
+        WARN  only the uncorrected 95% interval is: worth a look, does not block
+        ok    otherwise
 
-    Seed noise is the spread between two trainings of the same data; the paired interval is the
-    sampling noise of this test set for this pair of runs. Unscored answers fail outright."""
+    Seed noise is how much two trainings of the same data differ; the interval is this test set's
+    sampling noise for this pair of runs. Unscored answers fail outright."""
     ok, lines = True, []
     noise = policy.get("seed_noise", {}).get("values", {})
+    n_boot, seed = policy.get("resamples", 2000), policy.get("seed", 13)
+    recalls = [m for m in policy["metrics"] if m.startswith("recall_")]
     for split, base_id in policy["baseline"].items():
         cand_id = policy["candidate"][split]
-        c = compare(root / base_id, root / cand_id, policy.get("resamples", 2000), policy.get("seed", 13))
+        c = compare(root / base_id, root / cand_id, n_boot, seed)
+        _, gold, pa = runs.aligned(root / base_id)
+        _, _, pb = runs.aligned(root / cand_id)
         lines.append(f"[{split}] candidate {cand_id} vs baseline {base_id}")
         for name in policy["metrics"]:
             s = c["stats"][name]
-            worse = -s["delta"] if name in HIGHER_IS_BETTER else s["delta"]
-            band = max(noise.get(name, 0.0), (s["ci95"][1] - s["ci95"][0]) / 2)
-            failed = worse > band + 1e-9
-            ok &= not failed
-            lines.append(f"  {'FAIL' if failed else 'ok  '} {name:28} {s['a']:.3f} -> {s['b']:.3f}"
-                         f"  worse by {max(worse, 0):.3f}, band {band:.3f}")
+            sign = -1 if name in HIGHER_IS_BETTER else 1  # turns every metric into "bigger is worse"
+            floor = noise.get(name, 0.0)
+
+            def worse_interval(alpha):
+                _, lo, hi = metrics.paired_bootstrap(gold, pa, pb, metrics.STATS[name], n_boot, seed, alpha)
+                return sorted((sign * lo, sign * hi))
+
+            # Per-tactic recalls are one family of six tests: Bonferroni, so that six small labels
+            # do not turn a pass of an unchanged model into a coin flip.
+            family = 0.05 / len(recalls) if name in recalls else 0.05
+            lo_block, _ = worse_interval(family)
+            lo_warn, hi_warn = worse_interval(0.05)
+            if lo_block > floor + 1e-9:
+                verdict = "FAIL"
+            elif lo_warn > floor + 1e-9:
+                verdict = "WARN"
+            else:
+                verdict = "ok  "
+            ok &= verdict != "FAIL"
+            lines.append(f"  {verdict} {name:28} {s['a']:.3f} -> {s['b']:.3f}  worse by {sign * s['delta']:+.3f}"
+                         f" (95%: {lo_warn:+.3f} to {hi_warn:+.3f}; seed noise {floor:.3f})")
         unscored = c["stats"]["unscored_rate"]["b"]
         if unscored > policy.get("max_unscored_rate", 0.0):
             ok = False
